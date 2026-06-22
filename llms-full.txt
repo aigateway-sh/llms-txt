@@ -3,7 +3,7 @@
 > Every model routed through AIgateway, with price, context, capabilities, and release date.
 > Same endpoint (https://api.aigateway.sh/v1) for all of them. Same auth. OpenAI-compatible request shape.
 
-> Generated 2026-06-22T18:15:05.335Z · catalog size 978
+> Generated 2026-06-22T19:40:51.174Z · catalog size 978
 
 ## Comparison matrix — frontier models
 

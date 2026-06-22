@@ -17,6 +17,50 @@ mcp-legacy:   https://api.aigateway.sh/mcp/sse        (SSE)
 mcp-inspect:  https://api.aigateway.sh/mcp/inspect    (browser inspector)
 ```
 
+## Native Anthropic Messages API
+
+AIgateway speaks the Anthropic Messages API natively, so the official `anthropic` SDK and Claude Code work drop-in — same endpoints, same SSE event sequence, same `count_tokens`.
+
+```
+claude code:       base_url https://api.aigateway.sh        (POST /v1/messages)
+anthropic sdk:     base_url https://api.aigateway.sh/anthropic   (POST /anthropic/v1/messages)
+token counting:    POST .../v1/messages/count_tokens  +  .../anthropic/v1/messages/count_tokens
+auth:              send the sk-aig- key as x-api-key (SDK/Claude Code do this) OR Authorization: Bearer
+version header:    anthropic-version: 2023-06-01   (the clients send this automatically)
+```
+
+**Claude Code** — point it at the gateway and run `claude`:
+
+```bash
+export ANTHROPIC_BASE_URL="https://api.aigateway.sh"
+export ANTHROPIC_API_KEY="sk-aig-..."
+# optional — run Claude Code on ANY catalog model instead of Claude:
+export ANTHROPIC_MODEL="moonshot/kimi-k2.7-code"
+claude
+```
+
+**Official Anthropic SDK** — use the `/anthropic` base; the SDK sends the key as `x-api-key` and the gateway accepts it:
+
+```python
+import anthropic
+
+client = anthropic.Anthropic(
+    base_url="https://api.aigateway.sh/anthropic",
+    api_key="sk-aig-...",
+)
+client.messages.create(
+    model="claude-opus-4.7",            # bare Claude name → anthropic/* catalog slug
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "hi"}],
+)
+```
+
+Notes for agents:
+- **Any catalog model is selectable.** Bare Claude names (`claude-opus-4.7`, `claude-sonnet-4.6`, `claude-haiku-4.5`) resolve to the `anthropic/*` slugs; pass any AIgateway slug in `provider/model` form to run the Messages API on any model — e.g. `model="openai/gpt-5.4"` runs the Anthropic SDK on GPT-5.4, `ANTHROPIC_MODEL=moonshot/kimi-k2.7-code` runs Claude Code on Kimi.
+- **Streaming** (`stream: true`) returns the full Anthropic SSE event sequence — `message_start`, `content_block_start` / `delta` / `stop`, `message_delta`, `message_stop`.
+- **`count_tokens`** is supported on both base paths (Claude Code uses it).
+- Scope is Messages + `count_tokens`. There is no legacy `/v1/complete` and no batch endpoint here.
+
 ## Install (only when the OpenAI SDK isn't enough)
 
 For chat / embeddings / images / STT / TTS, the official `openai` package works unchanged — set `base_url='https://api.aigateway.sh/v1'`. When you need async jobs (video / music / 3D), sub-accounts, evals, replays, signed file URLs, or webhook signature verification — install the typed AIgateway SDK:

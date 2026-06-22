@@ -2,7 +2,7 @@
 
 > AIgateway is a universal AI API. One OpenAI-compatible endpoint, one key, every frontier and open-weight model, every modality (text, image, audio, vision, embeddings, moderation, classification, translation, rerank). Pay upstream cost + 5%; cached requests get a 50% discount. Bill only successful runs.
 
-If you are a coding agent (Claude Code, Cursor, Cline, Windsurf, OpenClaw, etc.), you can autoconfigure a full multi-modal pipeline from this file alone.
+If you are a coding agent (Claude Code, Cursor, Cline, Windsurf, OpenClaw, etc.), you can autoconfigure a full multi-modal pipeline from this file alone. Claude Code and the official `anthropic` SDK also work drop-in — the gateway speaks the Anthropic Messages API natively (see below).
 
 - Base URL: `https://api.aigateway.sh/v1`
 - Auth: `Authorization: Bearer sk-aig-...`
@@ -58,6 +58,19 @@ On streaming responses the routing-decision headers arrive up front, before the 
 - `POST /v1/audio/transcriptions` — STT (Whisper variants, Deepgram Nova 3, Flux, Smart Turn). Sync by default; add `async:true` (then poll `GET /v1/jobs/:id`) or a `webhook_url` for batch transcription of long files, or stream live over a WebSocket (see Realtime streaming below). See: https://aigateway.sh/reference#stt
 - `POST /v1/audio/speech` — TTS (Deepgram Aura 1/2, MeloTTS). See: https://aigateway.sh/reference#tts
 - `POST /v1/moderations` — content moderation via Llama Guard 3. See: https://aigateway.sh/reference#moderations
+
+## Anthropic Messages API (native)
+
+The gateway speaks the Anthropic Messages API natively, so the official `anthropic` SDK and Claude Code both work drop-in — just point them here.
+
+- `POST /v1/messages` — the Anthropic Messages API. For **Claude Code**: `export ANTHROPIC_BASE_URL="https://api.aigateway.sh"` and `export ANTHROPIC_API_KEY="sk-aig-..."`, then run `claude`.
+- `POST /anthropic/v1/messages` — for the **official Anthropic SDK**: `anthropic.Anthropic(base_url="https://api.aigateway.sh/anthropic", api_key="sk-aig-...")`. The SDK sends the key as `x-api-key` automatically.
+- `POST /v1/messages/count_tokens` (and `POST /anthropic/v1/messages/count_tokens`) — token counting; Claude Code uses this.
+- **Auth**: send the `sk-aig-...` key as `x-api-key` (the Anthropic SDK / Claude Code do this for you) or `Authorization: Bearer sk-aig-...`. The header `anthropic-version: 2023-06-01` is required by the clients.
+- **Models**: bare Claude names (`claude-opus-4.7`, `claude-sonnet-4.6`, `claude-haiku-4.5`) resolve to the `anthropic/*` catalog slugs — OR pass ANY AIgateway slug in `<provider>/<model>` form to run the Messages API on any model. e.g. `ANTHROPIC_MODEL=moonshot/kimi-k2.7-code` runs Claude Code on Kimi; `model="openai/gpt-5.4"` runs the Anthropic SDK on GPT-5.4.
+- **Streaming**: `stream:true` returns the full Anthropic SSE event sequence (`message_start`, `content_block_start`/`delta`/`stop`, `message_delta`, `message_stop`).
+
+Only Messages + count_tokens are served on this surface (no legacy completions, no batch).
 
 ## Utility endpoints
 
