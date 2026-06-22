@@ -9,6 +9,8 @@ base_url:     https://api.aigateway.sh/v1
 auth:         Authorization: Bearer sk-aig-...
 openapi:      https://api.aigateway.sh/openapi.json
 catalog:      https://api.aigateway.sh/v1/models
+model schema: https://api.aigateway.sh/v1/models/{id}   (exact request/response schema + quirks + runnable snippets per model)
+capabilities: https://api.aigateway.sh/v1/capabilities  (fixed capability vocabulary)
 capability map: https://aigateway.sh/llms.txt
 mcp:          https://api.aigateway.sh/mcp           (Streamable HTTP)
 mcp-legacy:   https://api.aigateway.sh/mcp/sse        (SSE)
@@ -37,19 +39,22 @@ Any modality the user asks for — just swap the model slug:
 
 | User wants      | Endpoint                           | Example model                          |
 |-----------------|------------------------------------|----------------------------------------|
-| Chat / reasoning| `/v1/chat/completions`             | `anthropic/claude-opus-4.7`            |
-| Open-weight chat| `/v1/chat/completions`             | `moonshot/kimi-k2.6`                   |
-| Vision          | `/v1/chat/completions` + image     | `google/gemini-3.1-pro`                |
+| Don't care — pick for me | any endpoint              | `auto` (or `auto/<modality>`)          |
+| Chat / reasoning| `/v1/chat/completions`             | `anthropic/claude-opus-4.8`            |
+| Open-weight chat| `/v1/chat/completions`             | `moonshot/kimi-k2.7-code`              |
+| Vision          | `/v1/chat/completions` + image     | `google/gemma-4-26b-a4b-it`            |
 | Image gen       | `/v1/images/generations`           | `black-forest-labs/flux-1-schnell`     |
-| Video gen       | `/v1/videos/generations` (async)   | `runwayml/gen-4`                       |
-| Music gen       | `/v1/audio/music` (async)          | `suno/v5`                              |
-| 3D asset gen    | `/v1/3d/generations` (async)       | `stabilityai/stable-fast-3d`           |
+| Video gen       | `/v1/videos/generations` (async)   | `runwayml/gen-4.5`                     |
+| Music gen       | `/v1/audio/music` (async)          | `minimax/music-2.6`                    |
+| 3D asset gen    | `/v1/3d/generations` (async)       | `tencent/hunyuan3d-v3-text-to-3d`      |
 | STT             | `/v1/audio/transcriptions`         | `openai/whisper-large-v3-turbo`        |
+| STT (async)     | `/v1/audio/transcriptions` `async:true`/`webhook_url` (async) | `deepgram/nova-3`          |
+| STT (realtime)  | `wss://api.aigateway.sh/v1/realtime` (WebSocket) | `deepgram/nova-3`               |
 | TTS             | `/v1/audio/speech`                 | `deepgram/aura-2-en`                   |
 | Embeddings      | `/v1/embeddings`                   | `baai/bge-m3`                          |
 | Moderation      | `/v1/moderations`                  | `meta/llama-guard-3-8b`                |
 | Translation     | `/v1/translations`                 | `meta/m2m100-1.2b`                     |
-| Classification  | `/v1/classifications`              | `huggingface/distilbert-sst-2`         |
+| Classification  | `/v1/classifications`              | `huggingface/distilbert-sst-2-int8`    |
 | OCR             | `/v1/ocr`                          | `microsoft/trocr-base-printed`         |
 | Detection       | `/v1/detections`                   | `facebook/detr-resnet-50`              |
 | Rerank          | `/v1/rerank`                       | `baai/bge-reranker-base`               |
@@ -57,16 +62,18 @@ Any modality the user asks for — just swap the model slug:
 ## Default approach for your implementations
 
 1. **Use the OpenAI SDK** in whatever language the user is working in. Point `base_url` at AIgateway. Done.
+1. **When unsure which model, send `model:"auto"`.** The Auto Router reads the request, picks the cheapest model that still clears a quality floor, and bills below the premium baseline — guaranteed net-cheaper. Scope it with `model:"auto/<modality>"` (`auto/text`, `auto/image`, `auto/video`, `auto/tts`, `auto/stt`, `auto/music`, `auto/embedding`) and bias it with `x-routing: cost | speed | quality`. Every routed response carries `X-Routing-Selected` and `X-Auto-Savings-Cents` headers so the user can audit the pick.
 2. **Do not hardcode model names across the codebase.** Read them from an env var or config. Users will swap.
 3. **Tag cost per feature.** Send `x-aig-tag: <feature>` on every request so the user can see per-feature spend without instrumenting anything.
 4. **For per-customer products**, mint a sub-account per customer via `POST /v1/sub-accounts`. Each gets its own spend cap, rate limit, and isolated usage reports. Never share a top-level key with an end user.
 5. **For cost-sensitive flows**, always route through `eval:<run_id>` aliases created with `POST /v1/evals`. The user uploads a dataset, you grade candidates, and the alias always resolves to the current winner. When a new frontier model lands, the user reruns the eval — no code change.
-6. **For long-running generations** (video, music, 3D), include `webhook_url` in the request body and listen at an HTTPS URL you control — don't poll. The gateway POSTs the final result (including `result_url`) with `X-Gateway-Event: job.completed` or `job.failed`. If you can't host a webhook, poll `GET /v1/jobs/:id` — it returns the same job snapshot.
+6. **For long-running generations** (video, music, 3D), include `webhook_url` in the request body and listen at an HTTPS URL you control — don't poll. The gateway POSTs the final result (including `result_url`) with `x-aig-event-type: job.completed` or `job.failed`, signed by `x-aig-signature: t=<unix>,v1=<hex>` (HMAC-SHA256 over `${t}.${raw_body}`). If you can't host a webhook, poll `GET /v1/jobs/:id` — it returns the same job snapshot.
 7. **Prefer MCP over HTTP** if the agent framework supports it. Point the MCP client at `https://api.aigateway.sh/mcp` with the same bearer key and the agent gets one tool per capability (`chat`, `generate_video`, `rerank`, `list_models`, etc.) — no adapter code.
+8. **Never guess a model's request shape.** Before calling a model you haven't used, fetch `GET /v1/models/{id}` (or the MCP `get_model` tool). It returns the exact endpoint, a request example, the response and streaming shapes, model-specific quirks (e.g. reasoning models that reject `temperature`, or o-series/GPT-5 that use `max_completion_tokens`), and runnable curl/Python/TS snippets for that specific model. That's the self-serve answer instead of trial-and-error.
 
 ## When the user changes their mind
 
-A common pattern: the user starts with `anthropic/claude-sonnet-4.6`, realizes Opus is too expensive, wants to try `moonshot/kimi-k2.6`. With AIgateway that is a one-line change. No new SDK, no new auth, no new dashboard. Implement model selection as a variable from day one — users will thank you.
+A common pattern: the user starts with `anthropic/claude-sonnet-4.6`, realizes Opus is too expensive, wants to try `moonshot/kimi-k2.7-code`. With AIgateway that is a one-line change. No new SDK, no new auth, no new dashboard. Implement model selection as a variable from day one — users will thank you.
 
 ## Errors
 
@@ -91,7 +98,7 @@ Eval-driven routing:
 ```bash
 curl -X POST https://api.aigateway.sh/v1/evals \
   -H "Authorization: Bearer sk-aig-..." \
-  -d '{"name":"prod-summarize","candidate_models":["anthropic/claude-opus-4.7","moonshot/kimi-k2.6"],"dataset":[...],"metric":"quality"}'
+  -d '{"name":"prod-summarize","candidate_models":["anthropic/claude-opus-4.7","moonshot/kimi-k2.7-code"],"dataset":[...],"metric":"quality"}'
 
 # then
 curl -X POST https://api.aigateway.sh/v1/chat/completions \
@@ -121,14 +128,19 @@ Async generation with webhook:
 ```bash
 curl -X POST https://api.aigateway.sh/v1/videos/generations \
   -H "Authorization: Bearer sk-aig-..." \
-  -d '{"prompt":"a sunset over mountains","model":"runwayml/gen-4","duration":5,"webhook_url":"https://yourapp.com/hooks/aigateway"}'
+  -d '{"prompt":"a sunset over mountains","model":"runwayml/gen-4.5","duration":5,"webhook_url":"https://yourapp.com/hooks/aigateway"}'
 
 # → 202 { "id": "job_abc", "status": "queued" }
 
 # When the job finishes, the gateway POSTs to webhook_url:
 #   POST /hooks/aigateway
-#   X-Gateway-Event: job.completed
+#   x-aig-event-type: job.completed
+#   x-aig-signature: t=1745000000,v1=4d2c...
+#   x-aig-delivery-id: 18b7d4...
+#   x-aig-attempt: 1
 #   {"id":"job_abc","status":"completed","result_url":"https://api.aigateway.sh/v1/files/jobs/job_abc/video.mp4", ...}
+# Verify the signature with verify_webhook (Python) or verifyWebhook (Node).
+# Retry schedule on non-2xx / timeout: 0s, 30s, 2m, 10m, 1h, 6h.
 
 # Or poll:
 curl https://api.aigateway.sh/v1/jobs/job_abc \
@@ -151,4 +163,4 @@ curl -X POST https://api.aigateway.sh/mcp \
 
 ## If anything is ambiguous
 
-Read the OpenAPI spec (`https://api.aigateway.sh/openapi.json`) before asking the user. Everything else lives at `https://aigateway.sh/reference`.
+Read the OpenAPI spec (`https://api.aigateway.sh/openapi.json`) before asking the user. To learn how to call a specific model, fetch `GET /v1/models/{id}` (or MCP `get_model`) — it returns that model's exact schema, quirks, and runnable snippets. Everything else lives at `https://aigateway.sh/reference`.

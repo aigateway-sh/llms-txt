@@ -3,214 +3,2032 @@
 > Every model routed through AIgateway, with price, context, capabilities, and release date.
 > Same endpoint (https://api.aigateway.sh/v1) for all of them. Same auth. OpenAI-compatible request shape.
 
-> Generated 2026-04-22T12:11:01.140Z · catalog size 160
+> Generated 2026-06-22T17:22:58.523Z · catalog size 978
+
+## Comparison matrix — frontier models
+
+| Model | Context | Input / 1M | Output / 1M | Tools | Vision | Reasoning |
+|---|---|---|---|---|---|---|
+| anthropic/claude-opus-4.8 | 1M | $5 | $25 | yes | yes | yes |
+| anthropic/claude-sonnet-4.6 | 200K | $3 | $15 | yes | yes | yes |
+| anthropic/claude-haiku-4.5 | 200K | $1 | $5 | yes | yes | no |
+| openai/gpt-5.5 | 1M | $5 | $30 | yes | yes | yes |
+| openai/gpt-5.4 | 1M | $2.50 | $15 | yes | yes | yes |
+| openai/gpt-5.4-mini | 128K | $0.75 | $4.50 | yes | yes | yes |
+| google/gemini-3.1-pro | 1M | $2 | $12 | yes | yes | yes |
+| google/gemini-3.1-flash-lite | 1M | $0.25 | $1.50 | yes | yes | no |
+| moonshot/kimi-k2.7-code | 262K | $0.95 | $4 | yes | yes | yes |
+
+## Pricing table (all catalog models)
+
+| Slug | Modality | Input / 1M | Output / 1M |
+|---|---|---|---|
+| anthropic/claude-opus-4.8 | text | $5.00 | $25.00 |
+| deepseek/deepseek-v4-pro | text | $1.74 | $3.48 |
+| minimax/m3 | text | $0.300 | $1.20 |
+| google/gemini-3.1-pro | text | $2.00 | $12.00 |
+| anthropic/claude-sonnet-4.6 | text | $3.00 | $15.00 |
+| openai/gpt-5.5 | text | $5.00 | $30.00 |
+| openai/o3 | text | $2.00 | $8.00 |
+| google/gemini-2.5-pro | text | $1.25 | $10.00 |
+| moonshot/kimi-k2.7-code | text | $0.950 | $4.00 |
+| alibaba/qwen3.5-397b-a17b | text | $0.600 | $3.60 |
+| google/gemini-2.5-flash | text | $0.300 | $2.50 |
+| openai/gpt-5.5-pro | text | $30.00 | $180.00 |
+| xai/grok-4.20-multi-agent-0309 | text | $2.00 | $6.00 |
+| openai/gpt-5.4-mini | text | $0.750 | $4.50 |
+| openai/gpt-oss-120b | text | $0.350 | $0.750 |
+| anthropic/claude-haiku-4.5 | text | $1.00 | $5.00 |
+| openai/o4-mini | text | $1.10 | $4.40 |
+| perplexity/sonar-reasoning-pro | text | $2.00 | $8.00 |
+| xai/grok-imagine-video-1.5-preview | video | $0.080/sec | — |
+| xai/grok-imagine-image-quality | image | $0.0500/img | — |
+| recraft/recraftv4-1-vector | image | $0.0800/img | — |
+| recraft/recraftv4-1-utility-pro-vector | image | $0.3000/img | — |
+| google/gemma-4-26b-a4b-it | text | $0.100 | $0.300 |
+| alibaba/hh1-t2v | video | $0.280/sec | — |
+| alibaba/wan-2.7-i2v | video | $0.100/sec | — |
+| nvidia/nemotron-3-120b-a12b | text | $0.500 | $1.50 |
+| perplexity/sonar-deep-research | text | $2.00 | $8.00 |
+| zai-org/glm-5.2 | text | $1.40 | $4.40 |
+| xai/grok-stt | audio-stt | $0.0017/min | — |
+| xai/grok-tts | audio-tts | $0.0150/1K-chars | — |
+| black-forest-labs/flux-2-flex | image | $0.0000/img | — |
+| black-forest-labs/flux-2-max | image | $0.0000/img | — |
+| black-forest-labs/flux-2-pro-preview | image | $0.0000/img | — |
+| assemblyai/universal-3-pro | audio-stt | $0.0035/min | — |
+| anthropic/claude-opus-4.5 | text | $5.00 | $25.00 |
+| anthropic/claude-opus-4.6 | text | $5.00 | $25.00 |
+| anthropic/claude-opus-4.7 | text | $5.00 | $25.00 |
+| anthropic/claude-sonnet-4 | text | $3.00 | $15.00 |
+| anthropic/claude-sonnet-4.5 | text | $3.00 | $15.00 |
+| openai/gpt-image-1.5 | image | $0.0000/img | — |
+| openai/gpt-image-2 | image | $0.0000/img | — |
+| openai/gpt-4.1 | text | $2.00 | $8.00 |
+| openai/gpt-4.1-mini | text | $0.400 | $1.60 |
+| openai/gpt-4.1-nano | text | $0.100 | $0.400 |
+| openai/gpt-4o | text | $2.50 | $10.00 |
+| openai/gpt-4o-transcribe | audio-stt | $0.0060/min | — |
+| openai/gpt-4o-mini | text | $0.150 | $0.600 |
+| openai/gpt-5 | text | $1.25 | $10.00 |
+| openai/gpt-5-chat | text | $1.25 | $10.00 |
+| openai/gpt-5-mini | text | $0.250 | $2.00 |
+| openai/gpt-5-nano | text | $0.050 | $0.400 |
+| openai/gpt-5.1 | text | $1.25 | $10.00 |
+| openai/gpt-5.1-chat | text | $1.25 | $10.00 |
+| openai/gpt-5.4 | text | $2.50 | $15.00 |
+| openai/gpt-5.4-nano | text | $0.200 | $1.25 |
+| openai/gpt-5.4-pro | text | $30.00 | $180.00 |
+| google/gemini-2.5-flash-lite | text | $0.100 | $0.400 |
+| google/gemini-3-flash | text | $0.500 | $3.00 |
+| google/gemini-3.1-flash-lite | text | $0.250 | $1.50 |
+| google/gemini-3.1-flash-tts | audio-tts | $0.0000/1K-chars | — |
+| xai/grok-4.20-0309-non-reasoning | text | $2.00 | $6.00 |
+| xai/grok-4.20-0309-reasoning | text | $2.00 | $6.00 |
+| xai/grok-4.3 | text | $1.25 | $2.50 |
+| xai/grok-imagine-image | image | $0.0200/img | — |
+| xai/grok-imagine-video | video | $0.050/sec | — |
+| alibaba/hh1-i2v | video | $0.280/sec | — |
+| google/imagen-4 | image | $0.0400/img | — |
+| inworld/tts-1.5-max | audio-tts | $0.0350/1K-chars | — |
+| inworld/tts-1.5-mini | audio-tts | $0.0150/1K-chars | — |
+| inworld/tts-2 | audio-tts | $0.0250/1K-chars | — |
+| minimax/hailuo-2.3 | video | $0.047/sec | — |
+| minimax/hailuo-2.3-fast | video | $0.032/sec | — |
+| minimax/m2.7 | text | $0.300 | $1.20 |
+| minimax/music-2.6 | music | $0.005/sec | — |
+| minimax/speech-2.8-hd | audio-tts | $0.1000/1K-chars | — |
+| minimax/speech-2.8-turbo | audio-tts | $0.0600/1K-chars | — |
+| google/nano-banana | image | $0.0000/img | — |
+| google/nano-banana-2 | image | $0.0000/img | — |
+| google/nano-banana-pro | image | $0.1340/img | — |
+| pixverse/v5.6 | video | $0.080/sec | — |
+| pixverse/v6 | video | $0.005/sec | — |
+| alibaba/qwen3-max | text | $1.20 | $6.00 |
+| recraft/recraftv3 | image | $0.0400/img | — |
+| recraft/recraftv4 | image | $0.0400/img | — |
+| recraft/recraftv4-pro | image | $0.2500/img | — |
+| recraft/recraftv4-pro-vector | image | $0.3000/img | — |
+| recraft/recraftv4-vector | image | $0.0800/img | — |
+| recraft/recraftv4-1 | image | $0.0400/img | — |
+| recraft/recraftv4-1-pro | image | $0.2500/img | — |
+| recraft/recraftv4-1-pro-vector | image | $0.3000/img | — |
+| recraft/recraftv4-1-utility | image | $0.0400/img | — |
+| recraft/recraftv4-1-utility-pro | image | $0.2500/img | — |
+| recraft/recraftv4-1-utility-vector | image | $0.0800/img | — |
+| runwayml/gen-4.5 | video | $0.120/sec | — |
+| bytedance/seedance-2.0 | video | $0.014/sec | — |
+| bytedance/seedance-2.0-fast | video | $0.011/sec | — |
+| bytedance/seedream-4.0 | image | $0.0300/img | — |
+| bytedance/seedream-4.5 | image | $0.0400/img | — |
+| bytedance/seedream-5-lite | image | $0.0350/img | — |
+| openai/tts-1 | audio-tts | $0.0150/1K-chars | — |
+| openai/tts-1-hd | audio-tts | $0.0300/1K-chars | — |
+| google/veo-3 | video | $0.200/sec | — |
+| google/veo-3-fast | video | $0.100/sec | — |
+| google/veo-3.1 | video | $0.400/sec | — |
+| google/veo-3.1-fast | video | $0.080/sec | — |
+| vidu/q3-pro | video | $0.125/sec | — |
+| vidu/q3-turbo | video | $0.060/sec | — |
+| alibaba/wan-2.6-image | image | $0.0300/img | — |
+| openai/o3-mini | text | $1.10 | $4.40 |
+| moonshot/kimi-k2.6 | text | $0.950 | $4.00 |
+| zai-org/glm-4.7-flash | text | $0.060 | $0.400 |
+| black-forest-labs/flux-2-klein-9b | image | $0.0400/img | — |
+| black-forest-labs/flux-2-klein-4b | image | $0.0012/img | — |
+| black-forest-labs/flux-2-dev | image | $0.0012/img | — |
+| deepgram/aura-2-es | audio-tts | $0.0120/1K-chars | — |
+| deepgram/aura-2-en | audio-tts | $0.0300/1K-chars | — |
+| ibm-granite/granite-4.0-h-micro | text | $0.017 | $0.112 |
+| deepgram/flux | audio-stt | $0.0077/min | — |
+| pfnet/plamo-embedding-1b | embedding | $0.019 | $0.000 |
+| aisingapore/gemma-sea-lion-v4-27b-it | text | $0.351 | $0.555 |
+| xai/grok-4-fast | text | $0.500 | $2.00 |
+| google/embeddinggemma-300m | embedding | $0.020 | $0.000 |
+| deepgram/aura-1 | audio-tts | $0.0100/1K-chars | — |
+| leonardo/phoenix-1.0 | image | $0.0030/img | — |
+| leonardo/lucid-origin | image | $0.0030/img | — |
+| openai/gpt-oss-20b | text | $0.200 | $0.300 |
+| xai/grok-4 | text | $5.00 | $15.00 |
+| qwen/qwen3-embedding-0.6b | embedding | $0.012 | $0.000 |
+| deepgram/nova-3 | audio-stt | $0.0052/min | — |
+| qwen/qwen3-30b-a3b-fp8 | text | $0.051 | $0.335 |
+| meta/llama-4-scout-17b-16e-instruct | text | $0.270 | $0.850 |
+| mistralai/mistral-small-3.1-24b-instruct | text | $0.350 | $0.550 |
+| qwen/qwq-32b | reasoning | $0.200 | $0.400 |
+| qwen/qwen2.5-coder-32b-instruct | text | $0.660 | $1.00 |
+| baai/bge-reranker-base | rerank | $0.001 | $0.000 |
+| meta/llama-guard-3-8b | moderation | $0.484 | $0.030 |
+| deepseek/deepseek-r1-distill-qwen-32b | reasoning | $0.500 | $4.88 |
+| meta/llama-3.3-70b-instruct-fp8-fast | text | $0.290 | $2.25 |
+| meta/llama-3.2-3b-instruct | text | $0.051 | $0.335 |
+| meta/llama-3.2-1b-instruct | text | $0.027 | $0.201 |
+| black-forest-labs/flux-1-schnell | image | $0.0008/img | — |
+| meta/llama-3.1-8b-instruct-fp8 | text | $0.152 | $0.287 |
+| myshell-ai/melotts | audio-tts | $0.0050/1K-chars | — |
+| baai/bge-m3 | embedding | $0.012 | $0.000 |
+| openai/whisper-large-v3-turbo | audio-stt | $0.0060/min | — |
+| openai/whisper-tiny-en | audio-stt | $0.0040/min | — |
+| google/gemma-2b-it-lora | text | $0.030 | $0.060 |
+| meta-llama/llama-2-7b-chat-hf-lora | text | $0.040 | $0.080 |
+| google/gemma-7b-it-lora | text | $0.080 | $0.160 |
+| mistral/mistral-7b-instruct-v0.2-lora | text | $0.050 | $0.100 |
+| runwayml/stable-diffusion-v1-5-inpainting | image | $0.0008/img | — |
+| bytedance/stable-diffusion-xl-lightning | image | $0.0008/img | — |
+| lykon/dreamshaper-8-lcm | image | $0.0008/img | — |
+| runwayml/stable-diffusion-v1-5-img2img | image | $0.0008/img | — |
+| stabilityai/stable-diffusion-xl-base-1.0 | image | $0.0008/img | — |
+| baai/bge-small-en-v1.5 | embedding | $0.020 | $0.000 |
+| baai/bge-large-en-v1.5 | embedding | $0.204 | $0.000 |
+| openai/whisper | audio-stt | $0.0040/min | — |
+| baai/bge-base-en-v1.5 | embedding | $0.067 | $0.000 |
+| alibaba/happy-horse/image-to-video | video | $0.140/sec | — |
+| alibaba/happy-horse/reference-to-video | video | $0.140/sec | — |
+| alibaba/happy-horse/text-to-video | video | $0.140/sec | — |
+| alibaba/happy-horse/video-edit | video | $0.140/sec | — |
+| bria/bria_video_eraser/erase/keypoints | video | $0.140/sec | — |
+| bria/bria_video_eraser/erase/mask | video | $0.140/sec | — |
+| bria/bria_video_eraser/erase/prompt | video | $0.140/sec | — |
+| bria/embed-product | image | $0.0400/img | — |
+| bria/fibo-bbq-preview/generate | image | $0.0400/img | — |
+| bria/fibo-edit/add_object_by_text | image | $0.0400/img | — |
+| bria/fibo-edit/blend | image | $0.0400/img | — |
+| bria/fibo-edit/colorize | image | $0.0400/img | — |
+| bria/fibo-edit/edit | image | $0.0400/img | — |
+| bria/fibo-edit/erase_by_text | image | $0.0400/img | — |
+| bria/fibo-edit/relight | image | $0.0400/img | — |
+| bria/fibo-edit/replace_object_by_text | image | $0.0400/img | — |
+| bria/fibo-edit/reseason | image | $0.0400/img | — |
+| bria/fibo-edit/restore | image | $0.0400/img | — |
+| bria/fibo-edit/restyle | image | $0.0400/img | — |
+| bria/fibo-edit/rewrite_text | image | $0.0400/img | — |
+| bria/fibo-edit/sketch_to_colored_image | image | $0.0400/img | — |
+| bria/fibo-lite/generate | image | $0.0360/img | — |
+| bria/fibo/generate | image | $0.0400/img | — |
+| bria/genfill/v2 | image | $0.0400/img | — |
+| bria/replace-background | image | $0.0400/img | — |
+| bria/upscale/creative | image | $0.0400/img | — |
+| bria/video/background-removal | video | $0.004/sec | — |
+| bria/video/erase/keypoints | video | $0.140/sec | — |
+| bria/video/erase/mask | video | $0.140/sec | — |
+| bria/video/erase/prompt | video | $0.140/sec | — |
+| bria/video/increase-resolution | video | $0.140/sec | — |
+| bytedance/lynx | video | $0.600/sec | — |
+| bytedance/seedance-2.0/fast/image-to-video | video | $0.011/sec | — |
+| bytedance/seedance-2.0/fast/reference-to-video | video | $0.011/sec | — |
+| bytedance/seedance-2.0/image-to-video | video | $0.014/sec | — |
+| bytedance/seedance-2.0/reference-to-video | video | $0.014/sec | — |
+| clarityai/crystal-upscaler | image | $0.0160/img | — |
+| clarityai/crystal-video-upscaler | video | $1.000/sec | — |
+| decart/lucy-edit/pro | video | $0.100/sec | — |
+| decart/lucy-restyle | video | $0.010/sec | — |
+| decart/lucy2-vton/realtime | video | $0.020/sec | — |
+| ace-step/ace-step | music | $0.000/sec | — |
+| ace-step/ace-step-audio-inpaint | music | $0.000/sec | — |
+| ace-step/ace-step-audio-outpaint | music | $0.000/sec | — |
+| ace-step/ace-step-audio-to-audio | music | $0.000/sec | — |
+| ace-step/ace-step-prompt-to-audio | music | $0.000/sec | — |
+| bytedance/bagel | image | $0.1000/img | — |
+| bytedance/bagel-edit | image | $0.1000/img | — |
+| prama-labs/ben-v2-image | image | $0.0250/img | — |
+| prama-labs/ben-v2-video | video | $0.001/sec | — |
+| bytedance/bitdance | image | $0.0100/img | — |
+| bria/bria-background-remove | image | $0.0180/img | — |
+| bria/bria-background-replace | image | $0.0400/img | — |
+| bria/bria-eraser | image | $0.0400/img | — |
+| bria/bria-expand | image | $0.0400/img | — |
+| bria/bria-genfill | image | $0.0400/img | — |
+| bria/bria-product-shot | image | $0.0400/img | — |
+| bria/bria-reimagine | image | $0.0400/img | — |
+| bria/bria-text-to-image-base | image | $0.0400/img | — |
+| bria/bria-text-to-image-fast | image | $0.0280/img | — |
+| bria/bria-text-to-image-hd | image | $0.0400/img | — |
+| bytedance/bytedance-upscaler-upscale-video | video | $0.007/sec | — |
+| bytedance/bytedance-dreamactor-v2 | video | $0.050/sec | — |
+| bytedance/bytedance-dreamina-v3.1-text-to-image | image | $0.0300/img | — |
+| bytedance/bytedance-omnihuman | video | $0.140/sec | — |
+| bytedance/bytedance-omnihuman-v1.5 | video | $0.160/sec | — |
+| bytedance/bytedance-seed-speech-tts-v2 | audio-tts | $0.0300/1K-chars | — |
+| bytedance/bytedance-seedream-v4.5-edit | image | $0.0400/img | — |
+| bytedance/bytedance-seedream-v4.5-text-to-image | image | $0.0400/img | — |
+| bytedance/bytedance-seedream-v4-edit | image | $0.0300/img | — |
+| bytedance/bytedance-seedream-v4-text-to-image | image | $0.0300/img | — |
+| bytedance/bytedance-seedream-v5-lite-edit | image | $0.0350/img | — |
+| bytedance/bytedance-seedream-v5-lite-text-to-image | image | $0.0350/img | — |
+| resemble-ai/chatterbox-text-to-speech | audio-tts | $0.0250/1K-chars | — |
+| resemble-ai/chatterbox-text-to-speech-multilingual | audio-tts | $0.0250/1K-chars | — |
+| nvidia/chrono-edit | image | $0.0100/img | — |
+| nvidia/chrono-edit-lora | image | $0.0200/img | — |
+| nvidia/chrono-edit-lora-gallery-upscaler | image | $0.0300/img | — |
+| thudm/cogvideox-5b | video | $0.200/sec | — |
+| thudm/cogvideox-5b-image-to-video | video | $0.200/sec | — |
+| thudm/cogvideox-5b-video-to-video | video | $0.200/sec | — |
+| thudm/cogview4 | image | $0.1000/img | — |
+| nvidia/cosmos-predict-2.5-distilled-text-to-video | video | $0.080/sec | — |
+| nvidia/cosmos-predict-2.5-image-to-video | video | $0.200/sec | — |
+| nvidia/cosmos-predict-2.5-text-to-video | video | $0.200/sec | — |
+| nvidia/cosmos-predict-2.5-video-to-video | video | $0.200/sec | — |
+| bytedance/ddcolor | image | $0.0010/img | — |
+| nari-labs/dia-tts | audio-tts | $0.0400/1K-chars | — |
+| nari-labs/dia-tts-voice-clone | music | $0.040/sec | — |
+| bytedance/dreamomni2-edit | image | $0.0500/img | — |
+| elevenlabs/elevenlabs-audio-isolation | music | $0.100/sec | — |
+| elevenlabs/elevenlabs-music | music | $0.8000/min | — |
+| elevenlabs/elevenlabs-sound-effects-v2 | music | $0.002/sec | — |
+| elevenlabs/elevenlabs-speech-to-text | audio-stt | $0.0300/min | — |
+| elevenlabs/elevenlabs-speech-to-text-scribe-v2 | audio-stt | $0.0080/min | — |
+| elevenlabs/elevenlabs-text-to-dialogue-eleven-v3 | audio-tts | $0.1000/1K-chars | — |
+| elevenlabs/elevenlabs-tts-eleven-v3 | audio-tts | $0.1000/1K-chars | — |
+| elevenlabs/elevenlabs-tts-multilingual-v2 | audio-tts | $0.1000/1K-chars | — |
+| elevenlabs/elevenlabs-tts-turbo-v2.5 | audio-tts | $0.0500/1K-chars | — |
+| elevenlabs/elevenlabs-voice-changer | music | $0.300/sec | — |
+| meta/emu-3.5-image-edit-image | image | $0.1500/img | — |
+| meta/emu-3.5-image-text-to-image | image | $0.1500/img | — |
+| baidu/ernie-image | image | $0.0300/img | — |
+| baidu/ernie-image-lora | image | $0.0350/img | — |
+| baidu/ernie-image-lora-turbo | image | $0.0150/img | — |
+| baidu/ernie-image-turbo | image | $0.0100/img | — |
+| bytedance/evf-sam | image | $0.0050/img | — |
+| fashn-ai/fashn-tryon-v1.5 | image | $0.0750/img | — |
+| fashn-ai/fashn-tryon-v1.6 | image | $0.0750/img | — |
+| black-forest-labs/flux-1-dev | image | $0.0250/img | — |
+| black-forest-labs/flux-1-dev-image-to-image | image | $0.0300/img | — |
+| black-forest-labs/flux-1-dev-redux | image | $0.0250/img | — |
+| black-forest-labs/flux-1-krea | image | $0.0250/img | — |
+| black-forest-labs/flux-1-krea-image-to-image | image | $0.0250/img | — |
+| black-forest-labs/flux-1-krea-redux | image | $0.0250/img | — |
+| black-forest-labs/flux-1-schnell-redux | image | $0.0250/img | — |
+| black-forest-labs/flux-1-srpo | image | $0.0250/img | — |
+| black-forest-labs/flux-1-srpo-image-to-image | image | $0.0250/img | — |
+| black-forest-labs/flux-2-flex-edit | image | $0.0500/img | — |
+| black-forest-labs/flux-2-lora-gallery-add-background | image | $0.0210/img | — |
+| black-forest-labs/flux-2-lora-gallery-apartment-staging | image | $0.0210/img | — |
+| black-forest-labs/flux-2-lora-gallery-ballpoint-pen-sketch | image | $0.0210/img | — |
+| black-forest-labs/flux-2-lora-gallery-digital-comic-art | image | $0.0210/img | — |
+| black-forest-labs/flux-2-lora-gallery-face-to-full-portrait | image | $0.0210/img | — |
+| black-forest-labs/flux-2-lora-gallery-hdr-style | image | $0.0210/img | — |
+| black-forest-labs/flux-2-lora-gallery-multiple-angles | image | $0.0210/img | — |
+| black-forest-labs/flux-2-lora-gallery-realism | image | $0.0210/img | — |
+| black-forest-labs/flux-2-lora-gallery-satellite-view-style | image | $0.0210/img | — |
+| black-forest-labs/flux-2-lora-gallery-sepia-vintage | image | $0.0210/img | — |
+| black-forest-labs/flux-2-lora-gallery-virtual-tryon | image | $0.0210/img | — |
+| black-forest-labs/flux-2-max-edit | image | $0.0700/img | — |
+| black-forest-labs/flux-2-pro | image | $0.0300/img | — |
+| black-forest-labs/flux-2-pro-edit | image | $0.0300/img | — |
+| black-forest-labs/flux-2-pro-outpaint | image | $0.0300/img | — |
+| black-forest-labs/flux-2-klein-4b-base-edit-lora | image | $0.0160/img | — |
+| black-forest-labs/flux-2-klein-4b-base-lora | image | $0.0160/img | — |
+| black-forest-labs/flux-2-klein-4b-edit | image | $0.0090/img | — |
+| black-forest-labs/flux-2-klein-9b-base-edit-lora | image | $0.0200/img | — |
+| black-forest-labs/flux-2-klein-9b-base-lora | image | $0.0200/img | — |
+| black-forest-labs/flux-2-klein-9b-edit | image | $0.0110/img | — |
+| black-forest-labs/flux-2-klein-9b-edit-lora | image | $0.0200/img | — |
+| black-forest-labs/flux-2-lora | image | $0.0210/img | — |
+| black-forest-labs/flux-2-lora-edit | image | $0.0210/img | — |
+| black-forest-labs/flux-2-turbo | image | $0.0080/img | — |
+| black-forest-labs/flux-control-lora-canny | image | $0.0400/img | — |
+| black-forest-labs/flux-control-lora-canny-image-to-image | image | $0.0400/img | — |
+| black-forest-labs/flux-control-lora-depth | image | $0.0400/img | — |
+| black-forest-labs/flux-control-lora-depth-image-to-image | image | $0.0400/img | — |
+| black-forest-labs/flux-general | image | $0.0750/img | — |
+| black-forest-labs/flux-general-image-to-image | image | $0.0750/img | — |
+| black-forest-labs/flux-general-inpainting | image | $0.0750/img | — |
+| black-forest-labs/flux-kontext-lora | image | $0.0350/img | — |
+| black-forest-labs/flux-kontext-lora-inpaint | image | $0.0350/img | — |
+| black-forest-labs/flux-kontext-lora-text-to-image | image | $0.0350/img | — |
+| black-forest-labs/flux-krea-lora | image | $0.0350/img | — |
+| black-forest-labs/flux-krea-lora-image-to-image | image | $0.0350/img | — |
+| black-forest-labs/flux-krea-lora-inpainting | image | $0.0350/img | — |
+| black-forest-labs/flux-krea-lora-stream | image | $0.0350/img | — |
+| black-forest-labs/flux-lora | image | $0.0350/img | — |
+| black-forest-labs/flux-lora-canny | image | $0.0350/img | — |
+| black-forest-labs/flux-lora-depth | image | $0.0350/img | — |
+| black-forest-labs/flux-lora-fill | image | $0.0350/img | — |
+| black-forest-labs/flux-lora-image-to-image | image | $0.0350/img | — |
+| black-forest-labs/flux-lora-inpainting | image | $0.0350/img | — |
+| black-forest-labs/flux-lora-stream | image | $0.0350/img | — |
+| black-forest-labs/flux-pro-kontext | image | $0.0400/img | — |
+| black-forest-labs/flux-pro-kontext-max | image | $0.0800/img | — |
+| black-forest-labs/flux-pro-kontext-max-multi | image | $0.0800/img | — |
+| black-forest-labs/flux-pro-kontext-max-text-to-image | image | $0.0800/img | — |
+| black-forest-labs/flux-pro-kontext-multi | image | $0.0400/img | — |
+| black-forest-labs/flux-pro-kontext-text-to-image | image | $0.0400/img | — |
+| black-forest-labs/flux-pro-v1.1 | image | $0.0400/img | — |
+| black-forest-labs/flux-pro-v1.1-ultra | image | $0.0600/img | — |
+| black-forest-labs/flux-pro-v1.1-ultra-finetuned | image | $0.0700/img | — |
+| black-forest-labs/flux-pro-v1.1-ultra-redux | image | $0.0500/img | — |
+| black-forest-labs/flux-pro-v1.1-redux | image | $0.0500/img | — |
+| black-forest-labs/flux-pro-v1-erase | image | $0.0040/img | — |
+| black-forest-labs/flux-pro-v1-fill | image | $0.0500/img | — |
+| black-forest-labs/flux-pro-v1-fill-finetuned | image | $0.0600/img | — |
+| black-forest-labs/flux-pro-v1-vto | image | $0.0050/img | — |
+| black-forest-labs/flux-pulid | image | $0.0333/img | — |
+| black-forest-labs/flux-subject | image | $0.0400/img | — |
+| black-forest-labs/flux-vision-upscaler | image | $0.1000/img | — |
+| stanford/framepack | video | $0.033/sec | — |
+| stanford/framepack-f1 | video | $0.033/sec | — |
+| stanford/framepack-flf2v | video | $0.033/sec | — |
+| google/gemini-25-flash-image | image | $0.0398/img | — |
+| google/gemini-25-flash-image-edit | image | $0.0398/img | — |
+| google/gemini-3-pro-image-preview | image | $0.1500/img | — |
+| google/gemini-3-pro-image-preview-edit | image | $0.1500/img | — |
+| google/gemini-3.1-flash-image-preview | image | $0.0800/img | — |
+| google/gemini-3.1-flash-image-preview-edit | image | $0.0800/img | — |
+| thudm/glm-image | image | $0.0500/img | — |
+| thudm/glm-image-image-to-image | image | $0.0500/img | — |
+| openai/gpt-image-1-mini | image | $1.0000/img | — |
+| openai/gpt-image-1-mini-edit | image | $1.0000/img | — |
+| openai/gpt-image-1.5-edit | image | $1.0000/img | — |
+| openai/gpt-image-1-edit-image | image | $1.0000/img | — |
+| openai/gpt-image-1-text-to-image | image | $1.0000/img | — |
+| heygen/heygen-avatar3-digital-twin | video | $0.034/sec | — |
+| heygen/heygen-avatar4-digital-twin | video | $0.100/sec | — |
+| heygen/heygen-avatar4-image-to-video | video | $0.100/sec | — |
+| heygen/heygen-avatar5-digital-twin | video | $0.100/sec | — |
+| heygen/heygen-v2-translate-precision | video | $0.050/sec | — |
+| heygen/heygen-v2-translate-speed | video | $0.050/sec | — |
+| heygen/heygen-v2-video-agent | video | $0.034/sec | — |
+| heygen/heygen-v3-lipsync-precision | video | $0.100/sec | — |
+| heygen/heygen-v3-lipsync-speed | video | $0.050/sec | — |
+| heygen/heygen-v3-video-agent | video | $0.034/sec | — |
+| hidream/hidream-i1-dev | image | $0.0300/img | — |
+| hidream/hidream-i1-fast | image | $0.0100/img | — |
+| hidream/hidream-i1-full | image | $0.0500/img | — |
+| hidream/hidream-i1-full-image-to-image | image | $0.0500/img | — |
+| hidream/hidream-o1-image | image | $0.0100/img | — |
+| hidream/hidream-o1-image-dev | image | $0.0050/img | — |
+| hidream/hidream-o1-image-dev-edit | image | $0.0100/img | — |
+| hidream/hidream-o1-image-edit | image | $0.0100/img | — |
+| tencent/hunyuan_world | image | $0.1500/img | — |
+| tencent/hunyuan_world-image-to-world | 3d | — | — |
+| tencent/hunyuan-3d-v3.1-pro-image-to-3d | 3d | — | — |
+| tencent/hunyuan-3d-v3.1-rapid-image-to-3d | 3d | — | — |
+| tencent/hunyuan-3d-v3.1-rapid-text-to-3d | 3d | — | — |
+| tencent/hunyuan-image-v2.1-text-to-image | image | $0.1000/img | — |
+| tencent/hunyuan-image-v3-instruct-text-to-image | image | $0.0900/img | — |
+| tencent/hunyuan-image-v3-text-to-image | image | $0.1000/img | — |
+| tencent/hunyuan-motion | 3d | — | — |
+| tencent/hunyuan-motion-fast | 3d | — | — |
+| tencent/hunyuan-video | video | $0.400/sec | — |
+| tencent/hunyuan-video-foley | video | $0.100/sec | — |
+| tencent/hunyuan-video-image-to-video | video | $0.400/sec | — |
+| tencent/hunyuan-video-img2vid-lora | video | $0.300/sec | — |
+| tencent/hunyuan-video-v1.5-image-to-video | video | $0.075/sec | — |
+| tencent/hunyuan-video-v1.5-text-to-video | video | $0.075/sec | — |
+| tencent/hunyuan3d-v3-image-to-3d | 3d | — | — |
+| tencent/hunyuan3d-v3-sketch-to-3d | 3d | — | — |
+| tencent/hunyuan3d-v3-text-to-3d | 3d | — | — |
+| tencent/hunyuan3d-v2 | 3d | — | — |
+| tencent/hunyuan3d-v2-mini | 3d | — | — |
+| tencent/hunyuan3d-v2-mini-turbo | 3d | — | — |
+| tencent/hunyuan3d-v2-multi-view | 3d | — | — |
+| tencent/hunyuan3d-v2-multi-view-turbo | 3d | — | — |
+| tencent/hunyuan3d-v2-turbo | 3d | — | — |
+| hyper3d/hyper3d-rodin | 3d | — | — |
+| hyper3d/hyper3d-rodin-v2 | 3d | — | — |
+| hyper3d/hyper3d-rodin-v2.5 | 3d | — | — |
+| hyper3d/hyper3d-rodin-v2.5-text-to-3d | 3d | — | — |
+| stanford/iclight-v2 | image | $0.1000/img | — |
+| ideogram/ideogram-character | image | $0.0500/img | — |
+| ideogram/ideogram-character-edit | image | $0.0500/img | — |
+| ideogram/ideogram-character-remix | image | $0.0500/img | — |
+| ideogram/ideogram-custom-models-generate | image | $0.0300/img | — |
+| ideogram/ideogram-remove-background | image | $0.0100/img | — |
+| ideogram/ideogram-upscale | image | $0.0600/img | — |
+| ideogram/ideogram-v2 | image | $0.0800/img | — |
+| ideogram/ideogram-v2-edit | image | $0.0800/img | — |
+| ideogram/ideogram-v2-remix | image | $0.0800/img | — |
+| ideogram/ideogram-v2-turbo | image | $0.0500/img | — |
+| ideogram/ideogram-v2-turbo-edit | image | $0.0500/img | — |
+| ideogram/ideogram-v2-turbo-remix | image | $0.0500/img | — |
+| ideogram/ideogram-v2a | image | $0.0400/img | — |
+| ideogram/ideogram-v2a-remix | image | $0.0400/img | — |
+| ideogram/ideogram-v2a-turbo | image | $0.0250/img | — |
+| ideogram/ideogram-v2a-turbo-remix | image | $0.0250/img | — |
+| ideogram/ideogram-v3 | image | $0.0300/img | — |
+| ideogram/ideogram-v3-edit | image | $0.0300/img | — |
+| ideogram/ideogram-v3-generate-transparent | image | $0.0300/img | — |
+| ideogram/ideogram-v3-layerize-text | image | $0.0900/img | — |
+| ideogram/ideogram-v3-reframe | image | $0.0300/img | — |
+| ideogram/ideogram-v3-remix | image | $0.0300/img | — |
+| ideogram/ideogram-v3-replace-background | image | $0.0300/img | — |
+| tencent/instant-character | image | $0.1000/img | — |
+| sber-ai/kandinsky5-pro-image-to-video | video | $0.200/sec | — |
+| sber-ai/kandinsky5-pro-text-to-video | video | $0.200/sec | — |
+| sber-ai/kandinsky5-text-to-video | video | $0.080/sec | — |
+| sber-ai/kandinsky5-text-to-video-distill | video | $0.050/sec | — |
+| kuaishou/kling-image-o1 | image | $0.0280/img | — |
+| kuaishou/kling-image-o3-image-to-image | image | $0.0280/img | — |
+| kuaishou/kling-image-o3-text-to-image | image | $0.0280/img | — |
+| kuaishou/kling-image-v3-image-to-image | image | $0.0280/img | — |
+| kuaishou/kling-image-v3-text-to-image | image | $0.0280/img | — |
+| kuaishou/kling-video-ai-avatar-v2-pro | video | $0.115/sec | — |
+| kuaishou/kling-video-ai-avatar-v2-standard | video | $0.056/sec | — |
+| kuaishou/kling-video-create-voice | music | $0.007/sec | — |
+| kuaishou/kling-video-lipsync-audio-to-video | video | $0.014/sec | — |
+| kuaishou/kling-video-lipsync-text-to-video | video | $0.014/sec | — |
+| kuaishou/kling-video-o1-image-to-video | video | $0.112/sec | — |
+| kuaishou/kling-video-o1-reference-to-video | video | $0.112/sec | — |
+| kuaishou/kling-video-o1-standard-image-to-video | video | $0.084/sec | — |
+| kuaishou/kling-video-o1-standard-reference-to-video | video | $0.084/sec | — |
+| kuaishou/kling-video-o1-standard-video-to-video-edit | video | $0.126/sec | — |
+| kuaishou/kling-video-o1-standard-video-to-video-reference | video | $0.126/sec | — |
+| kuaishou/kling-video-o1-video-to-video-edit | video | $0.168/sec | — |
+| kuaishou/kling-video-o1-video-to-video-reference | video | $0.168/sec | — |
+| kuaishou/kling-video-o3-4k-image-to-video | video | $0.420/sec | — |
+| kuaishou/kling-video-o3-4k-reference-to-video | video | $0.420/sec | — |
+| kuaishou/kling-video-o3-4k-text-to-video | video | $0.420/sec | — |
+| kuaishou/kling-video-o3-pro-image-to-video | video | $0.140/sec | — |
+| kuaishou/kling-video-o3-pro-reference-to-video | video | $0.140/sec | — |
+| kuaishou/kling-video-o3-pro-text-to-video | video | $0.140/sec | — |
+| kuaishou/kling-video-o3-pro-video-to-video-edit | video | $0.140/sec | — |
+| kuaishou/kling-video-o3-pro-video-to-video-reference | video | $0.140/sec | — |
+| kuaishou/kling-video-o3-standard-image-to-video | video | $0.140/sec | — |
+| kuaishou/kling-video-o3-standard-reference-to-video | video | $0.140/sec | — |
+| kuaishou/kling-video-o3-standard-text-to-video | video | $0.140/sec | — |
+| kuaishou/kling-video-o3-standard-video-to-video-edit | video | $0.140/sec | — |
+| kuaishou/kling-video-o3-standard-video-to-video-reference | video | $0.140/sec | — |
+| kuaishou/kling-video-v1.5-pro-effects | video | $0.100/sec | — |
+| kuaishou/kling-video-v1.5-pro-image-to-video | video | $0.100/sec | — |
+| kuaishou/kling-video-v1.5-pro-text-to-video | video | $0.100/sec | — |
+| kuaishou/kling-video-v1.6-pro-effects | video | $0.098/sec | — |
+| kuaishou/kling-video-v1.6-pro-elements | video | $0.098/sec | — |
+| kuaishou/kling-video-v1.6-pro-image-to-video | video | $0.098/sec | — |
+| kuaishou/kling-video-v1.6-pro-text-to-video | video | $0.098/sec | — |
+| kuaishou/kling-video-v1.6-standard-effects | video | $0.056/sec | — |
+| kuaishou/kling-video-v1.6-standard-elements | video | $0.056/sec | — |
+| kuaishou/kling-video-v1.6-standard-image-to-video | video | $0.056/sec | — |
+| kuaishou/kling-video-v1.6-standard-text-to-video | video | $0.056/sec | — |
+| kuaishou/kling-video-v1-pro-ai-avatar | video | $0.115/sec | — |
+| kuaishou/kling-video-v1-standard-ai-avatar | video | $0.056/sec | — |
+| kuaishou/kling-video-v1-standard-effects | video | $0.045/sec | — |
+| kuaishou/kling-video-v1-standard-image-to-video | video | $0.045/sec | — |
+| kuaishou/kling-video-v1-standard-text-to-video | video | $0.045/sec | — |
+| kuaishou/kling-video-v1-tts | audio-tts | — | — |
+| kuaishou/kling-video-v2.1-master-image-to-video | video | $0.280/sec | — |
+| kuaishou/kling-video-v2.1-master-text-to-video | video | $0.280/sec | — |
+| kuaishou/kling-video-v2.1-pro-image-to-video | video | $0.098/sec | — |
+| kuaishou/kling-video-v2.1-standard-image-to-video | video | $0.056/sec | — |
+| kuaishou/kling-video-v2.5-turbo-pro-image-to-video | video | $0.070/sec | — |
+| kuaishou/kling-video-v2.5-turbo-pro-text-to-video | video | $0.070/sec | — |
+| kuaishou/kling-video-v2.5-turbo-standard-image-to-video | video | $0.042/sec | — |
+| kuaishou/kling-video-v2.6-pro-image-to-video | video | $0.070/sec | — |
+| kuaishou/kling-video-v2.6-pro-motion-control | video | $0.112/sec | — |
+| kuaishou/kling-video-v2.6-pro-text-to-video | video | $0.070/sec | — |
+| kuaishou/kling-video-v2.6-standard-motion-control | video | $0.070/sec | — |
+| kuaishou/kling-video-v2-master-image-to-video | video | $0.280/sec | — |
+| kuaishou/kling-video-v2-master-text-to-video | video | $0.280/sec | — |
+| kuaishou/kling-video-v3-4k-image-to-video | video | $0.420/sec | — |
+| kuaishou/kling-video-v3-4k-text-to-video | video | $0.420/sec | — |
+| kuaishou/kling-video-v3-pro-image-to-video | video | $0.140/sec | — |
+| kuaishou/kling-video-v3-pro-motion-control | video | $0.168/sec | — |
+| kuaishou/kling-video-v3-pro-text-to-video | video | $0.140/sec | — |
+| kuaishou/kling-video-v3-standard-image-to-video | video | $0.140/sec | — |
+| kuaishou/kling-video-v3-standard-motion-control | video | $0.126/sec | — |
+| kuaishou/kling-video-v3-standard-text-to-video | video | $0.140/sec | — |
+| kuaishou/kling-v1-5-kolors-virtual-try-on | image | $0.0700/img | — |
+| kokoro/kokoro-american-english | audio-tts | $0.0200/1K-chars | — |
+| kokoro/kokoro-brazilian-portuguese | audio-tts | $0.0200/1K-chars | — |
+| kokoro/kokoro-british-english | audio-tts | $0.0200/1K-chars | — |
+| kokoro/kokoro-french | audio-tts | $0.0200/1K-chars | — |
+| kokoro/kokoro-hindi | audio-tts | $0.0200/1K-chars | — |
+| kokoro/kokoro-italian | audio-tts | $0.0200/1K-chars | — |
+| kokoro/kokoro-japanese | audio-tts | $0.0200/1K-chars | — |
+| kokoro/kokoro-mandarin-chinese | audio-tts | $0.0200/1K-chars | — |
+| kokoro/kokoro-spanish | audio-tts | $0.0200/1K-chars | — |
+| lightx/lightx-recamera | video | $0.100/sec | — |
+| lightx/lightx-relight | video | $0.100/sec | — |
+| meituan/longcat-image | image | $0.1300/img | — |
+| meituan/longcat-image-edit | image | $0.1500/img | — |
+| meituan/longcat-video-distilled-image-to-video-480p | video | $0.005/sec | — |
+| meituan/longcat-video-distilled-image-to-video-720p | video | $0.010/sec | — |
+| meituan/longcat-video-distilled-text-to-video-480p | video | $0.005/sec | — |
+| meituan/longcat-video-distilled-text-to-video-720p | video | $0.010/sec | — |
+| meituan/longcat-video-image-to-video-480p | video | $0.025/sec | — |
+| meituan/longcat-video-image-to-video-720p | video | $0.040/sec | — |
+| meituan/longcat-video-text-to-video-480p | video | $0.025/sec | — |
+| meituan/longcat-video-text-to-video-720p | video | $0.040/sec | — |
+| lightricks/ltx-2-19b-distilled-extend-video | video | $0.001/sec | — |
+| lightricks/ltx-2-19b-distilled-extend-video-lora | video | $0.001/sec | — |
+| lightricks/ltx-2-19b-distilled-image-to-video | video | $0.001/sec | — |
+| lightricks/ltx-2-19b-distilled-image-to-video-lora | video | $0.001/sec | — |
+| lightricks/ltx-2-19b-distilled-text-to-video | video | $0.001/sec | — |
+| lightricks/ltx-2-19b-distilled-text-to-video-lora | video | $0.001/sec | — |
+| lightricks/ltx-2-19b-distilled-video-to-video | video | $0.001/sec | — |
+| lightricks/ltx-2-19b-distilled-video-to-video-lora | video | $0.001/sec | — |
+| lightricks/ltx-2-19b-extend-video | video | $0.002/sec | — |
+| lightricks/ltx-2-19b-extend-video-lora | video | $0.002/sec | — |
+| lightricks/ltx-2-19b-image-to-video | video | $0.002/sec | — |
+| lightricks/ltx-2-19b-image-to-video-lora | video | $0.002/sec | — |
+| lightricks/ltx-2-19b-text-to-video | video | $0.002/sec | — |
+| lightricks/ltx-2-19b-text-to-video-lora | video | $0.002/sec | — |
+| lightricks/ltx-2-19b-video-to-video | video | $0.002/sec | — |
+| lightricks/ltx-2-19b-video-to-video-lora | video | $0.002/sec | — |
+| lightricks/ltx-2.3-22b-distilled-image-to-video | video | $0.001/sec | — |
+| lightricks/ltx-2.3-22b-distilled-image-to-video-lora | video | $0.001/sec | — |
+| lightricks/ltx-2.3-22b-distilled-reference-video-to-video | video | $0.001/sec | — |
+| lightricks/ltx-2.3-22b-distilled-reference-video-to-video-lora | video | $0.001/sec | — |
+| lightricks/ltx-2.3-22b-distilled-text-to-video | video | $0.001/sec | — |
+| lightricks/ltx-2.3-22b-distilled-text-to-video-lora | video | $0.001/sec | — |
+| lightricks/ltx-2.3-22b-distilled-video-to-video | video | $0.001/sec | — |
+| lightricks/ltx-2.3-22b-distilled-video-to-video-lora | video | $0.001/sec | — |
+| lightricks/ltx-2.3-22b-extend-video | video | $0.002/sec | — |
+| lightricks/ltx-2.3-22b-extend-video-lora | video | $0.002/sec | — |
+| lightricks/ltx-2.3-22b-image-to-video | video | $0.002/sec | — |
+| lightricks/ltx-2.3-22b-image-to-video-lora | video | $0.002/sec | — |
+| lightricks/ltx-2.3-22b-reference-video-to-video | video | $0.002/sec | — |
+| lightricks/ltx-2.3-22b-reference-video-to-video-lora | video | $0.002/sec | — |
+| lightricks/ltx-2.3-22b-text-to-video | video | $0.002/sec | — |
+| lightricks/ltx-2.3-22b-text-to-video-lora | video | $0.002/sec | — |
+| lightricks/ltx-2.3-22b-video-to-video | video | $0.002/sec | — |
+| lightricks/ltx-2.3-22b-video-to-video-lora | video | $0.002/sec | — |
+| lightricks/ltx-2.3-quality-hdr | video | $0.003/sec | — |
+| lightricks/ltx-2.3-quality-hdr-lora | video | $0.003/sec | — |
+| lightricks/ltx-2.3-quality-image-to-video | video | $0.002/sec | — |
+| lightricks/ltx-2.3-quality-image-to-video-lora | video | $0.003/sec | — |
+| lightricks/ltx-2.3-quality-reference-video-to-video | video | $0.002/sec | — |
+| lightricks/ltx-2.3-quality-reference-video-to-video-lora | video | $0.003/sec | — |
+| lightricks/ltx-2.3-quality-text-to-video | video | $0.002/sec | — |
+| lightricks/ltx-2.3-quality-text-to-video-lora | video | $0.003/sec | — |
+| lightricks/ltx-2.3-extend-video | video | $0.100/sec | — |
+| lightricks/ltx-2.3-image-to-video | video | $0.080/sec | — |
+| lightricks/ltx-2.3-image-to-video-fast | video | $0.060/sec | — |
+| lightricks/ltx-2.3-retake-video | video | $0.100/sec | — |
+| lightricks/ltx-2.3-text-to-video | video | $0.080/sec | — |
+| lightricks/ltx-2.3-text-to-video-fast | video | $0.060/sec | — |
+| lightricks/ltx-2-extend-video | video | $0.100/sec | — |
+| lightricks/ltx-2-image-to-video | video | $0.060/sec | — |
+| lightricks/ltx-2-image-to-video-fast | video | $0.040/sec | — |
+| lightricks/ltx-2-retake-video | video | $0.100/sec | — |
+| lightricks/ltx-2-text-to-video | video | $0.060/sec | — |
+| lightricks/ltx-2-text-to-video-fast | video | $0.040/sec | — |
+| lightricks/ltx-video | video | $0.020/sec | — |
+| lightricks/ltx-video-13b-distilled | video | $0.040/sec | — |
+| lightricks/ltx-video-13b-distilled-extend | video | $0.040/sec | — |
+| lightricks/ltx-video-13b-distilled-image-to-video | video | $0.040/sec | — |
+| lightricks/ltx-video-13b-distilled-multiconditioning | video | $0.040/sec | — |
+| lightricks/ltx-video-v095 | video | $0.040/sec | — |
+| lightricks/ltx-video-v095-extend | video | $0.040/sec | — |
+| lightricks/ltx-video-v095-multiconditioning | video | $0.040/sec | — |
+| lightricks/ltx-video-image-to-video | video | $0.020/sec | — |
+| lightricks/ltxv-13b-098-distilled | video | $0.020/sec | — |
+| lightricks/ltxv-13b-098-distilled-extend | video | $0.020/sec | — |
+| lightricks/ltxv-13b-098-distilled-image-to-video | video | $0.020/sec | — |
+| lightricks/ltxv-13b-098-distilled-multiconditioning | video | $0.020/sec | — |
+| luma-labs/luma-dream-machine-ray-2 | video | $0.500/sec | — |
+| luma-labs/luma-dream-machine-ray-2-flash | video | $0.200/sec | — |
+| luma-labs/luma-dream-machine-ray-2-flash-image-to-video | video | $0.200/sec | — |
+| luma-labs/luma-dream-machine-ray-2-flash-modify | video | $0.120/sec | — |
+| luma-labs/luma-dream-machine-ray-2-flash-reframe | video | $0.060/sec | — |
+| luma-labs/luma-dream-machine-ray-2-image-to-video | video | $0.500/sec | — |
+| luma-labs/luma-dream-machine-ray-2-modify | video | $0.350/sec | — |
+| luma-labs/luma-dream-machine-ray-2-reframe | video | $0.200/sec | — |
+| luma-labs/luma-photon | image | $0.0190/img | — |
+| luma-labs/luma-photon-flash | image | $0.0050/img | — |
+| luma-labs/luma-photon-flash-modify | image | $0.0050/img | — |
+| luma-labs/luma-photon-flash-reframe | image | $0.0050/img | — |
+| luma-labs/luma-photon-modify | image | $0.0190/img | — |
+| luma-labs/luma-photon-reframe | image | $0.0190/img | — |
+| shanghai-ai-lab/lumina-image-v2 | image | $0.0750/img | — |
+| sand-ai/magi-distilled | video | $0.080/sec | — |
+| sand-ai/magi-distilled-extend-video | video | $0.080/sec | — |
+| sand-ai/magi-distilled-image-to-video | video | $0.080/sec | — |
+| meshy/meshy-v5-multi-image-to-3d | 3d | — | — |
+| meshy/meshy-v6-preview-image-to-3d | 3d | — | — |
+| meshy/meshy-v6-preview-text-to-3d | 3d | — | — |
+| meshy/meshy-v6-multi-image-to-3d | 3d | — | — |
+| meshy/meshy-v6-text-to-3d | 3d | — | — |
+| minimax/minimax-music | music | $0.035/sec | — |
+| minimax/minimax-music-v1.5 | music | $0.030/sec | — |
+| minimax/minimax-music-v2 | music | $0.030/sec | — |
+| minimax/minimax-music-v2.5 | music | $0.150/sec | — |
+| minimax/minimax-music-v2.6 | music | $0.150/sec | — |
+| minimax/minimax-hailuo-02-fast-image-to-video | video | $0.017/sec | — |
+| minimax/minimax-hailuo-02-pro-image-to-video | video | $0.080/sec | — |
+| minimax/minimax-hailuo-02-pro-text-to-video | video | $0.080/sec | — |
+| minimax/minimax-hailuo-02-standard-image-to-video | video | $0.045/sec | — |
+| minimax/minimax-hailuo-02-standard-text-to-video | video | $0.045/sec | — |
+| minimax/minimax-hailuo-2.3-fast-pro-image-to-video | video | $0.330/sec | — |
+| minimax/minimax-hailuo-2.3-fast-standard-image-to-video | video | $0.190/sec | — |
+| minimax/minimax-hailuo-2.3-pro-image-to-video | video | $0.490/sec | — |
+| minimax/minimax-hailuo-2.3-pro-text-to-video | video | $0.490/sec | — |
+| minimax/minimax-hailuo-2.3-standard-image-to-video | video | $0.280/sec | — |
+| minimax/minimax-hailuo-2.3-standard-text-to-video | video | $0.280/sec | — |
+| minimax/minimax-image-01 | image | $0.0100/img | — |
+| minimax/minimax-image-01-subject-reference | image | $0.0100/img | — |
+| minimax/minimax-preview-speech-2.5-hd | audio-tts | $0.1000/1K-chars | — |
+| minimax/minimax-preview-speech-2.5-turbo | audio-tts | $0.0600/1K-chars | — |
+| minimax/minimax-speech-02-hd | audio-tts | $0.1000/1K-chars | — |
+| minimax/minimax-speech-02-turbo | audio-tts | $0.0600/1K-chars | — |
+| minimax/minimax-speech-2.6-hd | audio-tts | $0.1000/1K-chars | — |
+| minimax/minimax-speech-2.6-turbo | audio-tts | $0.0600/1K-chars | — |
+| minimax/minimax-video-01 | video | $0.500/sec | — |
+| minimax/minimax-video-01-director | video | $0.500/sec | — |
+| minimax/minimax-video-01-director-image-to-video | video | $0.500/sec | — |
+| minimax/minimax-video-01-live | video | $0.500/sec | — |
+| minimax/minimax-video-01-live-image-to-video | video | $0.500/sec | — |
+| minimax/minimax-video-01-subject-reference | video | $0.500/sec | — |
+| minimax/minimax-video-01-image-to-video | video | $0.500/sec | — |
+| sony-ai/mmaudio-v2 | video | $0.001/sec | — |
+| sony-ai/mmaudio-v2-text-to-audio | music | $0.001/sec | — |
+| moondream/moondream-next-detection | image | $0.0011/img | — |
+| moondream/moondream3-preview-segment | image | $1.0000/img | — |
+| google/nano-banana-2-edit | image | $0.0800/img | — |
+| google/nano-banana-pro-edit | image | $0.1500/img | — |
+| google/nano-banana-edit | image | $0.0398/img | — |
+| vector-space-lab/omnigen-v1 | image | $0.1000/img | — |
+| vector-space-lab/omnigen-v2 | image | $0.1500/img | — |
+| pika-labs/pika-v1.5-pikaffects | video | $0.465/sec | — |
+| pika-labs/pika-v2.1-image-to-video | video | $0.400/sec | — |
+| pika-labs/pika-v2.1-text-to-video | video | $0.400/sec | — |
+| pika-labs/pika-v2.2-image-to-video | video | $0.200/sec | — |
+| pika-labs/pika-v2.2-pikaframes | video | $0.200/sec | — |
+| pika-labs/pika-v2.2-pikascenes | video | $0.200/sec | — |
+| pika-labs/pika-v2.2-text-to-video | video | $0.200/sec | — |
+| pika-labs/pika-v2-pikadditions | video | $0.465/sec | — |
+| pika-labs/pika-v2-turbo-image-to-video | video | $0.200/sec | — |
+| pika-labs/pika-v2-turbo-text-to-video | video | $0.200/sec | — |
+| pixverse/pixverse-c1-image-to-video | video | $0.005/sec | — |
+| pixverse/pixverse-c1-reference-to-video | video | $0.005/sec | — |
+| pixverse/pixverse-c1-text-to-video | video | $0.005/sec | — |
+| pixverse/pixverse-c1-transition | video | $0.005/sec | — |
+| pixverse/pixverse-extend | video | $0.050/sec | — |
+| pixverse/pixverse-extend-fast | video | $0.100/sec | — |
+| pixverse/pixverse-lipsync | video | $0.040/sec | — |
+| pixverse/pixverse-sound-effects | video | $0.100/sec | — |
+| pixverse/pixverse-swap | video | $0.050/sec | — |
+| pixverse/pixverse-v3.5-effects | video | $0.050/sec | — |
+| pixverse/pixverse-v3.5-image-to-video | video | $0.050/sec | — |
+| pixverse/pixverse-v3.5-image-to-video-fast | video | $0.100/sec | — |
+| pixverse/pixverse-v3.5-text-to-video | video | $0.050/sec | — |
+| pixverse/pixverse-v3.5-text-to-video-fast | video | $0.100/sec | — |
+| pixverse/pixverse-v3.5-transition | video | $0.050/sec | — |
+| pixverse/pixverse-v4.5-effects | video | $0.050/sec | — |
+| pixverse/pixverse-v4.5-image-to-video | video | $0.050/sec | — |
+| pixverse/pixverse-v4.5-image-to-video-fast | video | $0.100/sec | — |
+| pixverse/pixverse-v4.5-text-to-video | video | $0.050/sec | — |
+| pixverse/pixverse-v4.5-text-to-video-fast | video | $0.100/sec | — |
+| pixverse/pixverse-v4.5-transition | video | $0.050/sec | — |
+| pixverse/pixverse-v4-effects | video | $0.050/sec | — |
+| pixverse/pixverse-v4-image-to-video | video | $0.050/sec | — |
+| pixverse/pixverse-v4-image-to-video-fast | video | $0.100/sec | — |
+| pixverse/pixverse-v4-text-to-video | video | $0.050/sec | — |
+| pixverse/pixverse-v4-text-to-video-fast | video | $0.100/sec | — |
+| pixverse/pixverse-v5.5-effects | video | $0.050/sec | — |
+| pixverse/pixverse-v5.5-image-to-video | video | $0.050/sec | — |
+| pixverse/pixverse-v5.5-text-to-video | video | $0.050/sec | — |
+| pixverse/pixverse-v5.5-transition | video | $0.050/sec | — |
+| pixverse/pixverse-v5.6-image-to-video | video | $0.150/sec | — |
+| pixverse/pixverse-v5.6-transition | video | $0.150/sec | — |
+| pixverse/pixverse-v5-effects | video | $0.050/sec | — |
+| pixverse/pixverse-v5-image-to-video | video | $0.050/sec | — |
+| pixverse/pixverse-v5-text-to-video | video | $0.050/sec | — |
+| pixverse/pixverse-v5-transition | video | $0.050/sec | — |
+| pixverse/pixverse-v6-extend | video | $0.005/sec | — |
+| pixverse/pixverse-v6-image-to-video | video | $0.005/sec | — |
+| pixverse/pixverse-v6-transition | video | $0.005/sec | — |
+| alibaba/qwen-3-tts-clone-voice-0.6b | music | $0.001/sec | — |
+| alibaba/qwen-3-tts-clone-voice-1.7b | music | $0.001/sec | — |
+| alibaba/qwen-3-tts-text-to-speech-0.6b | audio-tts | $0.0700/1K-chars | — |
+| alibaba/qwen-3-tts-text-to-speech-1.7b | audio-tts | $0.0900/1K-chars | — |
+| alibaba/qwen-3-tts-voice-design-1.7b | audio-tts | $0.0900/1K-chars | — |
+| alibaba/qwen-image | image | $0.0200/img | — |
+| alibaba/qwen-image-2-edit | image | $0.0350/img | — |
+| alibaba/qwen-image-2-pro-edit | image | $0.0750/img | — |
+| alibaba/qwen-image-2-pro-text-to-image | image | $0.0750/img | — |
+| alibaba/qwen-image-2-text-to-image | image | $0.0350/img | — |
+| alibaba/qwen-image-2512 | image | $0.0200/img | — |
+| alibaba/qwen-image-2512-lora | image | $0.0350/img | — |
+| alibaba/qwen-image-edit | image | $0.0300/img | — |
+| alibaba/qwen-image-edit-2509 | image | $0.0300/img | — |
+| alibaba/qwen-image-edit-2509-lora | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2509-lora-gallery-add-background | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2509-lora-gallery-face-to-full-portrait | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2509-lora-gallery-group-photo | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2509-lora-gallery-integrate-product | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2509-lora-gallery-lighting-restoration | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2509-lora-gallery-multiple-angles | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2509-lora-gallery-next-scene | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2509-lora-gallery-remove-element | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2509-lora-gallery-remove-lighting | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2509-lora-gallery-shirt-design | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2511 | image | $0.0300/img | — |
+| alibaba/qwen-image-edit-2511-multiple-angles | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-2511-lora | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-lora | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-plus | image | $0.0300/img | — |
+| alibaba/qwen-image-edit-plus-lora | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-plus-lora-gallery-add-background | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-plus-lora-gallery-face-to-full-portrait | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-plus-lora-gallery-group-photo | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-plus-lora-gallery-integrate-product | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-plus-lora-gallery-lighting-restoration | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-plus-lora-gallery-multiple-angles | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-plus-lora-gallery-next-scene | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-plus-lora-gallery-remove-element | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-plus-lora-gallery-remove-lighting | image | $0.0350/img | — |
+| alibaba/qwen-image-edit-image-to-image | image | $0.0300/img | — |
+| alibaba/qwen-image-edit-inpaint | image | $0.0300/img | — |
+| alibaba/qwen-image-layered | image | $0.0500/img | — |
+| alibaba/qwen-image-layered-lora | image | $0.0600/img | — |
+| alibaba/qwen-image-max-edit | image | $0.0750/img | — |
+| alibaba/qwen-image-max-text-to-image | image | $0.0750/img | — |
+| alibaba/qwen-image-image-to-image | image | $0.0200/img | — |
+| recraft/recraft-20b | image | $0.0219/img | — |
+| recraft/recraft-upscale-creative | image | $0.2500/img | — |
+| recraft/recraft-upscale-crisp | image | $0.0040/img | — |
+| recraft/recraft-v3-image-to-image | image | $0.0400/img | — |
+| recraft/recraft-v4.1-pro-text-to-image | image | $0.2500/img | — |
+| recraft/recraft-v4.1-pro-text-to-vector | image | $0.3000/img | — |
+| recraft/recraft-v4.1-text-to-image | image | $0.0400/img | — |
+| recraft/recraft-v4.1-text-to-vector | image | $0.0800/img | — |
+| recraft/recraft-v4.1-utility-pro-text-to-image | image | $0.2500/img | — |
+| recraft/recraft-v4.1-utility-text-to-image | image | $0.0400/img | — |
+| recraft/recraft-v4-pro-text-to-vector | image | $0.3000/img | — |
+| recraft/recraft-v4-text-to-vector | image | $0.0800/img | — |
+| recraft/recraft-vectorize | image | $0.0100/img | — |
+| meta/sam-3-1-image | image | $0.0100/img | — |
+| meta/sam-3-1-image-rle | image | $0.0100/img | — |
+| meta/sam-3-1-video | video | $0.010/sec | — |
+| meta/sam-3-1-video-rle | video | $0.010/sec | — |
+| meta/sam-3-3d-body | 3d | — | — |
+| meta/sam-3-3d-objects | 3d | — | — |
+| meta/sam-3-image | image | $0.0050/img | — |
+| meta/sam-3-image-rle | image | $0.0050/img | — |
+| meta/sam-3-video | video | $0.005/sec | — |
+| meta/sam-3-video-rle | video | $0.005/sec | — |
+| nvidia/sana | image | $0.0010/img | — |
+| nvidia/sana-sprint | image | $0.0025/img | — |
+| nvidia/sana-v1.5-1.6b | image | $0.0075/img | — |
+| nvidia/sana-v1.5-4.8b | image | $0.0100/img | — |
+| bytedance/seedvr-upscale-image | image | $0.0010/img | — |
+| bytedance/seedvr-upscale-image-seamless | image | $0.0025/img | — |
+| bytedance/seedvr-upscale-video | video | $0.001/sec | — |
+| openai/sora-2-characters | video | $0.000/sec | — |
+| openai/sora-2-image-to-video | video | $0.100/sec | — |
+| openai/sora-2-image-to-video-pro | video | $0.100/sec | — |
+| openai/sora-2-text-to-video | video | $0.100/sec | — |
+| openai/sora-2-text-to-video-pro | video | $0.100/sec | — |
+| openai/sora-2-video-to-video-remix | video | $0.100/sec | — |
+| stability-ai/stable-audio-25-audio-to-audio | music | $0.200/sec | — |
+| stability-ai/stable-audio-25-inpaint | music | $0.200/sec | — |
+| stability-ai/stable-audio-25-text-to-audio | music | $0.200/sec | — |
+| stability-ai/stable-audio-3-medium-audio-inpainting | music | $0.044/sec | — |
+| stability-ai/stable-audio-3-medium-audio-outpainting | music | $0.045/sec | — |
+| stability-ai/stable-audio-3-medium-audio-to-audio | music | $0.042/sec | — |
+| stability-ai/stable-audio-3-medium-base-audio-inpainting | music | $0.054/sec | — |
+| stability-ai/stable-audio-3-medium-base-audio-outpainting | music | $0.055/sec | — |
+| stability-ai/stable-audio-3-medium-base-audio-to-audio | music | $0.052/sec | — |
+| stability-ai/stable-audio-3-medium-base-text-to-audio | music | $0.048/sec | — |
+| stability-ai/stable-audio-3-medium-text-to-audio | music | $0.038/sec | — |
+| stability-ai/stable-audio-3-small-music-audio-inpainting | music | $0.026/sec | — |
+| stability-ai/stable-audio-3-small-music-audio-outpainting | music | $0.026/sec | — |
+| stability-ai/stable-audio-3-small-music-audio-to-audio | music | $0.025/sec | — |
+| stability-ai/stable-audio-3-small-music-base-audio-inpainting | music | $0.033/sec | — |
+| stability-ai/stable-audio-3-small-music-base-audio-outpainting | music | $0.034/sec | — |
+| stability-ai/stable-audio-3-small-music-base-audio-to-audio | music | $0.032/sec | — |
+| stability-ai/stable-audio-3-small-music-base-text-to-audio | music | $0.028/sec | — |
+| stability-ai/stable-audio-3-small-music-text-to-audio | music | $0.022/sec | — |
+| stability-ai/stable-audio-3-small-sfx-audio-inpainting | music | $0.026/sec | — |
+| stability-ai/stable-audio-3-small-sfx-audio-outpainting | music | $0.027/sec | — |
+| stability-ai/stable-audio-3-small-sfx-audio-to-audio | music | $0.024/sec | — |
+| stability-ai/stable-audio-3-small-sfx-base-audio-inpainting | music | $0.033/sec | — |
+| stability-ai/stable-audio-3-small-sfx-base-audio-outpainting | music | $0.034/sec | — |
+| stability-ai/stable-audio-3-small-sfx-base-audio-to-audio | music | $0.032/sec | — |
+| stability-ai/stable-audio-3-small-sfx-base-text-to-audio | music | $0.028/sec | — |
+| stability-ai/stable-audio-3-small-sfx-text-to-audio | music | $0.021/sec | — |
+| stability-ai/stable-diffusion-v3-medium | image | $0.0350/img | — |
+| stability-ai/stable-diffusion-v3-medium-image-to-image | image | $0.0350/img | — |
+| stability-ai/stable-diffusion-v35-large | image | $0.0650/img | — |
+| stability-ai/stable-diffusion-v35-medium | image | $0.0200/img | — |
+| stability-ai/stable-video | video | $0.075/sec | — |
+| topaz-labs/topaz-upscale-image | image | $0.0100/img | — |
+| topaz-labs/topaz-upscale-video | video | $0.010/sec | — |
+| microsoft/trellis | 3d | — | — |
+| microsoft/trellis-2 | 3d | — | — |
+| microsoft/trellis-2-retexture | 3d | — | — |
+| microsoft/trellis-multi | 3d | — | — |
+| vast-ai/triposr | 3d | — | — |
+| bytedance/uso | image | $0.1000/img | — |
+| google/veo2 | video | $0.500/sec | — |
+| google/veo2-image-to-video | video | $0.500/sec | — |
+| google/veo3.1-extend-video | video | $0.400/sec | — |
+| google/veo3.1-fast-extend-video | video | $0.150/sec | — |
+| google/veo3.1-fast-first-last-frame-to-video | video | $0.150/sec | — |
+| google/veo3.1-fast-image-to-video | video | $0.150/sec | — |
+| google/veo3.1-fast-reference-to-video | video | $0.150/sec | — |
+| google/veo3.1-first-last-frame-to-video | video | $0.400/sec | — |
+| google/veo3.1-image-to-video | video | $0.400/sec | — |
+| google/veo3.1-lite | video | $0.050/sec | — |
+| google/veo3.1-lite-first-last-frame-to-video | video | $0.050/sec | — |
+| google/veo3.1-lite-image-to-video | video | $0.050/sec | — |
+| google/veo3.1-reference-to-video | video | $0.400/sec | — |
+| google/veo3-fast-image-to-video | video | $0.150/sec | — |
+| google/veo3-image-to-video | video | $0.400/sec | — |
+| microsoft/vibevoice | audio-tts | $0.0400/min | — |
+| microsoft/vibevoice-0.5b | audio-tts | $0.0200/min | — |
+| microsoft/vibevoice-7b | audio-tts | $0.0400/min | — |
+| vidu/vidu-image-to-video | video | $0.050/sec | — |
+| vidu/vidu-q1-image-to-video | video | $0.050/sec | — |
+| vidu/vidu-q1-reference-to-video | video | $0.050/sec | — |
+| vidu/vidu-q1-start-end-to-video | video | $0.050/sec | — |
+| vidu/vidu-q1-text-to-video | video | $0.050/sec | — |
+| vidu/vidu-q2-image-to-video-pro | video | $0.050/sec | — |
+| vidu/vidu-q2-image-to-video-turbo | video | $0.050/sec | — |
+| vidu/vidu-q2-reference-to-image | image | $0.0500/img | — |
+| vidu/vidu-q2-reference-to-video-pro | video | $0.100/sec | — |
+| vidu/vidu-q2-text-to-image | image | $0.0500/img | — |
+| vidu/vidu-q2-text-to-video | video | $0.100/sec | — |
+| vidu/vidu-q2-video-extension-pro | video | $0.075/sec | — |
+| vidu/vidu-q3-image-to-video | video | $0.070/sec | — |
+| vidu/vidu-q3-image-to-video-turbo | video | $0.035/sec | — |
+| vidu/vidu-q3-reference-to-video-mix | video | $0.070/sec | — |
+| vidu/vidu-q3-text-to-video | video | $0.070/sec | — |
+| vidu/vidu-q3-text-to-video-turbo | video | $0.035/sec | — |
+| vidu/vidu-reference-to-image | image | $0.0500/img | — |
+| vidu/vidu-reference-to-video | video | $0.050/sec | — |
+| vidu/vidu-start-end-to-video | video | $0.050/sec | — |
+| vidu/vidu-template-to-video | video | $0.050/sec | — |
+| alibaba/wan-22-vace-fun-a14b-depth | video | $0.100/sec | — |
+| alibaba/wan-22-vace-fun-a14b-inpainting | video | $0.100/sec | — |
+| alibaba/wan-22-vace-fun-a14b-outpainting | video | $0.100/sec | — |
+| alibaba/wan-22-vace-fun-a14b-reframe | video | $0.100/sec | — |
+| alibaba/wan-25-preview-image-to-image | image | $0.0500/img | — |
+| alibaba/wan-25-preview-image-to-video | video | $0.050/sec | — |
+| alibaba/wan-25-preview-text-to-image | image | $0.0500/img | — |
+| alibaba/wan-25-preview-text-to-video | video | $0.050/sec | — |
+| alibaba/wan-effects | video | $0.350/sec | — |
+| alibaba/wan-flf2v | video | $0.400/sec | — |
+| alibaba/wan-i2v | video | $0.400/sec | — |
+| alibaba/wan-i2v-lora | video | $0.750/sec | — |
+| alibaba/wan-pro-image-to-video | video | $0.800/sec | — |
+| alibaba/wan-pro-text-to-video | video | $0.800/sec | — |
+| alibaba/wan-t2v | video | $0.400/sec | — |
+| alibaba/wan-t2v-lora | video | $0.750/sec | — |
+| alibaba/wan-vace-14b | video | $0.080/sec | — |
+| alibaba/wan-vace-14b-depth | video | $0.080/sec | — |
+| alibaba/wan-vace-14b-inpainting | video | $0.080/sec | — |
+| alibaba/wan-vace-14b-outpainting | video | $0.080/sec | — |
+| alibaba/wan-vace-14b-pose | video | $0.080/sec | — |
+| alibaba/wan-vace-14b-reframe | video | $0.080/sec | — |
+| alibaba/wan-vace-apps-long-reframe | video | $0.080/sec | — |
+| alibaba/wan-vace-apps-video-edit | video | $0.100/sec | — |
+| alibaba/wan-v2.1-1.3b-text-to-video | video | $0.200/sec | — |
+| alibaba/wan-v2.2-14b-animate-move | video | $0.080/sec | — |
+| alibaba/wan-v2.2-14b-animate-replace | video | $0.080/sec | — |
+| alibaba/wan-v2.2-5b-image-to-video | video | $0.150/sec | — |
+| alibaba/wan-v2.2-5b-text-to-image | image | $0.0160/img | — |
+| alibaba/wan-v2.2-5b-text-to-video | video | $0.150/sec | — |
+| alibaba/wan-v2.2-5b-text-to-video-distill | video | $0.080/sec | — |
+| alibaba/wan-v2.2-5b-text-to-video-fast-wan | video | $0.025/sec | — |
+| alibaba/wan-v2.2-a14b-image-to-image | image | $0.0500/img | — |
+| alibaba/wan-v2.2-a14b-image-to-video | video | $0.080/sec | — |
+| alibaba/wan-v2.2-a14b-image-to-video-lora | video | $0.100/sec | — |
+| alibaba/wan-v2.2-a14b-image-to-video-turbo | video | $0.100/sec | — |
+| alibaba/wan-v2.2-a14b-text-to-image | image | $0.0250/img | — |
+| alibaba/wan-v2.2-a14b-text-to-image-lora | image | $0.0500/img | — |
+| alibaba/wan-v2.2-a14b-text-to-video | video | $0.080/sec | — |
+| alibaba/wan-v2.2-a14b-text-to-video-lora | video | $0.100/sec | — |
+| alibaba/wan-v2.2-a14b-text-to-video-turbo | video | $0.100/sec | — |
+| alibaba/wan-v2.2-a14b-video-to-video | video | $0.080/sec | — |
+| alibaba/wan-v2.7-edit | image | $0.0300/img | — |
+| alibaba/wan-v2.7-edit-video | video | $0.100/sec | — |
+| alibaba/wan-v2.7-image-to-video | video | $0.100/sec | — |
+| alibaba/wan-v2.7-reference-to-video | video | $0.100/sec | — |
+| alibaba/wan-v2.7-text-to-image | image | $0.0300/img | — |
+| alibaba/wan-v2.7-text-to-video | video | $0.100/sec | — |
+| alibaba/z-image-base | image | $0.0100/img | — |
+| alibaba/z-image-base-lora | image | $0.0120/img | — |
+| alibaba/z-image-turbo | image | $0.0050/img | — |
+| alibaba/z-image-turbo-controlnet | image | $0.0065/img | — |
+| alibaba/z-image-turbo-controlnet-lora | image | $0.0100/img | — |
+| alibaba/z-image-turbo-image-to-image | image | $0.0050/img | — |
+| alibaba/z-image-turbo-image-to-image-lora | image | $0.0085/img | — |
+| alibaba/z-image-turbo-inpaint | image | $0.0100/img | — |
+| alibaba/z-image-turbo-inpaint-lora | image | $0.0115/img | — |
+| alibaba/z-image-turbo-lora | image | $0.0085/img | — |
+| alibaba/z-image-turbo-tiling | image | $0.0200/img | — |
+| alibaba/z-image-turbo-tiling-lora | image | $0.0250/img | — |
+| ideogram/v4 | image | $0.0100/img | — |
+| ideogram/v4/image-to-image | image | $0.0100/img | — |
+| ideogram/v4/image-to-image/lora | image | $0.0150/img | — |
+| ideogram/v4/lora | image | $0.0100/img | — |
+| ideogram/v4/tiling | image | $0.0400/img | — |
+| ideogram/v4/tiling/lora | image | $0.0450/img | — |
+| krea/v2/large/text-to-image | image | $0.0010/img | — |
+| krea/v2/medium/text-to-image | image | $0.0010/img | — |
+| krea/v2/medium/turbo/text-to-image | image | $0.0010/img | — |
+| luma/agent/ray/v3.2/image-to-video | video | $0.500/sec | — |
+| luma/agent/ray/v3.2/text-to-video | video | $0.500/sec | — |
+| luma/agent/uni-1/v1/edit | image | $0.0030/img | — |
+| luma/agent/uni-1/v1/max | image | $0.0030/img | — |
+| luma/agent/uni-1/v1/max/edit | image | $0.0030/img | — |
+| luma/agent/uni-1/v1/text-to-image | image | $0.0030/img | — |
+| microsoft/mai-image-2.5/edit | image | $1.0000/img | — |
+| moonvalley/marey/i2v | video | $1.500/sec | — |
+| moonvalley/marey/motion-transfer | video | $2.000/sec | — |
+| moonvalley/marey/pose-transfer | video | $2.000/sec | — |
+| moonvalley/marey/t2v | video | $1.500/sec | — |
+| nvidia/cosmos-3-super/image-to-video | video | $0.050/sec | — |
+| nvidia/cosmos-3-super/text-to-image | image | $0.0400/img | — |
+| openai/gpt-image-2/edit | image | $1.0000/img | — |
+| rundiffusion-fal/rundiffusion-photo-flux | image | $0.0450/img | — |
+| smoretalk-ai/rembg-enhance | image | $0.0060/img | — |
+| sonilo/v1.1/text-to-music | music | $0.003/sec | — |
+| tripo3d/h3.1/image-to-3d | 3d | — | — |
+| tripo3d/h3.1/multiview-to-3d | 3d | — | — |
+| tripo3d/h3.1/text-to-3d | 3d | — | — |
+| tripo3d/p1/image-to-3d | 3d | — | — |
+| tripo3d/p1/text-to-3d | 3d | — | — |
+| tripo3d/triposplat | 3d | — | — |
+| wan/v2.6/image-to-video | video | $0.100/sec | — |
+| wan/v2.6/image-to-video/flash | video | $0.050/sec | — |
+| wan/v2.6/reference-to-video | video | $0.100/sec | — |
+| wan/v2.6/text-to-video | video | $0.100/sec | — |
+| xai/grok-imagine-image/edit | image | $0.0200/img | — |
+| xai/grok-imagine-video/edit-video | video | $0.050/sec | — |
+| xai/grok-imagine-video/extend-video | video | $0.050/sec | — |
+| xai/grok-imagine-video/image-to-video | video | $0.050/sec | — |
+| xai/grok-imagine-video/reference-to-video | video | $0.050/sec | — |
+| xai/grok-imagine-video/v1.5/image-to-video | video | $0.010/sec | — |
+| ai4bharat/indictrans2-en-indic-1B | text | $0.021 | $0.042 |
+| baai/bge-reranker-base | rerank | — | — |
+| facebook/bart-large-cnn | text | $0.050 | $0.100 |
+| facebook/detr-resnet-50 | image | $0.0002/img | — |
+| huggingface/distilbert-sst-2-int8 | text | — | — |
+| meta/m2m100-1.2b | text | $0.021 | $0.042 |
+| microsoft/resnet-50 | image | $0.0002/img | — |
+| minimax/music-2.6 | audio-tts | $0.052/sec | — |
+| mistral/mistral-moderation-26-03 | moderation | — | — |
+| pipecat-ai/smart-turn-v2 | audio-stt | $0.0021/min | — |
 
 ## Start here (top picks across modalities)
 
 If you're an agent picking a default, use this ordered list. Top-1 is the model we'd pick for a general-purpose, quality-first task; further down trades quality for cost or speed.
 
-- anthropic/claude-opus-4.7  [text]  Claude Opus 4.7 · Anthropic released=2026-02-20 ctx=200000 max_out=16000 caps=[tools,streaming,vision,json,caching,reasoning]  in=$15.00/Mtok out=$75.00/Mtok cache-read=$1.500/Mtok
-- openai/gpt-5.4  [text]  GPT-5.4 · OpenAI released=2026-03-04 ctx=400000 max_out=128000 caps=[tools,streaming,vision,json,caching,reasoning,batch]  in=$5.00/Mtok out=$20.00/Mtok cache-read=$0.500/Mtok
-- google/gemini-3.1-pro  [text]  Gemini 3.1 Pro · Google released=2026-02-18 ctx=2000000 max_out=65536 caps=[tools,streaming,vision,json,caching,reasoning]  in=$2.50/Mtok out=$10.00/Mtok cache-read=$0.250/Mtok
-- moonshot/kimi-k2.6  [text]  Kimi K2.6 · Moonshot released=2026-03-30 ctx=262144 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$0.950/Mtok out=$4.00/Mtok
-- anthropic/claude-sonnet-4.6  [text]  Claude Sonnet 4.6 · Anthropic released=2026-03-12 ctx=200000 max_out=16000 caps=[tools,streaming,vision,json,caching,reasoning]  in=$3.00/Mtok out=$15.00/Mtok cache-read=$0.300/Mtok
-- openai/gpt-5.4-mini  [text]  GPT-5.4 Mini · OpenAI released=2026-03-04 ctx=272000 max_out=32000 caps=[tools,streaming,vision,json,caching,reasoning,batch]  in=$0.300/Mtok out=$1.20/Mtok cache-read=$0.030/Mtok
-- xai/grok-4  [text]  Grok 4 · xAI released=2026-01-22 ctx=256000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$5.00/Mtok out=$15.00/Mtok
-- google/gemini-3-flash  [text]  Gemini 3 Flash · Google released=2026-02-18 ctx=1000000 max_out=65536 caps=[tools,streaming,vision,json,caching]  in=$0.150/Mtok out=$0.600/Mtok cache-read=$0.015/Mtok
-- anthropic/claude-haiku-4.5  [text]  Claude Haiku 4.5 · Anthropic released=2026-01-28 ctx=200000 max_out=8192 caps=[tools,streaming,vision,json,caching]  in=$0.800/Mtok out=$4.00/Mtok cache-read=$0.080/Mtok
-- openai/o4-mini  [reasoning]  O4-Mini · OpenAI released=2026-02-10 ctx=200000 max_out=100000 caps=[tools,streaming,json,reasoning]  in=$3.00/Mtok out=$12.00/Mtok cache-read=$0.750/Mtok
+- anthropic/claude-opus-4.8  [text]  Claude Opus 4.8 · Anthropic released=2026-05-28 ctx=1000000 max_out=128000 caps=[tools,streaming,vision,json,caching,reasoning,batch]  in=$5.00/Mtok out=$25.00/Mtok cache-read=$0.500/Mtok
+- deepseek/deepseek-v4-pro  [text]  DeepSeek V4 Pro · Deepseek released=2026-06-08 ctx=131072 max_out=32768 caps=[streaming]  in=$1.74/Mtok out=$3.48/Mtok
+- minimax/m3  [text]  MiniMax M3 · MiniMax released=2026-06-01 ctx=1000000 max_out=4096 caps=[streaming]  in=$0.300/Mtok out=$1.20/Mtok
+- google/gemini-3.1-pro  [text]  Gemini 3.1 Pro · Google released=2026-05-22 ctx=1000000 max_out=65536 caps=[tools,streaming,vision,json,caching,reasoning]  in=$2.00/Mtok out=$12.00/Mtok cache-read=$0.200/Mtok
+- anthropic/claude-sonnet-4.6  [text]  Claude Sonnet 4.6 · Anthropic released=2026-05-22 ctx=200000 max_out=128000 caps=[tools,streaming,vision,json,caching,reasoning]  in=$3.00/Mtok out=$15.00/Mtok cache-read=$0.300/Mtok
+- openai/gpt-5.5  [text]  GPT-5.5 · OpenAI released=2026-05-22 ctx=1000000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$5.00/Mtok out=$30.00/Mtok
+- openai/o3  [text]  O3 · OpenAI released=2026-05-22 ctx=200000 max_out=100000 caps=[streaming]  in=$2.00/Mtok out=$8.00/Mtok
+- google/gemini-2.5-pro  [text]  Gemini 2.5 Pro · Google released=2026-05-22 ctx=1000000 max_out=65536 caps=[streaming,vision]  in=$1.25/Mtok out=$10.00/Mtok
+- moonshot/kimi-k2.7-code  [text]  Kimi-K2.7-Code · Moonshot released=2026-06-12 ctx=262144 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$0.950/Mtok out=$4.00/Mtok
+- alibaba/qwen3.5-397b-a17b  [text]  Qwen 3.5 397B A17B · Alibaba released=2026-05-22 ctx=262144 max_out=32768 caps=[tools,streaming,json,reasoning]  in=$0.600/Mtok out=$3.60/Mtok
 
 ## Full catalog — by modality
 
-### text (84)
+### text (73)
 
-- anthropic/claude-opus-4.7  [text]  Claude Opus 4.7 · Anthropic released=2026-02-20 ctx=200000 max_out=16000 caps=[tools,streaming,vision,json,caching,reasoning]  in=$15.00/Mtok out=$75.00/Mtok cache-read=$1.500/Mtok
-- openai/gpt-5.4  [text]  GPT-5.4 · OpenAI released=2026-03-04 ctx=400000 max_out=128000 caps=[tools,streaming,vision,json,caching,reasoning,batch]  in=$5.00/Mtok out=$20.00/Mtok cache-read=$0.500/Mtok
-- google/gemini-3.1-pro  [text]  Gemini 3.1 Pro · Google released=2026-02-18 ctx=2000000 max_out=65536 caps=[tools,streaming,vision,json,caching,reasoning]  in=$2.50/Mtok out=$10.00/Mtok cache-read=$0.250/Mtok
-- moonshot/kimi-k2.6  [text]  Kimi K2.6 · Moonshot released=2026-03-30 ctx=262144 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$0.950/Mtok out=$4.00/Mtok
-- anthropic/claude-sonnet-4.6  [text]  Claude Sonnet 4.6 · Anthropic released=2026-03-12 ctx=200000 max_out=16000 caps=[tools,streaming,vision,json,caching,reasoning]  in=$3.00/Mtok out=$15.00/Mtok cache-read=$0.300/Mtok
-- openai/gpt-5.4-mini  [text]  GPT-5.4 Mini · OpenAI released=2026-03-04 ctx=272000 max_out=32000 caps=[tools,streaming,vision,json,caching,reasoning,batch]  in=$0.300/Mtok out=$1.20/Mtok cache-read=$0.030/Mtok
-- xai/grok-4  [text]  Grok 4 · xAI released=2026-01-22 ctx=256000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$5.00/Mtok out=$15.00/Mtok
-- google/gemini-3-flash  [text]  Gemini 3 Flash · Google released=2026-02-18 ctx=1000000 max_out=65536 caps=[tools,streaming,vision,json,caching]  in=$0.150/Mtok out=$0.600/Mtok cache-read=$0.015/Mtok
-- anthropic/claude-haiku-4.5  [text]  Claude Haiku 4.5 · Anthropic released=2026-01-28 ctx=200000 max_out=8192 caps=[tools,streaming,vision,json,caching]  in=$0.800/Mtok out=$4.00/Mtok cache-read=$0.080/Mtok
-- meta/llama-4-scout-17b-16e-instruct  [text]  Llama-4-Scout-17b-16e-Instruct · Meta released=2026-01-15 ctx=131072 max_out=4096 caps=[tools,streaming,vision,json]  in=$0.270/Mtok out=$0.850/Mtok
-- openai/gpt-oss-120b  [text]  Gpt-Oss-120b · OpenAI released=2025-11-04 ctx=131072 max_out=4096 caps=[tools,streaming,json]  in=$0.350/Mtok out=$0.750/Mtok
-- qwen/qwen2.5-coder-32b-instruct  [text]  Qwen2.5-Coder-32b-Instruct · Alibaba Qwen ctx=131072 max_out=4096 caps=[tools,streaming,json]  in=$0.200/Mtok out=$0.400/Mtok
-- mistralai/mistral-small-3.1-24b-instruct  [text]  Mistral-Small-3.1-24b-Instruct · Mistral released=2026-01-18 ctx=131072 max_out=4096 caps=[tools,streaming,vision,json]  in=$0.360/Mtok out=$0.570/Mtok
-- aisingapore/gemma-sea-lion-v4-27b-it  [text]  Gemma-Sea-Lion-V4-27b-IT · AI Singapore ctx=4096 max_out=4096 caps=[streaming]  in=$0.300/Mtok out=$0.500/Mtok
-- deepseek/deepseek-math-7b-instruct  [text]  Deepseek-Math-7b-Instruct · Deepseek ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- defog/sqlcoder-7b-2  [text]  Sqlcoder-7b-2 · Defog ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- fblgit/una-cybertron-7b-v2-bf16  [text]  Una-Cybertron-7b-V2-Bf16 · FBL ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- google/gemma-2b-it-lora  [text]  Gemma-2b-IT-Lora · Google ctx=4096 max_out=4096 caps=[streaming]  in=$0.030/Mtok out=$0.060/Mtok
-- google/gemma-3-12b-it  [text]  Gemma-3-12b-IT · Google ctx=131072 max_out=4096 caps=[streaming,vision]  in=$0.200/Mtok out=$0.400/Mtok
-- google/gemma-4-26b-a4b-it  [text]  Gemma-4-26b-A4b-IT · Google ctx=131072 max_out=4096 caps=[streaming,vision]  in=$0.340/Mtok out=$0.560/Mtok
-- google/gemma-7b-it-lora  [text]  Gemma-7b-IT-Lora · Google ctx=4096 max_out=4096 caps=[streaming]  in=$0.080/Mtok out=$0.160/Mtok
-- ibm-granite/granite-4.0-h-micro  [text]  Granite-4.0-H-Micro · Ibm-granite ctx=8192 max_out=4096 caps=[tools,streaming,json]  in=$0.020/Mtok out=$0.110/Mtok
-- meta-llama/llama-2-7b-chat-hf-lora  [text]  Llama-2-7b-Chat-HF-Lora · Meta-llama ctx=4096 max_out=4096 caps=[streaming]  in=$0.040/Mtok out=$0.080/Mtok
-- meta/llama-2-7b-chat-fp16  [text]  Llama-2-7b-Chat-Fp16 · Meta ctx=4096 max_out=4096 caps=[streaming]  in=$0.040/Mtok out=$0.080/Mtok
-- meta/llama-2-7b-chat-int8  [text]  Llama-2-7b-Chat-Int8 · Meta ctx=4096 max_out=4096 caps=[streaming]  in=$0.040/Mtok out=$0.080/Mtok
-- meta/llama-3-8b-instruct  [text]  Llama-3-8b-Instruct · Meta ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- meta/llama-3-8b-instruct-awq  [text]  Llama-3-8b-Instruct-Awq · Meta ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- meta/llama-3.1-70b-instruct  [text]  Llama-3.1-70b-Instruct · Meta ctx=131072 max_out=8192 caps=[streaming]  in=$0.290/Mtok out=$0.600/Mtok
-- meta/llama-3.1-8b-instruct  [text]  Llama-3.1-8b-Instruct · Meta ctx=131072 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- meta/llama-3.1-8b-instruct-awq  [text]  Llama-3.1-8b-Instruct-Awq · Meta ctx=131072 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- meta/llama-3.1-8b-instruct-fast  [text]  Llama-3.1-8b-Instruct-Fast · Meta ctx=131072 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- meta/llama-3.1-8b-instruct-fp8  [text]  Llama-3.1-8b-Instruct-Fp8 · Meta ctx=131072 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- meta/llama-3.2-11b-vision-instruct  [text]  Llama-3.2-11b-Vision-Instruct · Meta ctx=128000 max_out=4096 caps=[streaming,vision]  in=$0.150/Mtok out=$0.300/Mtok
-- meta/llama-3.2-1b-instruct  [text]  Llama-3.2-1b-Instruct · Meta ctx=128000 max_out=4096 caps=[streaming]  in=$0.015/Mtok out=$0.030/Mtok
-- meta/llama-3.2-3b-instruct  [text]  Llama-3.2-3b-Instruct · Meta ctx=128000 max_out=4096 caps=[streaming]  in=$0.030/Mtok out=$0.060/Mtok
-- meta/llama-3.3-70b-instruct-fp8-fast  [text]  Llama-3.3-70b-Instruct-Fp8-Fast · Meta ctx=131072 max_out=8192 caps=[tools,streaming,json]  in=$0.290/Mtok out=$0.600/Mtok
-- microsoft/phi-2  [text]  Phi-2 · Microsoft ctx=2048 max_out=4096 caps=[streaming]  in=$0.020/Mtok out=$0.040/Mtok
-- mistral/mistral-7b-instruct-v0.1  [text]  Mistral-7b-Instruct-V0.1 · Mistral ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- mistral/mistral-7b-instruct-v0.2-lora  [text]  Mistral-7b-Instruct-V0.2-Lora · Mistral ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- moonshot/kimi-k2.5  [text]  Kimi-K2.5 · Moonshot ctx=131072 max_out=16384 caps=[tools,streaming,json,reasoning]  in=$0.400/Mtok out=$1.50/Mtok
-- nvidia/nemotron-3-120b-a12b  [text]  Nemotron-3-120b-A12b · Nvidia ctx=131072 max_out=4096 caps=[tools,streaming,json,reasoning]  in=$0.500/Mtok out=$1.20/Mtok
-- openai/gpt-oss-20b  [text]  Gpt-Oss-20b · OpenAI ctx=131072 max_out=4096 caps=[tools,streaming,json]  in=$0.200/Mtok out=$0.300/Mtok
-- openchat/openchat-3.5-0106  [text]  Openchat-3.5-0106 · OpenChat ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- qwen/qwen1.5-0.5b-chat  [text]  Qwen1.5-0.5b-Chat · Alibaba Qwen ctx=4096 max_out=4096 caps=[streaming]  in=$0.010/Mtok out=$0.020/Mtok
-- qwen/qwen1.5-1.8b-chat  [text]  Qwen1.5-1.8b-Chat · Alibaba Qwen ctx=4096 max_out=4096 caps=[streaming]  in=$0.020/Mtok out=$0.040/Mtok
-- qwen/qwen1.5-14b-chat-awq  [text]  Qwen1.5-14b-Chat-Awq · Alibaba Qwen ctx=4096 max_out=4096 caps=[streaming]  in=$0.120/Mtok out=$0.240/Mtok
-- qwen/qwen1.5-7b-chat-awq  [text]  Qwen1.5-7b-Chat-Awq · Alibaba Qwen ctx=4096 max_out=4096 caps=[streaming]  in=$0.060/Mtok out=$0.120/Mtok
-- qwen/qwen3-30b-a3b-fp8  [text]  Qwen3-30b-A3b-Fp8 · Alibaba Qwen ctx=131072 max_out=4096 caps=[streaming]  in=$0.250/Mtok out=$0.500/Mtok
-- thebloke/discolm-german-7b-v1-awq  [text]  Discolm-German-7b-V1-Awq · TheBloke ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- tiiuae/falcon-7b-instruct  [text]  Falcon-7b-Instruct · TII ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- tinyllama/tinyllama-1.1b-chat-v1.0  [text]  Tinyllama-1.1b-Chat-V1.0 · TinyLlama ctx=2048 max_out=4096 caps=[streaming]  in=$0.008/Mtok out=$0.016/Mtok
-- zai-org/glm-4.7-flash  [text]  Glm-4.7-Flash · Zai-org ctx=131072 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- hf/google/gemma-7b-it  [text]  Gemma-7b-IT · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.080/Mtok out=$0.160/Mtok
-- hf/meta-llama/meta-llama-3-8b-instruct  [text]  Meta-Llama-3-8b-Instruct · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- hf/mistral/mistral-7b-instruct-v0.2  [text]  Mistral-7b-Instruct-V0.2 · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- hf/nexusflow/starling-lm-7b-beta  [text]  Starling-LM-7b-Beta · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- hf/nousresearch/hermes-2-pro-mistral-7b  [text]  Hermes-2-Pro-Mistral-7b · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- hf/thebloke/deepseek-coder-6.7b-base-awq  [text]  Deepseek-Coder-6.7b-Base-Awq · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- hf/thebloke/deepseek-coder-6.7b-instruct-awq  [text]  Deepseek-Coder-6.7b-Instruct-Awq · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- hf/thebloke/llama-2-13b-chat-awq  [text]  Llama-2-13b-Chat-Awq · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.070/Mtok out=$0.140/Mtok
-- hf/thebloke/llamaguard-7b-awq  [text]  Llamaguard-7b-Awq · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.040/Mtok out=$0.080/Mtok
-- hf/thebloke/mistral-7b-instruct-v0.1-awq  [text]  Mistral-7b-Instruct-V0.1-Awq · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- hf/thebloke/neural-chat-7b-v3-1-awq  [text]  Neural-Chat-7b-V3-1-Awq · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- hf/thebloke/openhermes-2.5-mistral-7b-awq  [text]  Openhermes-2.5-Mistral-7b-Awq · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- hf/thebloke/zephyr-7b-beta-awq  [text]  Zephyr-7b-Beta-Awq · Hugging Face ctx=4096 max_out=4096 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
-- perplexity/sonar-deep-research  [text]  Sonar Deep Research · Perplexity ctx=127000 max_out=16384 caps=[streaming,reasoning]  in=$2.00/Mtok out=$8.00/Mtok
-- perplexity/sonar-reasoning-pro  [text]  Sonar Reasoning Pro · Perplexity ctx=127000 max_out=8192 caps=[streaming,reasoning]  in=$2.00/Mtok out=$8.00/Mtok
-- mistral/mistral-small-4-0-26-03  [text]  Mistral Small 4 · Mistral ctx=131072 max_out=16384 caps=[tools,streaming,vision,json]  in=$0.200/Mtok out=$0.600/Mtok
-- xai/grok-4-fast  [text]  Grok 4 Fast · xAI ctx=256000 max_out=16384 caps=[tools,streaming,json]  in=$0.500/Mtok out=$2.00/Mtok
-- alibaba/qwen3-max  [text]  Qwen 3 Max · Alibaba ctx=262144 max_out=4096 caps=[streaming]  in=$1.00/Mtok out=$3.00/Mtok
-- alibaba/qwen3.5-397b-a17b  [text]  Qwen 3.5 397B A17B · Alibaba ctx=262144 max_out=4096 caps=[streaming]  in=$2.00/Mtok out=$6.00/Mtok
-- anthropic/claude-opus-4.6  [text]  Claude Opus 4.6 · Anthropic ctx=4096 max_out=64000 caps=[tools,streaming,vision,json,caching,reasoning]  in=$15.60/Mtok out=$78.00/Mtok
-- anthropic/claude-sonnet-4  [text]  Claude Sonnet 4 · Anthropic ctx=4096 max_out=64000 caps=[tools,streaming,json,reasoning]  in=$3.00/Mtok out=$15.00/Mtok
-- anthropic/claude-sonnet-4.5  [text]  Claude Sonnet 4.5 · Anthropic ctx=200000 max_out=64000 caps=[tools,streaming,json,reasoning]  in=$3.00/Mtok out=$15.00/Mtok
-- google/gemini-3.1-flash-lite  [text]  Gemini 3.1 Flash Lite · Google ctx=1000000 max_out=65536 caps=[tools,streaming,vision,json,caching]  in=$0.050/Mtok out=$0.210/Mtok
-- minimax/m2.7  [text]  M2.7 · MiniMax ctx=256000 max_out=4096 caps=[streaming]  in=$1.20/Mtok out=$4.80/Mtok
-- openai/gpt-4.1  [text]  GPT-4.1 · OpenAI ctx=1000000 max_out=32768 caps=[tools,streaming,json]  in=$2.00/Mtok out=$8.00/Mtok
-- openai/gpt-4.1-mini  [text]  GPT-4.1 Mini · OpenAI ctx=1000000 max_out=32768 caps=[tools,streaming,json]  in=$0.150/Mtok out=$0.600/Mtok
-- openai/gpt-5  [text]  GPT-5 · OpenAI ctx=400000 max_out=16384 caps=[tools,streaming,json,reasoning]  in=$2.50/Mtok out=$10.00/Mtok
-- openai/gpt-5.4-nano  [text]  GPT-5.4 Nano · OpenAI ctx=272000 max_out=16384 caps=[tools,streaming,json,reasoning,batch]  in=$0.050/Mtok out=$0.210/Mtok
+- anthropic/claude-opus-4.8  [text]  Claude Opus 4.8 · Anthropic released=2026-05-28 ctx=1000000 max_out=128000 caps=[tools,streaming,vision,json,caching,reasoning,batch]  in=$5.00/Mtok out=$25.00/Mtok cache-read=$0.500/Mtok
+- deepseek/deepseek-v4-pro  [text]  DeepSeek V4 Pro · Deepseek released=2026-06-08 ctx=131072 max_out=32768 caps=[streaming]  in=$1.74/Mtok out=$3.48/Mtok
+- minimax/m3  [text]  MiniMax M3 · MiniMax released=2026-06-01 ctx=1000000 max_out=4096 caps=[streaming]  in=$0.300/Mtok out=$1.20/Mtok
+- google/gemini-3.1-pro  [text]  Gemini 3.1 Pro · Google released=2026-05-22 ctx=1000000 max_out=65536 caps=[tools,streaming,vision,json,caching,reasoning]  in=$2.00/Mtok out=$12.00/Mtok cache-read=$0.200/Mtok
+- anthropic/claude-sonnet-4.6  [text]  Claude Sonnet 4.6 · Anthropic released=2026-05-22 ctx=200000 max_out=128000 caps=[tools,streaming,vision,json,caching,reasoning]  in=$3.00/Mtok out=$15.00/Mtok cache-read=$0.300/Mtok
+- openai/gpt-5.5  [text]  GPT-5.5 · OpenAI released=2026-05-22 ctx=1000000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$5.00/Mtok out=$30.00/Mtok
+- openai/o3  [text]  O3 · OpenAI released=2026-05-22 ctx=200000 max_out=100000 caps=[streaming]  in=$2.00/Mtok out=$8.00/Mtok
+- google/gemini-2.5-pro  [text]  Gemini 2.5 Pro · Google released=2026-05-22 ctx=1000000 max_out=65536 caps=[streaming,vision]  in=$1.25/Mtok out=$10.00/Mtok
+- moonshot/kimi-k2.7-code  [text]  Kimi-K2.7-Code · Moonshot released=2026-06-12 ctx=262144 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$0.950/Mtok out=$4.00/Mtok
+- alibaba/qwen3.5-397b-a17b  [text]  Qwen 3.5 397B A17B · Alibaba released=2026-05-22 ctx=262144 max_out=32768 caps=[tools,streaming,json,reasoning]  in=$0.600/Mtok out=$3.60/Mtok
+- google/gemini-2.5-flash  [text]  Gemini 2.5 Flash · Google released=2026-05-22 ctx=1000000 max_out=8192 caps=[streaming,vision]  in=$0.300/Mtok out=$2.50/Mtok
+- openai/gpt-5.5-pro  [text]  GPT-5.5 Pro · OpenAI released=2026-05-22 ctx=1000000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$30.00/Mtok out=$180.00/Mtok
+- xai/grok-4.20-multi-agent-0309  [text]  Grok 4.20 Multi-Agent · xAI released=2026-05-22 ctx=2000000 max_out=32768 caps=[streaming,vision]  in=$2.00/Mtok out=$6.00/Mtok
+- openai/gpt-5.4-mini  [text]  GPT-5.4 Mini · OpenAI released=2026-05-22 ctx=128000 max_out=16384 caps=[tools,streaming,vision,json,caching,reasoning,batch]  in=$0.750/Mtok out=$4.50/Mtok cache-read=$0.075/Mtok
+- openai/gpt-oss-120b  [text]  Gpt-Oss-120b · OpenAI released=2025-08-05 ctx=128000 max_out=32768 caps=[tools,streaming,json,reasoning]  in=$0.350/Mtok out=$0.750/Mtok
+- anthropic/claude-haiku-4.5  [text]  Claude Haiku 4.5 · Anthropic released=2026-05-22 ctx=200000 max_out=8192 caps=[tools,streaming,vision,json,caching]  in=$1.00/Mtok out=$5.00/Mtok cache-read=$0.100/Mtok
+- openai/o4-mini  [text]  O4-Mini · OpenAI released=2026-05-22 ctx=200000 max_out=100000 caps=[tools,streaming,vision,json,reasoning]  in=$1.10/Mtok out=$4.40/Mtok
+- perplexity/sonar-reasoning-pro  [text]  Sonar Reasoning Pro · Perplexity released=2025-03-07 ctx=127000 max_out=8192 caps=[streaming,reasoning]  in=$2.00/Mtok out=$8.00/Mtok
+- google/gemma-4-26b-a4b-it  [text]  Gemma-4-26b-A4b-IT · Google released=2026-04-02 ctx=256000 max_out=32768 caps=[tools,streaming,vision,json,reasoning]  in=$0.100/Mtok out=$0.300/Mtok
+- nvidia/nemotron-3-120b-a12b  [text]  Nemotron-3-120b-A12b · Nvidia released=2026-02-24 ctx=256000 max_out=32768 caps=[tools,streaming,json,reasoning]  in=$0.500/Mtok out=$1.50/Mtok
+- perplexity/sonar-deep-research  [text]  Sonar Deep Research · Perplexity released=2025-02-14 ctx=127000 max_out=16384 caps=[streaming,reasoning]  in=$2.00/Mtok out=$8.00/Mtok
+- zai-org/glm-5.2  [text]  Glm-5.2 · Zai-org released=2026-06-15 ctx=262144 max_out=131072 caps=[tools,streaming,json,reasoning]  in=$1.40/Mtok out=$4.40/Mtok
+- anthropic/claude-opus-4.5  [text]  Claude Opus 4.5 · Anthropic released=2026-05-22 ctx=200000 max_out=32000 caps=[tools,streaming,vision,json,reasoning]  in=$5.00/Mtok out=$25.00/Mtok
+- anthropic/claude-opus-4.6  [text]  Claude Opus 4.6 · Anthropic released=2026-05-22 ctx=1000000 max_out=128000 caps=[tools,streaming,vision,json,caching,reasoning]  in=$5.00/Mtok out=$25.00/Mtok cache-read=$0.500/Mtok
+- anthropic/claude-opus-4.7  [text]  Claude Opus 4.7 · Anthropic released=2026-05-22 ctx=1000000 max_out=128000 caps=[tools,streaming,vision,json,caching,reasoning]  in=$5.00/Mtok out=$25.00/Mtok cache-read=$0.500/Mtok
+- anthropic/claude-sonnet-4  [text]  Claude Sonnet 4 · Anthropic released=2026-05-22 ctx=200000 max_out=16000 caps=[tools,streaming,vision,json,reasoning]  in=$3.00/Mtok out=$15.00/Mtok
+- anthropic/claude-sonnet-4.5  [text]  Claude Sonnet 4.5 · Anthropic released=2026-05-22 ctx=200000 max_out=8192 caps=[tools,streaming,vision,json,reasoning]  in=$3.00/Mtok out=$15.00/Mtok
+- openai/gpt-4.1  [text]  GPT-4.1 · OpenAI released=2026-05-22 ctx=1047576 max_out=32768 caps=[tools,streaming,vision,json]  in=$2.00/Mtok out=$8.00/Mtok
+- openai/gpt-4.1-mini  [text]  GPT-4.1 Mini · OpenAI released=2026-05-22 ctx=1047576 max_out=32768 caps=[tools,streaming,vision,json]  in=$0.400/Mtok out=$1.60/Mtok
+- openai/gpt-4.1-nano  [text]  GPT-4.1 Nano · OpenAI released=2026-05-22 ctx=1000000 max_out=32768 caps=[tools,streaming,vision,json]  in=$0.100/Mtok out=$0.400/Mtok
+- openai/gpt-4o  [text]  GPT-4o · OpenAI released=2026-05-22 ctx=128000 max_out=16384 caps=[streaming]  in=$2.50/Mtok out=$10.00/Mtok
+- openai/gpt-4o-mini  [text]  GPT-4o Mini · OpenAI released=2026-05-22 ctx=128000 max_out=16384 caps=[streaming]  in=$0.150/Mtok out=$0.600/Mtok
+- openai/gpt-5  [text]  GPT-5 · OpenAI released=2026-05-22 ctx=128000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$1.25/Mtok out=$10.00/Mtok
+- openai/gpt-5-chat  [text]  GPT-5 Chat · OpenAI released=2026-05-22 ctx=128000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$1.25/Mtok out=$10.00/Mtok
+- openai/gpt-5-mini  [text]  GPT-5 Mini · OpenAI released=2026-05-22 ctx=128000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$0.250/Mtok out=$2.00/Mtok
+- openai/gpt-5-nano  [text]  GPT-5 Nano · OpenAI released=2026-05-22 ctx=128000 max_out=16384 caps=[tools,streaming,json,reasoning]  in=$0.050/Mtok out=$0.400/Mtok
+- openai/gpt-5.1  [text]  GPT-5.1 · OpenAI released=2026-05-22 ctx=128000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$1.25/Mtok out=$10.00/Mtok
+- openai/gpt-5.1-chat  [text]  GPT-5.1 Chat · OpenAI released=2026-05-22 ctx=128000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$1.25/Mtok out=$10.00/Mtok
+- openai/gpt-5.4  [text]  GPT-5.4 · OpenAI released=2026-05-22 ctx=1000000 max_out=16384 caps=[tools,streaming,vision,json,caching,reasoning,batch]  in=$2.50/Mtok out=$15.00/Mtok cache-read=$0.250/Mtok
+- openai/gpt-5.4-nano  [text]  GPT-5.4 Nano · OpenAI released=2026-05-22 ctx=128000 max_out=16384 caps=[tools,streaming,json,reasoning,batch]  in=$0.200/Mtok out=$1.25/Mtok cache-read=$0.020/Mtok
+- openai/gpt-5.4-pro  [text]  GPT-5.4 Pro · OpenAI released=2026-05-22 ctx=1000000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$30.00/Mtok out=$180.00/Mtok
+- google/gemini-2.5-flash-lite  [text]  Gemini 2.5 Flash Lite · Google released=2026-05-22 ctx=1000000 max_out=8192 caps=[streaming,vision]  in=$0.100/Mtok out=$0.400/Mtok
+- google/gemini-3-flash  [text]  Gemini 3 Flash · Google released=2026-05-22 ctx=1000000 max_out=8192 caps=[tools,streaming,vision,json,caching]  in=$0.500/Mtok out=$3.00/Mtok cache-read=$0.050/Mtok
+- google/gemini-3.1-flash-lite  [text]  Gemini 3.1 Flash Lite · Google released=2026-05-22 ctx=1000000 max_out=8192 caps=[tools,streaming,vision,json,caching]  in=$0.250/Mtok out=$1.50/Mtok cache-read=$0.025/Mtok
+- xai/grok-4.20-0309-non-reasoning  [text]  Grok 4.20 Non-Reasoning · xAI released=2026-05-22 ctx=2000000 max_out=32768 caps=[streaming,vision]  in=$2.00/Mtok out=$6.00/Mtok
+- xai/grok-4.20-0309-reasoning  [text]  Grok 4.20 Reasoning · xAI released=2026-05-22 ctx=2000000 max_out=32768 caps=[streaming,vision]  in=$2.00/Mtok out=$6.00/Mtok
+- xai/grok-4.3  [text]  Grok 4.3 · xAI released=2026-05-22 ctx=1000000 max_out=32768 caps=[streaming,vision]  in=$1.25/Mtok out=$2.50/Mtok
+- minimax/m2.7  [text]  MiniMax M2.7 · MiniMax released=2026-05-22 ctx=128000 max_out=4096 caps=[streaming]  in=$0.300/Mtok out=$1.20/Mtok
+- alibaba/qwen3-max  [text]  Qwen 3 Max · Alibaba released=2026-05-22 ctx=262144 max_out=32768 caps=[streaming]  in=$1.20/Mtok out=$6.00/Mtok
+- openai/o3-mini  [text]  O3-Mini · OpenAI released=2026-05-22 ctx=200000 max_out=100000 caps=[streaming]  in=$1.10/Mtok out=$4.40/Mtok
+- moonshot/kimi-k2.6  [text]  Kimi-K2.6 · Moonshot released=2026-04-20 ctx=262144 max_out=16384 caps=[tools,streaming,vision,json,caching,reasoning,async]  in=$0.950/Mtok out=$4.00/Mtok cache-read=$0.160/Mtok
+- zai-org/glm-4.7-flash  [text]  Glm-4.7-Flash · Zai-org released=2026-01-28 ctx=131072 max_out=32768 caps=[tools,streaming,json,reasoning]  in=$0.060/Mtok out=$0.400/Mtok
+- ibm-granite/granite-4.0-h-micro  [text]  Granite-4.0-H-Micro · Ibm-granite released=2025-10-07 ctx=131000 max_out=32768 caps=[tools,streaming,json]  in=$0.017/Mtok out=$0.112/Mtok
+- aisingapore/gemma-sea-lion-v4-27b-it  [text]  Gemma-Sea-Lion-V4-27b-IT · AI Singapore released=2025-09-23 ctx=128000 max_out=32768 caps=[streaming]  in=$0.351/Mtok out=$0.555/Mtok
+- xai/grok-4-fast  [text]  Grok 4 Fast · xAI released=2025-09-19 ctx=256000 max_out=16384 caps=[tools,streaming,json]  in=$0.500/Mtok out=$2.00/Mtok
+- openai/gpt-oss-20b  [text]  Gpt-Oss-20b · OpenAI released=2025-08-05 ctx=128000 max_out=32768 caps=[tools,streaming,json,reasoning]  in=$0.200/Mtok out=$0.300/Mtok
+- xai/grok-4  [text]  Grok 4 · xAI released=2025-07-09 ctx=256000 max_out=16384 caps=[tools,streaming,vision,json,reasoning]  in=$5.00/Mtok out=$15.00/Mtok
+- qwen/qwen3-30b-a3b-fp8  [text]  Qwen3-30b-A3b-Fp8 · Alibaba Qwen released=2025-04-30 ctx=32768 max_out=32768 caps=[tools,streaming,json,reasoning,async]  in=$0.051/Mtok out=$0.335/Mtok
+- meta/llama-4-scout-17b-16e-instruct  [text]  Llama-4-Scout-17b-16e-Instruct · Meta released=2025-04-05 ctx=131000 max_out=8192 caps=[tools,streaming,vision,json,async]  in=$0.270/Mtok out=$0.850/Mtok
+- mistralai/mistral-small-3.1-24b-instruct  [text]  Mistral-Small-3.1-24b-Instruct · Mistral released=2025-03-18 ctx=128000 max_out=32768 caps=[tools,streaming,vision,json]  in=$0.350/Mtok out=$0.550/Mtok
+- qwen/qwen2.5-coder-32b-instruct  [text]  Qwen2.5-Coder-32b-Instruct · Alibaba Qwen released=2025-02-27 ctx=32768 max_out=32768 caps=[tools,streaming,json]  in=$0.660/Mtok out=$1.00/Mtok
+- meta/llama-3.3-70b-instruct-fp8-fast  [text]  Llama-3.3-70b-Instruct-Fp8-Fast · Meta released=2024-12-06 ctx=24000 max_out=8192 caps=[tools,streaming,json,async]  in=$0.290/Mtok out=$2.25/Mtok
+- meta/llama-3.2-3b-instruct  [text]  Llama-3.2-3b-Instruct · Meta released=2024-09-25 ctx=80000 max_out=32768 caps=[streaming]  in=$0.051/Mtok out=$0.335/Mtok
+- meta/llama-3.2-1b-instruct  [text]  Llama-3.2-1b-Instruct · Meta released=2024-09-25 ctx=60000 max_out=32768 caps=[streaming]  in=$0.027/Mtok out=$0.201/Mtok
+- meta/llama-3.1-8b-instruct-fp8  [text]  Llama-3.1-8b-Instruct-Fp8 · Meta released=2024-07-25 ctx=32000 max_out=32000 caps=[streaming]  in=$0.152/Mtok out=$0.287/Mtok
+- google/gemma-2b-it-lora  [text]  Gemma-2b-IT-Lora · Google released=2024-04-02 ctx=8192 max_out=8192 caps=[streaming]  in=$0.030/Mtok out=$0.060/Mtok
+- meta-llama/llama-2-7b-chat-hf-lora  [text]  Llama-2-7b-Chat-HF-Lora · Meta-llama released=2024-04-02 ctx=8192 max_out=8192 caps=[streaming]  in=$0.040/Mtok out=$0.080/Mtok
+- google/gemma-7b-it-lora  [text]  Gemma-7b-IT-Lora · Google released=2024-04-02 ctx=3500 max_out=3500 caps=[streaming]  in=$0.080/Mtok out=$0.160/Mtok
+- mistral/mistral-7b-instruct-v0.2-lora  [text]  Mistral-7b-Instruct-V0.2-Lora · Mistral released=2024-04-01 ctx=15000 max_out=15000 caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
 - ai4bharat/indictrans2-en-indic-1B  [text]  IndicTrans2 EN→Indic 1B · AI4Bharat  in=$0.021/Mtok out=$0.042/Mtok
 - facebook/bart-large-cnn  [text]  BART Large CNN · Meta caps=[streaming]  in=$0.050/Mtok out=$0.100/Mtok
 - huggingface/distilbert-sst-2-int8  [text]  DistilBERT SST-2 · Hugging Face  $0.00000/req
 - meta/m2m100-1.2b  [text]  M2M100 1.2B · Meta  in=$0.021/Mtok out=$0.042/Mtok
 
-### reasoning (3)
+### reasoning (2)
 
-- openai/o4-mini  [reasoning]  O4-Mini · OpenAI released=2026-02-10 ctx=200000 max_out=100000 caps=[tools,streaming,json,reasoning]  in=$3.00/Mtok out=$12.00/Mtok cache-read=$0.750/Mtok
-- deepseek/deepseek-r1-distill-qwen-32b  [reasoning]  Deepseek-R1-Distill-Qwen-32b · Deepseek ctx=131072 max_out=4096 caps=[streaming,json,reasoning]  in=$0.200/Mtok out=$0.400/Mtok
-- qwen/qwq-32b  [reasoning]  Qwq-32b · Alibaba Qwen ctx=131072 max_out=4096 caps=[streaming,json,reasoning]  in=$0.210/Mtok out=$0.420/Mtok
+- qwen/qwq-32b  [reasoning]  Qwq-32b · Alibaba Qwen released=2025-03-05 ctx=24000 max_out=24000 caps=[streaming,json,reasoning]  in=$0.200/Mtok out=$0.400/Mtok
+- deepseek/deepseek-r1-distill-qwen-32b  [reasoning]  Deepseek-R1-Distill-Qwen-32b · Deepseek released=2025-01-22 ctx=80000 max_out=32768 caps=[streaming,json,reasoning]  in=$0.500/Mtok out=$4.88/Mtok
 
-### vision (2)
+### image (358)
 
-- llava-hf/llava-1.5-7b-hf  [vision]  Llava-1.5-7b-HF · LLaVA ctx=4096 max_out=4096 caps=[streaming,vision]  in=$0.500/Mtok out=$0.000/Mtok
-- unum/uform-gen2-qwen-500m  [vision]  Uform-Gen2-Qwen-500m · Unum ctx=4096 max_out=4096 caps=[streaming,vision]  in=$0.500/Mtok out=$0.000/Mtok
-
-### image (26)
-
-- black-forest-labs/flux-2-klein-9b  [image]  Flux-2-Klein-9b · Black Forest Labs released=2026-03-01  $0.0400/img
-- google/imagen-4  [image]  Imagen 4 · Google  $0.0400/img
-- black-forest-labs/flux-1-schnell  [image]  Flux-1-Schnell · Black Forest Labs  $0.8000/img
-- black-forest-labs/flux-2-dev  [image]  Flux-2-Dev · Black Forest Labs  $1.2000/img
-- black-forest-labs/flux-2-klein-4b  [image]  Flux-2-Klein-4b · Black Forest Labs  $1.2000/img
-- bytedance/stable-diffusion-xl-lightning  [image]  Stable-Diffusion-XL-Lightning · ByteDance  $0.8000/img
-- leonardo/lucid-origin  [image]  Lucid-Origin · Leonardo  $3.0000/img
-- leonardo/phoenix-1.0  [image]  Phoenix-1.0 · Leonardo  $3.0000/img
-- lykon/dreamshaper-8-lcm  [image]  Dreamshaper-8-Lcm · Lykon  $0.8000/img
-- runwayml/stable-diffusion-v1-5-img2img  [image]  Stable-Diffusion-V1-5-Img2img · Runway  $0.8000/img
-- runwayml/stable-diffusion-v1-5-inpainting  [image]  Stable-Diffusion-V1-5-Inpainting · Runway  $0.8000/img
-- stabilityai/stable-diffusion-xl-base-1.0  [image]  Stable-Diffusion-XL-Base-1.0 · Stability AI  $0.8000/img
-- alibaba/wan-2.6-image  [image]  Wan 2.6 Image · Alibaba  $30.0000/img
-- bytedance/seedream-4.0  [image]  Seedream 4.0 · ByteDance  $6.0000/img
-- bytedance/seedream-4.5  [image]  Seedream 4.5 · ByteDance  $6.0000/img
-- bytedance/seedream-5-lite  [image]  Seedream 5 Lite · ByteDance  $4.0000/img
-- google/nano-banana  [image]  Nano Banana · Google  $30.0000/img
-- google/nano-banana-2  [image]  Nano Banana 2 · Google  $30.0000/img
-- google/nano-banana-pro  [image]  Nano Banana Pro · Google  $0.0300/img
-- openai/gpt-image-1.5  [image]  GPT Image 1.5 · OpenAI  $40.0000/img
-- recraft/recraftv4  [image]  Recraft V4 · Recraft  $4.0000/img
-- recraft/recraftv4-pro  [image]  Recraft V4 Pro · Recraft  $4.0000/img
-- recraft/recraftv4-pro-vector  [image]  Recraft V4 Pro Vector · Recraft  $4.0000/img
-- recraft/recraftv4-vector  [image]  Recraft V4 Vector · Recraft  $4.0000/img
+- xai/grok-imagine-image-quality  [image]  Grok Imagine Image Quality · xAI released=2026-05-22  $0.0500/img
+- recraft/recraftv4-1-vector  [image]  Recraft V4.1 SVG · Recraft released=2026-05-22  $0.0800/img
+- recraft/recraftv4-1-utility-pro-vector  [image]  Recraft V4.1 Utility Pro SVG · Recraft released=2026-05-22  $0.3000/img
+- black-forest-labs/flux-2-flex  [image]  FLUX.2 [Flex] · Black Forest Labs released=2026-05-27  $0.0000/img
+- black-forest-labs/flux-2-max  [image]  FLUX.2 [Max] · Black Forest Labs released=2026-05-27  $0.0000/img
+- black-forest-labs/flux-2-pro-preview  [image]  FLUX.2 [Pro] Preview · Black Forest Labs released=2026-05-27  $0.0000/img
+- openai/gpt-image-1.5  [image]  GPT Image 1.5 · OpenAI released=2026-05-22  $0.0000/img
+- openai/gpt-image-2  [image]  GPT Image 2 · OpenAI released=2026-05-22  $0.0000/img
+- xai/grok-imagine-image  [image]  Grok Imagine Image · xAI released=2026-05-22  $0.0200/img
+- google/imagen-4  [image]  Imagen 4 · Google released=2026-05-22  $0.0400/img
+- google/nano-banana  [image]  Nano Banana · Google released=2026-05-22  $0.0000/img
+- google/nano-banana-2  [image]  Nano Banana 2 · Google released=2026-05-22  $0.0000/img
+- google/nano-banana-pro  [image]  Nano Banana Pro · Google released=2026-05-22  $0.1340/img
+- recraft/recraftv3  [image]  Recraft V3 · Recraft released=2026-05-22  $0.0400/img
+- recraft/recraftv4  [image]  Recraft V4 · Recraft released=2026-05-22  $0.0400/img
+- recraft/recraftv4-pro  [image]  Recraft V4 Pro · Recraft released=2026-05-22  $0.2500/img
+- recraft/recraftv4-pro-vector  [image]  Recraft V4 Pro SVG · Recraft released=2026-05-22  $0.3000/img
+- recraft/recraftv4-vector  [image]  Recraft V4 SVG · Recraft released=2026-05-22  $0.0800/img
+- recraft/recraftv4-1  [image]  Recraft V4.1 · Recraft released=2026-05-22  $0.0400/img
+- recraft/recraftv4-1-pro  [image]  Recraft V4.1 Pro · Recraft released=2026-05-22  $0.2500/img
+- recraft/recraftv4-1-pro-vector  [image]  Recraft V4.1 Pro SVG · Recraft released=2026-05-22  $0.3000/img
+- recraft/recraftv4-1-utility  [image]  Recraft V4.1 Utility · Recraft released=2026-05-22  $0.0400/img
+- recraft/recraftv4-1-utility-pro  [image]  Recraft V4.1 Utility Pro · Recraft released=2026-05-22  $0.2500/img
+- recraft/recraftv4-1-utility-vector  [image]  Recraft V4.1 Utility SVG · Recraft released=2026-05-22  $0.0800/img
+- bytedance/seedream-4.0  [image]  Seedream 4.0 · ByteDance released=2026-05-22  $0.0300/img
+- bytedance/seedream-4.5  [image]  Seedream 4.5 · ByteDance released=2026-05-22  $0.0400/img
+- bytedance/seedream-5-lite  [image]  Seedream 5 Lite · ByteDance released=2026-05-22  $0.0350/img
+- alibaba/wan-2.6-image  [image]  Wan 2.6 Image · Alibaba released=2026-05-22  $0.0300/img
+- black-forest-labs/flux-2-klein-9b  [image]  Flux-2-Klein-9b · Black Forest Labs released=2026-01-14  $0.0400/img
+- black-forest-labs/flux-2-klein-4b  [image]  Flux-2-Klein-4b · Black Forest Labs released=2026-01-14  $0.0012/img
+- black-forest-labs/flux-2-dev  [image]  Flux-2-Dev · Black Forest Labs released=2025-11-24  $0.0012/img
+- leonardo/phoenix-1.0  [image]  Phoenix-1.0 · Leonardo released=2025-08-25  $0.0030/img
+- leonardo/lucid-origin  [image]  Lucid-Origin · Leonardo released=2025-08-25  $0.0030/img
+- black-forest-labs/flux-1-schnell  [image]  Flux-1-Schnell · Black Forest Labs released=2024-08-29  $0.0008/img
+- runwayml/stable-diffusion-v1-5-inpainting  [image]  Stable-Diffusion-V1-5-Inpainting · Runway released=2024-02-27  $0.0008/img
+- bytedance/stable-diffusion-xl-lightning  [image]  Stable-Diffusion-XL-Lightning · ByteDance released=2024-02-27  $0.0008/img
+- lykon/dreamshaper-8-lcm  [image]  Dreamshaper-8-Lcm · Lykon released=2024-02-27  $0.0008/img
+- runwayml/stable-diffusion-v1-5-img2img  [image]  Stable-Diffusion-V1-5-Img2img · Runway released=2024-02-27  $0.0008/img
+- stabilityai/stable-diffusion-xl-base-1.0  [image]  Stable-Diffusion-XL-Base-1.0 · Stability AI released=2023-11-10  $0.0008/img
+- bria/embed-product  [image]  Bria Embed Product · Bria  $0.0400/img
+- bria/fibo-bbq-preview/generate  [image]  Fibo Bbq Preview · Bria  $0.0400/img
+- bria/fibo-edit/add_object_by_text  [image]  Bria Fibo Edit Add_object_by_text · Bria  $0.0400/img
+- bria/fibo-edit/blend  [image]  Fibo Edit [Blend] · Bria  $0.0400/img
+- bria/fibo-edit/colorize  [image]  Bria Fibo Edit Colorize · Bria  $0.0400/img
+- bria/fibo-edit/edit  [image]  Bria Fibo Edit Edit · Bria  $0.0400/img
+- bria/fibo-edit/erase_by_text  [image]  Bria Fibo Edit Erase_by_text · Bria  $0.0400/img
+- bria/fibo-edit/relight  [image]  Fibo Edit [Relight] · Bria  $0.0400/img
+- bria/fibo-edit/replace_object_by_text  [image]  Bria Fibo Edit Replace_object_by_text · Bria  $0.0400/img
+- bria/fibo-edit/reseason  [image]  Fibo Edit [Reseason] · Bria  $0.0400/img
+- bria/fibo-edit/restore  [image]  Bria Fibo Edit Restore · Bria  $0.0400/img
+- bria/fibo-edit/restyle  [image]  Fibo Edit [Restyle] · Bria  $0.0400/img
+- bria/fibo-edit/rewrite_text  [image]  Fibo Edit [Rewrite Text] · Bria  $0.0400/img
+- bria/fibo-edit/sketch_to_colored_image  [image]  Fibo Edit [Sketch to Image] · Bria  $0.0400/img
+- bria/fibo-lite/generate  [image]  Bria Fibo Lite Generate · Bria  $0.0360/img
+- bria/fibo/generate  [image]  Fibo · Bria  $0.0400/img
+- bria/genfill/v2  [image]  Genfill · Bria  $0.0400/img
+- bria/replace-background  [image]  Bria Replace Background · Bria  $0.0400/img
+- bria/upscale/creative  [image]  Bria Upscale Creative · Bria  $0.0400/img
+- clarityai/crystal-upscaler  [image]  Clarityai Crystal Upscaler · Clarity AI  $0.0160/img
+- bytedance/bagel  [image]  Bagel · ByteDance  $0.1000/img
+- bytedance/bagel-edit  [image]  Bagel Edit · ByteDance  $0.1000/img
+- prama-labs/ben-v2-image  [image]  Ben V2 Image · Prama Labs  $0.0250/img
+- bytedance/bitdance  [image]  Bitdance · ByteDance  $0.0100/img
+- bria/bria-background-remove  [image]  Bria RMBG 2.0 · Bria  $0.0180/img
+- bria/bria-background-replace  [image]  Bria Background Replace · Bria  $0.0400/img
+- bria/bria-eraser  [image]  Bria Eraser · Bria  $0.0400/img
+- bria/bria-expand  [image]  Bria Expand Image · Bria  $0.0400/img
+- bria/bria-genfill  [image]  Bria GenFill · Bria  $0.0400/img
+- bria/bria-product-shot  [image]  Bria Product Shot · Bria  $0.0400/img
+- bria/bria-reimagine  [image]  Bria Reimagine · Bria  $0.0400/img
+- bria/bria-text-to-image-base  [image]  Bria Text To Image Base · Bria  $0.0400/img
+- bria/bria-text-to-image-fast  [image]  Bria Text To Image Fast · Bria  $0.0280/img
+- bria/bria-text-to-image-hd  [image]  Bria Text To Image Hd · Bria  $0.0400/img
+- bytedance/bytedance-dreamina-v3.1-text-to-image  [image]  Bytedance Dreamina V3.1 Text To Image · ByteDance  $0.0300/img
+- bytedance/bytedance-seedream-v4.5-edit  [image]  Bytedance Seedream V4.5 Edit · ByteDance  $0.0400/img
+- bytedance/bytedance-seedream-v4.5-text-to-image  [image]  Bytedance Seedream V4.5 (Text To Image) · ByteDance  $0.0400/img
+- bytedance/bytedance-seedream-v4-edit  [image]  Bytedance Seedream V4 Edit · ByteDance  $0.0300/img
+- bytedance/bytedance-seedream-v4-text-to-image  [image]  Bytedance Seedream V4 (Text To Image) · ByteDance  $0.0300/img
+- bytedance/bytedance-seedream-v5-lite-edit  [image]  Bytedance Seedream V5 Lite Edit · ByteDance  $0.0350/img
+- bytedance/bytedance-seedream-v5-lite-text-to-image  [image]  Bytedance Seedream V5 Lite (Text To Image) · ByteDance  $0.0350/img
+- nvidia/chrono-edit  [image]  Chrono Edit · NVIDIA  $0.0100/img
+- nvidia/chrono-edit-lora  [image]  Chrono Edit Lora · NVIDIA  $0.0200/img
+- nvidia/chrono-edit-lora-gallery-upscaler  [image]  Chrono Edit Lora Gallery Upscaler · NVIDIA  $0.0300/img
+- thudm/cogview4  [image]  Cogview4 · THUDM  $0.1000/img
+- bytedance/ddcolor  [image]  Ddcolor · ByteDance  $0.0010/img
+- bytedance/dreamomni2-edit  [image]  Dreamomni2 Edit · ByteDance  $0.0500/img
+- meta/emu-3.5-image-edit-image  [image]  Emu 3.5 Image Edit Image · Meta  $0.1500/img
+- meta/emu-3.5-image-text-to-image  [image]  Emu 3.5 Image (Text To Image) · Meta  $0.1500/img
+- baidu/ernie-image  [image]  Ernie Image · Baidu  $0.0300/img
+- baidu/ernie-image-lora  [image]  Ernie Image Lora · Baidu  $0.0350/img
+- baidu/ernie-image-lora-turbo  [image]  Ernie Image Lora Turbo · Baidu  $0.0150/img
+- baidu/ernie-image-turbo  [image]  Ernie Image Turbo · Baidu  $0.0100/img
+- bytedance/evf-sam  [image]  EVF-SAM2 Segmentation · ByteDance  $0.0050/img
+- fashn-ai/fashn-tryon-v1.5  [image]  FASHN Virtual Try-On V1.5 · Fashn AI  $0.0750/img
+- fashn-ai/fashn-tryon-v1.6  [image]  FASHN Virtual Try-On V1.6 · Fashn AI  $0.0750/img
+- black-forest-labs/flux-1-dev  [image]  Flux 1 Dev · Black Forest Labs  $0.0250/img
+- black-forest-labs/flux-1-dev-image-to-image  [image]  Flux 1 Dev (Image To Image) · Black Forest Labs  $0.0300/img
+- black-forest-labs/flux-1-dev-redux  [image]  Flux 1 Dev Redux · Black Forest Labs  $0.0250/img
+- black-forest-labs/flux-1-krea  [image]  FLUX.1 Krea [dev] · Black Forest Labs  $0.0250/img
+- black-forest-labs/flux-1-krea-image-to-image  [image]  Flux 1 Krea (Image To Image) · Black Forest Labs  $0.0250/img
+- black-forest-labs/flux-1-krea-redux  [image]  Flux 1 Krea Redux · Black Forest Labs  $0.0250/img
+- black-forest-labs/flux-1-schnell-redux  [image]  Flux 1 Schnell Redux · Black Forest Labs  $0.0250/img
+- black-forest-labs/flux-1-srpo  [image]  FLUX.1 SRPO [dev] · Black Forest Labs  $0.0250/img
+- black-forest-labs/flux-1-srpo-image-to-image  [image]  Flux 1 Srpo (Image To Image) · Black Forest Labs  $0.0250/img
+- black-forest-labs/flux-2-flex-edit  [image]  Flux 2 Flex Edit · Black Forest Labs  $0.0500/img
+- black-forest-labs/flux-2-lora-gallery-add-background  [image]  Flux 2 Lora Gallery Add Background · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-lora-gallery-apartment-staging  [image]  Flux 2 Lora Gallery Apartment Staging · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-lora-gallery-ballpoint-pen-sketch  [image]  Flux 2 Lora Gallery Ballpoint Pen Sketch · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-lora-gallery-digital-comic-art  [image]  Flux 2 Lora Gallery Digital Comic Art · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-lora-gallery-face-to-full-portrait  [image]  Flux 2 Lora Gallery Face To Full Portrait · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-lora-gallery-hdr-style  [image]  Flux 2 Lora Gallery Hdr Style · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-lora-gallery-multiple-angles  [image]  Flux 2 Lora Gallery Multiple Angles · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-lora-gallery-realism  [image]  Flux 2 Lora Gallery Realism · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-lora-gallery-satellite-view-style  [image]  Flux 2 Lora Gallery Satellite View Style · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-lora-gallery-sepia-vintage  [image]  Flux 2 Lora Gallery Sepia Vintage · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-lora-gallery-virtual-tryon  [image]  Flux 2 Lora Gallery Virtual Tryon · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-max-edit  [image]  Flux 2 Max Edit · Black Forest Labs  $0.0700/img
+- black-forest-labs/flux-2-pro  [image]  Flux 2 Pro · Black Forest Labs  $0.0300/img
+- black-forest-labs/flux-2-pro-edit  [image]  FLUX 2 Pro Edit · Black Forest Labs  $0.0300/img
+- black-forest-labs/flux-2-pro-outpaint  [image]  Flux 2 Pro Outpaint · Black Forest Labs  $0.0300/img
+- black-forest-labs/flux-2-klein-4b-base-edit-lora  [image]  FLUX.2 [klein] 4B Base LoRA · Black Forest Labs  $0.0160/img
+- black-forest-labs/flux-2-klein-4b-base-lora  [image]  Flux 2 Klein 4b Base Lora · Black Forest Labs  $0.0160/img
+- black-forest-labs/flux-2-klein-4b-edit  [image]  Flux 2 Klein 4b Edit · Black Forest Labs  $0.0090/img
+- black-forest-labs/flux-2-klein-9b-base-edit-lora  [image]  Flux 2 Klein 9b Base Edit Lora · Black Forest Labs  $0.0200/img
+- black-forest-labs/flux-2-klein-9b-base-lora  [image]  Flux 2 Klein 9b Base Lora · Black Forest Labs  $0.0200/img
+- black-forest-labs/flux-2-klein-9b-edit  [image]  Flux 2 Klein 9b Edit · Black Forest Labs  $0.0110/img
+- black-forest-labs/flux-2-klein-9b-edit-lora  [image]  Flux 2 Klein 9b Edit Lora · Black Forest Labs  $0.0200/img
+- black-forest-labs/flux-2-lora  [image]  FLUX 2 Lora · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-lora-edit  [image]  FLUX 2 Lora Edit · Black Forest Labs  $0.0210/img
+- black-forest-labs/flux-2-turbo  [image]  Flux 2 Turbo · Black Forest Labs  $0.0080/img
+- black-forest-labs/flux-control-lora-canny  [image]  Flux Control Lora Canny · Black Forest Labs  $0.0400/img
+- black-forest-labs/flux-control-lora-canny-image-to-image  [image]  FLUX.1 [dev] Control LoRA Canny · Black Forest Labs  $0.0400/img
+- black-forest-labs/flux-control-lora-depth  [image]  Flux Control Lora Depth · Black Forest Labs  $0.0400/img
+- black-forest-labs/flux-control-lora-depth-image-to-image  [image]  Flux Control Lora Depth (Image To Image) · Black Forest Labs  $0.0400/img
+- black-forest-labs/flux-general  [image]  Flux General · Black Forest Labs  $0.0750/img
+- black-forest-labs/flux-general-image-to-image  [image]  Flux General (Image To Image) · Black Forest Labs  $0.0750/img
+- black-forest-labs/flux-general-inpainting  [image]  Flux General (Inpainting) · Black Forest Labs  $0.0750/img
+- black-forest-labs/flux-kontext-lora  [image]  Flux Kontext Lora · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-kontext-lora-inpaint  [image]  Flux Kontext Lora Inpaint · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-kontext-lora-text-to-image  [image]  Flux Kontext Lora (Text To Image) · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-krea-lora  [image]  FLUX.1 Krea [dev] with LoRAs · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-krea-lora-image-to-image  [image]  Flux Krea Lora (Image To Image) · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-krea-lora-inpainting  [image]  Flux Krea Lora (Inpainting) · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-krea-lora-stream  [image]  Flux Krea Lora Stream · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-lora  [image]  FLUX.1 [dev] with LoRAs · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-lora-canny  [image]  FLUX.1 [dev] Canny with LoRAs · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-lora-depth  [image]  Flux Lora Depth · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-lora-fill  [image]  Flux Lora Fill · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-lora-image-to-image  [image]  Flux Lora (Image To Image) · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-lora-inpainting  [image]  Flux Lora (Inpainting) · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-lora-stream  [image]  Flux Lora Stream · Black Forest Labs  $0.0350/img
+- black-forest-labs/flux-pro-kontext  [image]  FLUX.1 Kontext [pro] · Black Forest Labs  $0.0400/img
+- black-forest-labs/flux-pro-kontext-max  [image]  FLUX.1 Kontext [max] · Black Forest Labs  $0.0800/img
+- black-forest-labs/flux-pro-kontext-max-multi  [image]  Flux Pro Kontext Max Multi · Black Forest Labs  $0.0800/img
+- black-forest-labs/flux-pro-kontext-max-text-to-image  [image]  Flux Pro Kontext Max (Text To Image) · Black Forest Labs  $0.0800/img
+- black-forest-labs/flux-pro-kontext-multi  [image]  Flux Pro Kontext Multi · Black Forest Labs  $0.0400/img
+- black-forest-labs/flux-pro-kontext-text-to-image  [image]  FLUX.1 Kontext [pro] (Text To Image) · Black Forest Labs  $0.0400/img
+- black-forest-labs/flux-pro-v1.1  [image]  Flux Pro V1.1 · Black Forest Labs  $0.0400/img
+- black-forest-labs/flux-pro-v1.1-ultra  [image]  FLUX1.1 [pro] ultra · Black Forest Labs  $0.0600/img
+- black-forest-labs/flux-pro-v1.1-ultra-finetuned  [image]  Flux Pro V1.1 Ultra Finetuned · Black Forest Labs  $0.0700/img
+- black-forest-labs/flux-pro-v1.1-ultra-redux  [image]  FLUX1.1 [pro] ultra Redux · Black Forest Labs  $0.0500/img
+- black-forest-labs/flux-pro-v1.1-redux  [image]  Flux Pro V1.1 Redux · Black Forest Labs  $0.0500/img
+- black-forest-labs/flux-pro-v1-erase  [image]  Flux Pro Erase · Black Forest Labs  $0.0040/img
+- black-forest-labs/flux-pro-v1-fill  [image]  Flux Pro V1 Fill · Black Forest Labs  $0.0500/img
+- black-forest-labs/flux-pro-v1-fill-finetuned  [image]  Flux Pro V1 Fill Finetuned · Black Forest Labs  $0.0600/img
+- black-forest-labs/flux-pro-v1-vto  [image]  Flux Pro V1 Vto · Black Forest Labs  $0.0050/img
+- black-forest-labs/flux-pulid  [image]  Flux Pulid · Black Forest Labs  $0.0333/img
+- black-forest-labs/flux-subject  [image]  Flux Subject · Black Forest Labs  $0.0400/img
+- black-forest-labs/flux-vision-upscaler  [image]  Flux Vision Upscaler · Black Forest Labs  $0.1000/img
+- google/gemini-25-flash-image  [image]  Gemini 25 Flash Image · Google  $0.0398/img
+- google/gemini-25-flash-image-edit  [image]  Gemini 25 Flash Image Edit · Google  $0.0398/img
+- google/gemini-3-pro-image-preview  [image]  Gemini 3 Pro Image Preview · Google  $0.1500/img
+- google/gemini-3-pro-image-preview-edit  [image]  Gemini 3 Pro Image Preview Edit · Google  $0.1500/img
+- google/gemini-3.1-flash-image-preview  [image]  Gemini 3.1 Flash Image Preview · Google  $0.0800/img
+- google/gemini-3.1-flash-image-preview-edit  [image]  Gemini 3.1 Flash Image Preview Edit · Google  $0.0800/img
+- thudm/glm-image  [image]  Glm Image · THUDM  $0.0500/img
+- thudm/glm-image-image-to-image  [image]  Glm Image (Image To Image) · THUDM  $0.0500/img
+- openai/gpt-image-1-mini  [image]  Gpt Image 1 Mini · OpenAI  $1.0000/img
+- openai/gpt-image-1-mini-edit  [image]  Gpt Image 1 Mini Edit · OpenAI  $1.0000/img
+- openai/gpt-image-1.5-edit  [image]  Gpt Image 1.5 Edit · OpenAI  $1.0000/img
+- openai/gpt-image-1-edit-image  [image]  Gpt Image 1 Edit Image · OpenAI  $1.0000/img
+- openai/gpt-image-1-text-to-image  [image]  Gpt Image 1 (Text To Image) · OpenAI  $1.0000/img
+- hidream/hidream-i1-dev  [image]  Hidream I1 Dev · HiDream  $0.0300/img
+- hidream/hidream-i1-fast  [image]  Hidream I1 Fast · HiDream  $0.0100/img
+- hidream/hidream-i1-full  [image]  Hidream I1 Full · HiDream  $0.0500/img
+- hidream/hidream-i1-full-image-to-image  [image]  Hidream I1 Full (Image To Image) · HiDream  $0.0500/img
+- hidream/hidream-o1-image  [image]  Hidream O1 Image · HiDream  $0.0100/img
+- hidream/hidream-o1-image-dev  [image]  Hidream O1 Image Dev · HiDream  $0.0050/img
+- hidream/hidream-o1-image-dev-edit  [image]  Hidream O1 Image Dev Edit · HiDream  $0.0100/img
+- hidream/hidream-o1-image-edit  [image]  Hidream O1 Image Edit · HiDream  $0.0100/img
+- tencent/hunyuan_world  [image]  Hunyuan_world · Tencent  $0.1500/img
+- tencent/hunyuan-image-v2.1-text-to-image  [image]  Hunyuan Image V2.1 (Text To Image) · Tencent  $0.1000/img
+- tencent/hunyuan-image-v3-instruct-text-to-image  [image]  Hunyuan Image V3 Instruct (Text To Image) · Tencent  $0.0900/img
+- tencent/hunyuan-image-v3-text-to-image  [image]  Hunyuan Image V3 (Text To Image) · Tencent  $0.1000/img
+- stanford/iclight-v2  [image]  Iclight V2 · Stanford  $0.1000/img
+- ideogram/ideogram-character  [image]  Ideogram V3 Character · Ideogram  $0.0500/img
+- ideogram/ideogram-character-edit  [image]  Ideogram Character Edit · Ideogram  $0.0500/img
+- ideogram/ideogram-character-remix  [image]  Ideogram Character Remix · Ideogram  $0.0500/img
+- ideogram/ideogram-custom-models-generate  [image]  Ideogram Custom Models Generate · Ideogram  $0.0300/img
+- ideogram/ideogram-remove-background  [image]  Ideogram Remove Background · Ideogram  $0.0100/img
+- ideogram/ideogram-upscale  [image]  Ideogram Upscale · Ideogram  $0.0600/img
+- ideogram/ideogram-v2  [image]  Ideogram V2 · Ideogram  $0.0800/img
+- ideogram/ideogram-v2-edit  [image]  Ideogram V2 Edit · Ideogram  $0.0800/img
+- ideogram/ideogram-v2-remix  [image]  Ideogram V2 Remix · Ideogram  $0.0800/img
+- ideogram/ideogram-v2-turbo  [image]  Ideogram V2 Turbo · Ideogram  $0.0500/img
+- ideogram/ideogram-v2-turbo-edit  [image]  Ideogram V2 Turbo Edit · Ideogram  $0.0500/img
+- ideogram/ideogram-v2-turbo-remix  [image]  Ideogram V2 Turbo Remix · Ideogram  $0.0500/img
+- ideogram/ideogram-v2a  [image]  Ideogram V2a · Ideogram  $0.0400/img
+- ideogram/ideogram-v2a-remix  [image]  Ideogram V2a Remix · Ideogram  $0.0400/img
+- ideogram/ideogram-v2a-turbo  [image]  Ideogram V2A Turbo · Ideogram  $0.0250/img
+- ideogram/ideogram-v2a-turbo-remix  [image]  Ideogram V2a Turbo Remix · Ideogram  $0.0250/img
+- ideogram/ideogram-v3  [image]  Ideogram V3 · Ideogram  $0.0300/img
+- ideogram/ideogram-v3-edit  [image]  Ideogram V3 Edit · Ideogram  $0.0300/img
+- ideogram/ideogram-v3-generate-transparent  [image]  Ideogram V3 Generate Transparent · Ideogram  $0.0300/img
+- ideogram/ideogram-v3-layerize-text  [image]  Ideogram V3 Layerize Text · Ideogram  $0.0900/img
+- ideogram/ideogram-v3-reframe  [image]  Ideogram V3 Reframe · Ideogram  $0.0300/img
+- ideogram/ideogram-v3-remix  [image]  Ideogram V3 Remix · Ideogram  $0.0300/img
+- ideogram/ideogram-v3-replace-background  [image]  Ideogram Replace Background · Ideogram  $0.0300/img
+- tencent/instant-character  [image]  Instant Character · Tencent  $0.1000/img
+- kuaishou/kling-image-o1  [image]  Kling O1 Image · Kuaishou  $0.0280/img
+- kuaishou/kling-image-o3-image-to-image  [image]  Kling Image O3 (Image To Image) · Kuaishou  $0.0280/img
+- kuaishou/kling-image-o3-text-to-image  [image]  Kling Image O3 (Text To Image) · Kuaishou  $0.0280/img
+- kuaishou/kling-image-v3-image-to-image  [image]  Kling Image V3 (Image To Image) · Kuaishou  $0.0280/img
+- kuaishou/kling-image-v3-text-to-image  [image]  Kling Image V3 (Text To Image) · Kuaishou  $0.0280/img
+- kuaishou/kling-v1-5-kolors-virtual-try-on  [image]  Kling Kolors Virtual TryOn v1.5 · Kuaishou  $0.0700/img
+- meituan/longcat-image  [image]  Longcat Image · Meituan  $0.1300/img
+- meituan/longcat-image-edit  [image]  Longcat Image Edit · Meituan  $0.1500/img
+- luma-labs/luma-photon  [image]  Luma Photon · Luma Labs  $0.0190/img
+- luma-labs/luma-photon-flash  [image]  Luma Photon Flash · Luma Labs  $0.0050/img
+- luma-labs/luma-photon-flash-modify  [image]  Luma Photon Flash Modify · Luma Labs  $0.0050/img
+- luma-labs/luma-photon-flash-reframe  [image]  Luma Photon Flash Reframe · Luma Labs  $0.0050/img
+- luma-labs/luma-photon-modify  [image]  Luma Photon Modify · Luma Labs  $0.0190/img
+- luma-labs/luma-photon-reframe  [image]  Luma Photon Reframe · Luma Labs  $0.0190/img
+- shanghai-ai-lab/lumina-image-v2  [image]  Lumina Image V2 · Shanghai AI Lab  $0.0750/img
+- minimax/minimax-image-01  [image]  Minimax Image 01 · MiniMax  $0.0100/img
+- minimax/minimax-image-01-subject-reference  [image]  Minimax Image 01 Subject Reference · MiniMax  $0.0100/img
+- moondream/moondream-next-detection  [image]  MoonDreamNext Detection · Moondream  $0.0011/img
+- moondream/moondream3-preview-segment  [image]  Moondream3 Preview Segment · Moondream  $1.0000/img
+- google/nano-banana-2-edit  [image]  Nano Banana 2 Edit · Google  $0.0800/img
+- google/nano-banana-pro-edit  [image]  Nano Banana Pro Edit · Google  $0.1500/img
+- google/nano-banana-edit  [image]  Nano Banana Edit · Google  $0.0398/img
+- vector-space-lab/omnigen-v1  [image]  Omnigen V1 · VectorSpaceLab  $0.1000/img
+- vector-space-lab/omnigen-v2  [image]  Omnigen V2 · VectorSpaceLab  $0.1500/img
+- alibaba/qwen-image  [image]  Qwen Image · Alibaba  $0.0200/img
+- alibaba/qwen-image-2-edit  [image]  Qwen Image 2 Edit · Alibaba  $0.0350/img
+- alibaba/qwen-image-2-pro-edit  [image]  Qwen Image 2 Pro Edit · Alibaba  $0.0750/img
+- alibaba/qwen-image-2-pro-text-to-image  [image]  Qwen Image 2 Pro (Text To Image) · Alibaba  $0.0750/img
+- alibaba/qwen-image-2-text-to-image  [image]  Qwen Image 2 (Text To Image) · Alibaba  $0.0350/img
+- alibaba/qwen-image-2512  [image]  Qwen Image 2512 · Alibaba  $0.0200/img
+- alibaba/qwen-image-2512-lora  [image]  Qwen Image 2512 Lora · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit  [image]  Qwen Image Edit · Alibaba  $0.0300/img
+- alibaba/qwen-image-edit-2509  [image]  Qwen Image Edit 2509 · Alibaba  $0.0300/img
+- alibaba/qwen-image-edit-2509-lora  [image]  Qwen Image Edit 2509 Lora · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2509-lora-gallery-add-background  [image]  Qwen Image Edit 2509 Lora Gallery Add Background · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2509-lora-gallery-face-to-full-portrait  [image]  Qwen Image Edit 2509 Lora Gallery Face To Full Portrait · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2509-lora-gallery-group-photo  [image]  Qwen Image Edit 2509 Lora Gallery Group Photo · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2509-lora-gallery-integrate-product  [image]  Qwen Image Edit 2509 Lora Gallery Integrate Product · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2509-lora-gallery-lighting-restoration  [image]  Qwen Image Edit 2509 Lora Gallery Lighting Restoration · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2509-lora-gallery-multiple-angles  [image]  Qwen Image Edit 2509 Lora Gallery Multiple Angles · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2509-lora-gallery-next-scene  [image]  Qwen Image Edit 2509 Lora Gallery Next Scene · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2509-lora-gallery-remove-element  [image]  Qwen Image Edit 2509 Lora Gallery Remove Element · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2509-lora-gallery-remove-lighting  [image]  Qwen Image Edit 2509 Lora Gallery Remove Lighting · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2509-lora-gallery-shirt-design  [image]  Qwen Image Edit 2509 Lora Gallery Shirt Design · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2511  [image]  Qwen Image Edit 2511 · Alibaba  $0.0300/img
+- alibaba/qwen-image-edit-2511-multiple-angles  [image]  Qwen Image Edit 2511 Multiple Angles · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-2511-lora  [image]  Qwen Image Edit 2511 Lora · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-lora  [image]  Qwen Image Edit Lora · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-plus  [image]  Qwen Image Edit Plus · Alibaba  $0.0300/img
+- alibaba/qwen-image-edit-plus-lora  [image]  Qwen Image Edit Plus Lora · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-plus-lora-gallery-add-background  [image]  Qwen Image Edit Plus Lora Gallery Add Background · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-plus-lora-gallery-face-to-full-portrait  [image]  Qwen Image Edit Plus Lora Gallery Face To Full Portrait · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-plus-lora-gallery-group-photo  [image]  Qwen Image Edit Plus Lora Gallery Group Photo · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-plus-lora-gallery-integrate-product  [image]  Qwen Image Edit Plus Lora Gallery Integrate Product · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-plus-lora-gallery-lighting-restoration  [image]  Qwen Image Edit Plus Lora Gallery Lighting Restoration · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-plus-lora-gallery-multiple-angles  [image]  Qwen Image Edit Plus Lora Gallery Multiple Angles · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-plus-lora-gallery-next-scene  [image]  Qwen Image Edit Plus Lora Gallery Next Scene · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-plus-lora-gallery-remove-element  [image]  Qwen Image Edit Plus Lora Gallery Remove Element · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-plus-lora-gallery-remove-lighting  [image]  Qwen Image Edit Plus Lora Gallery Remove Lighting · Alibaba  $0.0350/img
+- alibaba/qwen-image-edit-image-to-image  [image]  Qwen Image Edit (Image To Image) · Alibaba  $0.0300/img
+- alibaba/qwen-image-edit-inpaint  [image]  Qwen Image Edit Inpaint · Alibaba  $0.0300/img
+- alibaba/qwen-image-layered  [image]  Qwen Image Layered · Alibaba  $0.0500/img
+- alibaba/qwen-image-layered-lora  [image]  Qwen Image Layered Lora · Alibaba  $0.0600/img
+- alibaba/qwen-image-max-edit  [image]  Qwen Image Max Edit · Alibaba  $0.0750/img
+- alibaba/qwen-image-max-text-to-image  [image]  Qwen Image Max (Text To Image) · Alibaba  $0.0750/img
+- alibaba/qwen-image-image-to-image  [image]  Qwen Image (Image To Image) · Alibaba  $0.0200/img
+- recraft/recraft-20b  [image]  Recraft 20b · Recraft  $0.0219/img
+- recraft/recraft-upscale-creative  [image]  Recraft Upscale Creative · Recraft  $0.2500/img
+- recraft/recraft-upscale-crisp  [image]  Recraft Upscale Crisp · Recraft  $0.0040/img
+- recraft/recraft-v3-image-to-image  [image]  Recraft V3 (Image To Image) · Recraft  $0.0400/img
+- recraft/recraft-v4.1-pro-text-to-image  [image]  Recraft V4.1 Pro (Text To Image) · Recraft  $0.2500/img
+- recraft/recraft-v4.1-pro-text-to-vector  [image]  Recraft V4.1 Pro Text To Vector · Recraft  $0.3000/img
+- recraft/recraft-v4.1-text-to-image  [image]  Recraft V4.1 (Text To Image) · Recraft  $0.0400/img
+- recraft/recraft-v4.1-text-to-vector  [image]  Recraft V4.1 Text to Vector · Recraft  $0.0800/img
+- recraft/recraft-v4.1-utility-pro-text-to-image  [image]  Recraft V4.1 Utility Pro (Text To Image) · Recraft  $0.2500/img
+- recraft/recraft-v4.1-utility-text-to-image  [image]  Recraft V4.1 Utility (Text To Image) · Recraft  $0.0400/img
+- recraft/recraft-v4-pro-text-to-vector  [image]  Recraft V4 Pro Text To Vector · Recraft  $0.3000/img
+- recraft/recraft-v4-text-to-vector  [image]  Recraft V4 (Vector) · Recraft  $0.0800/img
+- recraft/recraft-vectorize  [image]  Recraft Vectorize · Recraft  $0.0100/img
+- meta/sam-3-1-image  [image]  Sam 3 1 Image · Meta  $0.0100/img
+- meta/sam-3-1-image-rle  [image]  Sam 3 1 Image Rle · Meta  $0.0100/img
+- meta/sam-3-image  [image]  Segment Anything Model 3 · Meta  $0.0050/img
+- meta/sam-3-image-rle  [image]  Sam 3 Image Rle · Meta  $0.0050/img
+- nvidia/sana  [image]  Sana · NVIDIA  $0.0010/img
+- nvidia/sana-sprint  [image]  Sana Sprint · NVIDIA  $0.0025/img
+- nvidia/sana-v1.5-1.6b  [image]  Sana v1.5 1.6B · NVIDIA  $0.0075/img
+- nvidia/sana-v1.5-4.8b  [image]  Sana V1.5 4.8b · NVIDIA  $0.0100/img
+- bytedance/seedvr-upscale-image  [image]  Seedvr Upscale Image · ByteDance  $0.0010/img
+- bytedance/seedvr-upscale-image-seamless  [image]  Seedvr Upscale Image Seamless · ByteDance  $0.0025/img
+- stability-ai/stable-diffusion-v3-medium  [image]  Stable Diffusion V3 · Stability AI  $0.0350/img
+- stability-ai/stable-diffusion-v3-medium-image-to-image  [image]  Stable Diffusion V3 Medium (Image To Image) · Stability AI  $0.0350/img
+- stability-ai/stable-diffusion-v35-large  [image]  Stable Diffusion 3.5 Large · Stability AI  $0.0650/img
+- stability-ai/stable-diffusion-v35-medium  [image]  Stable Diffusion 3.5 Medium · Stability AI  $0.0200/img
+- topaz-labs/topaz-upscale-image  [image]  Topaz Upscale Image · Topaz Labs  $0.0100/img
+- bytedance/uso  [image]  Uso · ByteDance  $0.1000/img
+- vidu/vidu-q2-reference-to-image  [image]  Vidu Q2 Reference To Image · Vidu  $0.0500/img
+- vidu/vidu-q2-text-to-image  [image]  Vidu Q2 (Text To Image) · Vidu  $0.0500/img
+- vidu/vidu-reference-to-image  [image]  Vidu Reference To Image · Vidu  $0.0500/img
+- alibaba/wan-25-preview-image-to-image  [image]  Wan 25 Preview (Image To Image) · Alibaba  $0.0500/img
+- alibaba/wan-25-preview-text-to-image  [image]  Wan 25 Preview (Text To Image) · Alibaba  $0.0500/img
+- alibaba/wan-v2.2-5b-text-to-image  [image]  Wan V2.2 5b (Text To Image) · Alibaba  $0.0160/img
+- alibaba/wan-v2.2-a14b-image-to-image  [image]  Wan V2.2 A14b (Image To Image) · Alibaba  $0.0500/img
+- alibaba/wan-v2.2-a14b-text-to-image  [image]  Wan V2.2 A14b (Text To Image) · Alibaba  $0.0250/img
+- alibaba/wan-v2.2-a14b-text-to-image-lora  [image]  Wan V2.2 A14b Text To Image Lora · Alibaba  $0.0500/img
+- alibaba/wan-v2.7-edit  [image]  Wan V2.7 Edit · Alibaba  $0.0300/img
+- alibaba/wan-v2.7-text-to-image  [image]  Wan V2.7 (Text To Image) · Alibaba  $0.0300/img
+- alibaba/z-image-base  [image]  Z Image Base · Alibaba  $0.0100/img
+- alibaba/z-image-base-lora  [image]  Z Image Base Lora · Alibaba  $0.0120/img
+- alibaba/z-image-turbo  [image]  Z Image Turbo · Alibaba  $0.0050/img
+- alibaba/z-image-turbo-controlnet  [image]  Z Image Turbo Controlnet · Alibaba  $0.0065/img
+- alibaba/z-image-turbo-controlnet-lora  [image]  Z Image Turbo Controlnet Lora · Alibaba  $0.0100/img
+- alibaba/z-image-turbo-image-to-image  [image]  Z Image Turbo (Image To Image) · Alibaba  $0.0050/img
+- alibaba/z-image-turbo-image-to-image-lora  [image]  Z Image Turbo Image To Image Lora · Alibaba  $0.0085/img
+- alibaba/z-image-turbo-inpaint  [image]  Z Image Turbo Inpaint · Alibaba  $0.0100/img
+- alibaba/z-image-turbo-inpaint-lora  [image]  Z Image Turbo Inpaint Lora · Alibaba  $0.0115/img
+- alibaba/z-image-turbo-lora  [image]  Z Image Turbo Lora · Alibaba  $0.0085/img
+- alibaba/z-image-turbo-tiling  [image]  Z-Image Turbo Seamless Tiling · Alibaba  $0.0200/img
+- alibaba/z-image-turbo-tiling-lora  [image]  Z Image Turbo Tiling Lora · Alibaba  $0.0250/img
+- ideogram/v4  [image]  Ideogram V4 · Ideogram  $0.0100/img
+- ideogram/v4/image-to-image  [image]  Ideogram V4 (Image To Image) · Ideogram  $0.0100/img
+- ideogram/v4/image-to-image/lora  [image]  Ideogram V4.0q Image to Image LoRA · Ideogram  $0.0150/img
+- ideogram/v4/lora  [image]  Ideogram V4.0q Text to Image (LoRA) · Ideogram  $0.0100/img
+- ideogram/v4/tiling  [image]  Ideogram V4.0q Tiling · Ideogram  $0.0400/img
+- ideogram/v4/tiling/lora  [image]  Ideogram V4.0q Tiling LoRA · Ideogram  $0.0450/img
+- krea/v2/large/text-to-image  [image]  Krea V2 Large (Text To Image) · Krea  $0.0010/img
+- krea/v2/medium/text-to-image  [image]  Krea V2 Medium (Text To Image) · Krea  $0.0010/img
+- krea/v2/medium/turbo/text-to-image  [image]  Krea 2 Medium Text to Image Turbo · Krea  $0.0010/img
+- luma/agent/uni-1/v1/edit  [image]  Luma Uni-1 Edit · Luma  $0.0030/img
+- luma/agent/uni-1/v1/max  [image]  Luma Uni-1 Text to Image Max · Luma  $0.0030/img
+- luma/agent/uni-1/v1/max/edit  [image]  Luma Uni-1 Edit Max · Luma  $0.0030/img
+- luma/agent/uni-1/v1/text-to-image  [image]  Luma Uni-1 Text to Image · Luma  $0.0030/img
+- microsoft/mai-image-2.5/edit  [image]  Microsoft Mai Image 2.5 Edit · Microsoft  $1.0000/img
+- nvidia/cosmos-3-super/text-to-image  [image]  Nvidia Cosmos 3 Super (Text To Image) · NVIDIA  $0.0400/img
+- openai/gpt-image-2/edit  [image]  GPT Image 2 API (Edit) · OpenAI  $1.0000/img
+- rundiffusion-fal/rundiffusion-photo-flux  [image]  Rundiffusion Photo Flux · RunDiffusion  $0.0450/img
+- smoretalk-ai/rembg-enhance  [image]  Smoretalk Ai Rembg Enhance · SmoreTalk AI  $0.0060/img
+- xai/grok-imagine-image/edit  [image]  Grok Imagine Image · xAI  $0.0200/img
 - facebook/detr-resnet-50  [image]  DETR ResNet-50 · Meta  $0.0002/img
 - microsoft/resnet-50  [image]  ResNet-50 · Microsoft  $0.0002/img
 
-### video (11)
+### video (394)
 
-- google/veo-3.1  [video]  Veo 3.1 · Google  $0.300/sec
-- google/veo-3  [video]  Veo 3 · Google  $200.000/sec
-- google/veo-3-fast  [video]  Veo 3 Fast · Google  $200.000/sec
-- google/veo-3.1-fast  [video]  Veo 3.1 Fast · Google  $300.000/sec
-- minimax/hailuo-2.3  [video]  Hailuo 2.3 · MiniMax  $280.000/sec
-- minimax/hailuo-2.3-fast  [video]  Hailuo 2.3 Fast · MiniMax  $140.000/sec
-- pixverse/v5.6  [video]  Pixverse V5.6 · PixVerse  $160.000/sec
-- pixverse/v6  [video]  Pixverse V6 · PixVerse  $160.000/sec
-- runwayml/gen-4.5  [video]  RunwayML Gen-4.5 · Runway  $120.000/sec
-- vidu/q3-pro  [video]  Vidu Q3 Pro · Vidu  $140.000/sec
-- vidu/q3-turbo  [video]  Vidu Q3 Turbo · Vidu  $140.000/sec
+- xai/grok-imagine-video-1.5-preview  [video]  Grok Imagine Video 1.5 Preview · xAI released=2026-06-03  $0.080/sec
+- alibaba/hh1-t2v  [video]  HappyHorse 1.0 T2V · Alibaba released=2026-05-22  $0.280/sec
+- alibaba/wan-2.7-i2v  [video]  Wan 2.7 I2V · Alibaba released=2026-05-29  $0.100/sec
+- xai/grok-imagine-video  [video]  Grok Imagine Video · xAI released=2026-05-22  $0.050/sec
+- alibaba/hh1-i2v  [video]  HappyHorse 1.0 I2V · Alibaba released=2026-05-22  $0.280/sec
+- minimax/hailuo-2.3  [video]  MiniMax Hailuo 2.3 · MiniMax released=2026-05-22  $0.047/sec
+- minimax/hailuo-2.3-fast  [video]  MiniMax Hailuo 2.3 Fast · MiniMax released=2026-05-22  $0.032/sec
+- pixverse/v5.6  [video]  Pixverse V5.6 · PixVerse released=2026-05-22  $0.080/sec
+- pixverse/v6  [video]  Pixverse V6 (Text To Video) · PixVerse released=2026-05-22  $0.005/sec
+- runwayml/gen-4.5  [video]  RunwayML Gen-4.5 · Runway released=2026-05-22  $0.120/sec
+- bytedance/seedance-2.0  [video]  Seedance 2.0 Text to Video API · ByteDance released=2026-05-22  $0.014/sec
+- bytedance/seedance-2.0-fast  [video]  Seedance 2.0 Fast Text to Video · ByteDance released=2026-05-22  $0.011/sec
+- google/veo-3  [video]  Veo 3 · Google released=2026-05-22  $0.200/sec
+- google/veo-3-fast  [video]  Veo 3 Fast · Google released=2026-05-22  $0.100/sec
+- google/veo-3.1  [video]  Veo 3.1 · Google released=2026-05-22  $0.400/sec
+- google/veo-3.1-fast  [video]  Veo 3.1 Fast · Google released=2026-05-22  $0.080/sec
+- vidu/q3-pro  [video]  Vidu Q3 Pro · Vidu released=2026-05-22  $0.125/sec
+- vidu/q3-turbo  [video]  Vidu Q3 Turbo · Vidu released=2026-05-22  $0.060/sec
+- alibaba/happy-horse/image-to-video  [video]  Happy Horse (Image To Video) · Alibaba  $0.140/sec
+- alibaba/happy-horse/reference-to-video  [video]  Alibaba Happy Horse Reference To Video · Alibaba  $0.140/sec
+- alibaba/happy-horse/text-to-video  [video]  Happy Horse (Text To Video) · Alibaba  $0.140/sec
+- alibaba/happy-horse/video-edit  [video]  Alibaba Happy Horse Video Edit · Alibaba  $0.140/sec
+- bria/bria_video_eraser/erase/keypoints  [video]  Bria Bria_video_eraser Erase Keypoints · Bria  $0.140/sec
+- bria/bria_video_eraser/erase/mask  [video]  Bria Bria_video_eraser Erase Mask · Bria  $0.140/sec
+- bria/bria_video_eraser/erase/prompt  [video]  Bria Bria_video_eraser Erase Prompt · Bria  $0.140/sec
+- bria/video/background-removal  [video]  Video (Background Removal) · Bria  $0.004/sec
+- bria/video/erase/keypoints  [video]  Video (Erase Keypoints) · Bria  $0.140/sec
+- bria/video/erase/mask  [video]  Video (Erase Mask) · Bria  $0.140/sec
+- bria/video/erase/prompt  [video]  Video (Erase Prompt) · Bria  $0.140/sec
+- bria/video/increase-resolution  [video]  Bria Video Increase Resolution · Bria  $0.140/sec
+- bytedance/lynx  [video]  Lynx · ByteDance  $0.600/sec
+- bytedance/seedance-2.0/fast/image-to-video  [video]  Seedance 2.0 Fast Image to Video · ByteDance  $0.011/sec
+- bytedance/seedance-2.0/fast/reference-to-video  [video]  Seedance 2.0 Fast Reference to Video · ByteDance  $0.011/sec
+- bytedance/seedance-2.0/image-to-video  [video]  Seedance 2 Image to Video · ByteDance  $0.014/sec
+- bytedance/seedance-2.0/reference-to-video  [video]  Seedance 2 Reference to Video · ByteDance  $0.014/sec
+- clarityai/crystal-video-upscaler  [video]  Clarityai Crystal Video Upscaler · Clarity AI  $1.000/sec
+- decart/lucy-edit/pro  [video]  Decart Lucy Edit Pro · Decart  $0.100/sec
+- decart/lucy-restyle  [video]  Decart Lucy Restyle · Decart  $0.010/sec
+- decart/lucy2-vton/realtime  [video]  Lucy 2.1 VTON Realtime · Decart  $0.020/sec
+- prama-labs/ben-v2-video  [video]  Ben-Video-Bg-Rm · Prama Labs  $0.001/sec
+- bytedance/bytedance-upscaler-upscale-video  [video]  Bytedance Upscaler Upscale Video · ByteDance  $0.007/sec
+- bytedance/bytedance-dreamactor-v2  [video]  Bytedance Dreamactor V2 · ByteDance  $0.050/sec
+- bytedance/bytedance-omnihuman  [video]  Bytedance Omnihuman · ByteDance  $0.140/sec
+- bytedance/bytedance-omnihuman-v1.5  [video]  Bytedance Omnihuman V1.5 · ByteDance  $0.160/sec
+- thudm/cogvideox-5b  [video]  Cogvideox 5b · THUDM  $0.200/sec
+- thudm/cogvideox-5b-image-to-video  [video]  Cogvideox 5b (Image To Video) · THUDM  $0.200/sec
+- thudm/cogvideox-5b-video-to-video  [video]  Cogvideox 5b Video To Video · THUDM  $0.200/sec
+- nvidia/cosmos-predict-2.5-distilled-text-to-video  [video]  Cosmos Predict 2.5 2B Distilled · NVIDIA  $0.080/sec
+- nvidia/cosmos-predict-2.5-image-to-video  [video]  Cosmos Predict 2.5 2B (Image To Video) · NVIDIA  $0.200/sec
+- nvidia/cosmos-predict-2.5-text-to-video  [video]  Cosmos Predict 2.5 2B (Text To Video) · NVIDIA  $0.200/sec
+- nvidia/cosmos-predict-2.5-video-to-video  [video]  Cosmos Predict 2.5 Video To Video · NVIDIA  $0.200/sec
+- stanford/framepack  [video]  Framepack · Stanford  $0.033/sec
+- stanford/framepack-f1  [video]  Framepack F1 · Stanford  $0.033/sec
+- stanford/framepack-flf2v  [video]  Framepack Flf2v · Stanford  $0.033/sec
+- heygen/heygen-avatar3-digital-twin  [video]  Heygen Avatar3 Digital Twin · HeyGen  $0.034/sec
+- heygen/heygen-avatar4-digital-twin  [video]  Heygen Avatar4 Digital Twin · HeyGen  $0.100/sec
+- heygen/heygen-avatar4-image-to-video  [video]  Heygen Avatar4 (Image To Video) · HeyGen  $0.100/sec
+- heygen/heygen-avatar5-digital-twin  [video]  Heygen v5 Digital Twin · HeyGen  $0.100/sec
+- heygen/heygen-v2-translate-precision  [video]  Heygen V2 Translate Precision · HeyGen  $0.050/sec
+- heygen/heygen-v2-translate-speed  [video]  Heygen V2 Translate Speed · HeyGen  $0.050/sec
+- heygen/heygen-v2-video-agent  [video]  Heygen V2 Video Agent · HeyGen  $0.034/sec
+- heygen/heygen-v3-lipsync-precision  [video]  Heygen V3 Lipsync Precision · HeyGen  $0.100/sec
+- heygen/heygen-v3-lipsync-speed  [video]  Heygen Lipsync - Speed · HeyGen  $0.050/sec
+- heygen/heygen-v3-video-agent  [video]  Heygen V3 Video Agent · HeyGen  $0.034/sec
+- tencent/hunyuan-video  [video]  Hunyuan Video · Tencent  $0.400/sec
+- tencent/hunyuan-video-foley  [video]  Hunyuan Video Foley · Tencent  $0.100/sec
+- tencent/hunyuan-video-image-to-video  [video]  Hunyuan Video Image To Video · Tencent  $0.400/sec
+- tencent/hunyuan-video-img2vid-lora  [video]  Hunyuan Video Image-to-Video LoRA Inference · Tencent  $0.300/sec
+- tencent/hunyuan-video-v1.5-image-to-video  [video]  Hunyuan Video V1.5 (Image To Video) · Tencent  $0.075/sec
+- tencent/hunyuan-video-v1.5-text-to-video  [video]  Hunyuan Video V1.5 (Text To Video) · Tencent  $0.075/sec
+- sber-ai/kandinsky5-pro-image-to-video  [video]  Kandinsky5 Pro (Image To Video) · Sber AI  $0.200/sec
+- sber-ai/kandinsky5-pro-text-to-video  [video]  Kandinsky5 Pro (Text To Video) · Sber AI  $0.200/sec
+- sber-ai/kandinsky5-text-to-video  [video]  Kandinsky5 (Text To Video) · Sber AI  $0.080/sec
+- sber-ai/kandinsky5-text-to-video-distill  [video]  Kandinsky5 Text To Video Distill · Sber AI  $0.050/sec
+- kuaishou/kling-video-ai-avatar-v2-pro  [video]  Kling AI Avatar v2 Pro · Kuaishou  $0.115/sec
+- kuaishou/kling-video-ai-avatar-v2-standard  [video]  Kling Video Ai Avatar V2 Standard · Kuaishou  $0.056/sec
+- kuaishou/kling-video-lipsync-audio-to-video  [video]  Kling Video Lipsync Audio To Video · Kuaishou  $0.014/sec
+- kuaishou/kling-video-lipsync-text-to-video  [video]  Kling Video Lipsync (Text To Video) · Kuaishou  $0.014/sec
+- kuaishou/kling-video-o1-image-to-video  [video]  Kling Video O1 (Image To Video) · Kuaishou  $0.112/sec
+- kuaishou/kling-video-o1-reference-to-video  [video]  Kling O1 Reference Image to Video [Pro] · Kuaishou  $0.112/sec
+- kuaishou/kling-video-o1-standard-image-to-video  [video]  Kling O1 First Frame Last Frame to Video [Standard] · Kuaishou  $0.084/sec
+- kuaishou/kling-video-o1-standard-reference-to-video  [video]  Kling O1 Reference Image to Video [Standard] · Kuaishou  $0.084/sec
+- kuaishou/kling-video-o1-standard-video-to-video-edit  [video]  Kling Video O1 Standard Video To Video Edit · Kuaishou  $0.126/sec
+- kuaishou/kling-video-o1-standard-video-to-video-reference  [video]  Kling Video O1 Standard Video To Video Reference · Kuaishou  $0.126/sec
+- kuaishou/kling-video-o1-video-to-video-edit  [video]  Kling Video O1 Video To Video Edit · Kuaishou  $0.168/sec
+- kuaishou/kling-video-o1-video-to-video-reference  [video]  Kling Video O1 Video To Video Reference · Kuaishou  $0.168/sec
+- kuaishou/kling-video-o3-4k-image-to-video  [video]  Kling Video O3 4k (Image To Video) · Kuaishou  $0.420/sec
+- kuaishou/kling-video-o3-4k-reference-to-video  [video]  Kling Video O3 4k Reference To Video · Kuaishou  $0.420/sec
+- kuaishou/kling-video-o3-4k-text-to-video  [video]  Kling Video O3 4k (Text To Video) · Kuaishou  $0.420/sec
+- kuaishou/kling-video-o3-pro-image-to-video  [video]  Kling O3 Image to Video [Pro] · Kuaishou  $0.140/sec
+- kuaishou/kling-video-o3-pro-reference-to-video  [video]  Kling O3 Reference to Video [Pro] · Kuaishou  $0.140/sec
+- kuaishou/kling-video-o3-pro-text-to-video  [video]  Kling Video O3 Pro (Text To Video) · Kuaishou  $0.140/sec
+- kuaishou/kling-video-o3-pro-video-to-video-edit  [video]  Kling O3 Edit Video [Pro] · Kuaishou  $0.140/sec
+- kuaishou/kling-video-o3-pro-video-to-video-reference  [video]  Kling Video O3 Pro Video To Video Reference · Kuaishou  $0.140/sec
+- kuaishou/kling-video-o3-standard-image-to-video  [video]  Kling O3 Image to Video [Pro] (Standard) · Kuaishou  $0.140/sec
+- kuaishou/kling-video-o3-standard-reference-to-video  [video]  Kling Video O3 Standard Reference To Video · Kuaishou  $0.140/sec
+- kuaishou/kling-video-o3-standard-text-to-video  [video]  Kling Video O3 Standard (Text To Video) · Kuaishou  $0.140/sec
+- kuaishou/kling-video-o3-standard-video-to-video-edit  [video]  Kling Video O3 Standard Video To Video Edit · Kuaishou  $0.140/sec
+- kuaishou/kling-video-o3-standard-video-to-video-reference  [video]  Kling O3 Reference Video to Video [Standard] · Kuaishou  $0.140/sec
+- kuaishou/kling-video-v1.5-pro-effects  [video]  Kling 1.5 · Kuaishou  $0.100/sec
+- kuaishou/kling-video-v1.5-pro-image-to-video  [video]  Kling Video V1.5 Pro (Image To Video) · Kuaishou  $0.100/sec
+- kuaishou/kling-video-v1.5-pro-text-to-video  [video]  Kling Video V1.5 Pro (Text To Video) · Kuaishou  $0.100/sec
+- kuaishou/kling-video-v1.6-pro-effects  [video]  Kling 1.6 (Pro Effects) · Kuaishou  $0.098/sec
+- kuaishou/kling-video-v1.6-pro-elements  [video]  Kling Video V1.6 Pro Elements · Kuaishou  $0.098/sec
+- kuaishou/kling-video-v1.6-pro-image-to-video  [video]  Kling Video V1.6 Pro (Image To Video) · Kuaishou  $0.098/sec
+- kuaishou/kling-video-v1.6-pro-text-to-video  [video]  Kling 1.6 (Pro Text To Video) · Kuaishou  $0.098/sec
+- kuaishou/kling-video-v1.6-standard-effects  [video]  Kling Video V1.6 Standard Effects · Kuaishou  $0.056/sec
+- kuaishou/kling-video-v1.6-standard-elements  [video]  Kling Video V1.6 Standard Elements · Kuaishou  $0.056/sec
+- kuaishou/kling-video-v1.6-standard-image-to-video  [video]  Kling 1.6 (Standard Image To Video) · Kuaishou  $0.056/sec
+- kuaishou/kling-video-v1.6-standard-text-to-video  [video]  Kling 1.6 (Standard Text To Video) · Kuaishou  $0.056/sec
+- kuaishou/kling-video-v1-pro-ai-avatar  [video]  Kling Video V1 Pro Ai Avatar · Kuaishou  $0.115/sec
+- kuaishou/kling-video-v1-standard-ai-avatar  [video]  Kling Video V1 Standard Ai Avatar · Kuaishou  $0.056/sec
+- kuaishou/kling-video-v1-standard-effects  [video]  Kling Video V1 Standard Effects · Kuaishou  $0.045/sec
+- kuaishou/kling-video-v1-standard-image-to-video  [video]  Kling Video V1 Standard (Image To Video) · Kuaishou  $0.045/sec
+- kuaishou/kling-video-v1-standard-text-to-video  [video]  Kling Video V1 Standard (Text To Video) · Kuaishou  $0.045/sec
+- kuaishou/kling-video-v2.1-master-image-to-video  [video]  Kling 2.1 Master (Image To Video) · Kuaishou  $0.280/sec
+- kuaishou/kling-video-v2.1-master-text-to-video  [video]  Kling 2.1 Master (Text To Video) · Kuaishou  $0.280/sec
+- kuaishou/kling-video-v2.1-pro-image-to-video  [video]  Kling Video V2.1 Pro (Image To Video) · Kuaishou  $0.098/sec
+- kuaishou/kling-video-v2.1-standard-image-to-video  [video]  Kling Video V2.1 Standard (Image To Video) · Kuaishou  $0.056/sec
+- kuaishou/kling-video-v2.5-turbo-pro-image-to-video  [video]  Kling Video V2.5 Turbo Pro (Image To Video) · Kuaishou  $0.070/sec
+- kuaishou/kling-video-v2.5-turbo-pro-text-to-video  [video]  Kling v2.5 Text to Video · Kuaishou  $0.070/sec
+- kuaishou/kling-video-v2.5-turbo-standard-image-to-video  [video]  Kling Video V2.5 Turbo Standard (Image To Video) · Kuaishou  $0.042/sec
+- kuaishou/kling-video-v2.6-pro-image-to-video  [video]  Kling Video v2.6 Image to Video · Kuaishou  $0.070/sec
+- kuaishou/kling-video-v2.6-pro-motion-control  [video]  Kling Video v2.6 Motion Control [Pro] · Kuaishou  $0.112/sec
+- kuaishou/kling-video-v2.6-pro-text-to-video  [video]  Kling Video v2.6 Text to Video · Kuaishou  $0.070/sec
+- kuaishou/kling-video-v2.6-standard-motion-control  [video]  Kling Video V2.6 Standard Motion Control · Kuaishou  $0.070/sec
+- kuaishou/kling-video-v2-master-image-to-video  [video]  Kling Video V2 Master (Image To Video) · Kuaishou  $0.280/sec
+- kuaishou/kling-video-v2-master-text-to-video  [video]  Kling 2.0 Master · Kuaishou  $0.280/sec
+- kuaishou/kling-video-v3-4k-image-to-video  [video]  Kling Video V3 4k (Image To Video) · Kuaishou  $0.420/sec
+- kuaishou/kling-video-v3-4k-text-to-video  [video]  Kling Video V3 Text to Video 4K · Kuaishou  $0.420/sec
+- kuaishou/kling-video-v3-pro-image-to-video  [video]  Kling Video v3 Image to Video [Pro] · Kuaishou  $0.140/sec
+- kuaishou/kling-video-v3-pro-motion-control  [video]  Kling Video V3 Pro Motion Control · Kuaishou  $0.168/sec
+- kuaishou/kling-video-v3-pro-text-to-video  [video]  Kling Video v3 Text to Video [Pro] · Kuaishou  $0.140/sec
+- kuaishou/kling-video-v3-standard-image-to-video  [video]  Kling Video v3 Image to Video [Standard] · Kuaishou  $0.140/sec
+- kuaishou/kling-video-v3-standard-motion-control  [video]  Kling Video V3 Standard Motion Control · Kuaishou  $0.126/sec
+- kuaishou/kling-video-v3-standard-text-to-video  [video]  Kling Video v3 Text to Video [Standard] · Kuaishou  $0.140/sec
+- lightx/lightx-recamera  [video]  Lightx Recamera · LightX  $0.100/sec
+- lightx/lightx-relight  [video]  Lightx Relight · LightX  $0.100/sec
+- meituan/longcat-video-distilled-image-to-video-480p  [video]  Longcat Video Distilled Image To Video 480p · Meituan  $0.005/sec
+- meituan/longcat-video-distilled-image-to-video-720p  [video]  Longcat Video Distilled Image To Video 720p · Meituan  $0.010/sec
+- meituan/longcat-video-distilled-text-to-video-480p  [video]  Longcat Video Distilled Text To Video 480p · Meituan  $0.005/sec
+- meituan/longcat-video-distilled-text-to-video-720p  [video]  Longcat Video Distilled Text To Video 720p · Meituan  $0.010/sec
+- meituan/longcat-video-image-to-video-480p  [video]  Longcat Video Image To Video 480p · Meituan  $0.025/sec
+- meituan/longcat-video-image-to-video-720p  [video]  Longcat Video Image To Video 720p · Meituan  $0.040/sec
+- meituan/longcat-video-text-to-video-480p  [video]  Longcat Video Text To Video 480p · Meituan  $0.025/sec
+- meituan/longcat-video-text-to-video-720p  [video]  Longcat Video Text To Video 720p · Meituan  $0.040/sec
+- lightricks/ltx-2-19b-distilled-extend-video  [video]  Ltx 2 19b Distilled Extend Video · Lightricks  $0.001/sec
+- lightricks/ltx-2-19b-distilled-extend-video-lora  [video]  LTX-2 19B Distilled (Extend Video Lora) · Lightricks  $0.001/sec
+- lightricks/ltx-2-19b-distilled-image-to-video  [video]  LTX-2 19B Distilled (Image To Video) · Lightricks  $0.001/sec
+- lightricks/ltx-2-19b-distilled-image-to-video-lora  [video]  Ltx 2 19b Distilled Image To Video Lora · Lightricks  $0.001/sec
+- lightricks/ltx-2-19b-distilled-text-to-video  [video]  Ltx 2 19b Distilled (Text To Video) · Lightricks  $0.001/sec
+- lightricks/ltx-2-19b-distilled-text-to-video-lora  [video]  Ltx 2 19b Distilled Text To Video Lora · Lightricks  $0.001/sec
+- lightricks/ltx-2-19b-distilled-video-to-video  [video]  LTX-2 19B Distilled (Video To Video) · Lightricks  $0.001/sec
+- lightricks/ltx-2-19b-distilled-video-to-video-lora  [video]  LTX-2 19B Distilled (Video To Video Lora) · Lightricks  $0.001/sec
+- lightricks/ltx-2-19b-extend-video  [video]  Ltx 2 19b Extend Video · Lightricks  $0.002/sec
+- lightricks/ltx-2-19b-extend-video-lora  [video]  Ltx 2 19b Extend Video Lora · Lightricks  $0.002/sec
+- lightricks/ltx-2-19b-image-to-video  [video]  Ltx 2 19b (Image To Video) · Lightricks  $0.002/sec
+- lightricks/ltx-2-19b-image-to-video-lora  [video]  Ltx 2 19b Image To Video Lora · Lightricks  $0.002/sec
+- lightricks/ltx-2-19b-text-to-video  [video]  Ltx 2 19b (Text To Video) · Lightricks  $0.002/sec
+- lightricks/ltx-2-19b-text-to-video-lora  [video]  Ltx 2 19b Text To Video Lora · Lightricks  $0.002/sec
+- lightricks/ltx-2-19b-video-to-video  [video]  Ltx 2 19b Video To Video · Lightricks  $0.002/sec
+- lightricks/ltx-2-19b-video-to-video-lora  [video]  Ltx 2 19b Video To Video Lora · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-22b-distilled-image-to-video  [video]  LTX-2.3 22B Distilled (Image To Video) · Lightricks  $0.001/sec
+- lightricks/ltx-2.3-22b-distilled-image-to-video-lora  [video]  Ltx 2.3 22b Distilled Image To Video Lora · Lightricks  $0.001/sec
+- lightricks/ltx-2.3-22b-distilled-reference-video-to-video  [video]  Ltx 2.3 22b Distilled Reference Video To Video · Lightricks  $0.001/sec
+- lightricks/ltx-2.3-22b-distilled-reference-video-to-video-lora  [video]  LTX-2.3 22B Distilled (Reference Video To Video Lora) · Lightricks  $0.001/sec
+- lightricks/ltx-2.3-22b-distilled-text-to-video  [video]  LTX-2.3 22B Distilled (Text To Video) · Lightricks  $0.001/sec
+- lightricks/ltx-2.3-22b-distilled-text-to-video-lora  [video]  Ltx 2.3 22b Distilled Text To Video Lora · Lightricks  $0.001/sec
+- lightricks/ltx-2.3-22b-distilled-video-to-video  [video]  LTX-2.3 22B Distilled (Video To Video) · Lightricks  $0.001/sec
+- lightricks/ltx-2.3-22b-distilled-video-to-video-lora  [video]  Ltx 2.3 22b Distilled Video To Video Lora · Lightricks  $0.001/sec
+- lightricks/ltx-2.3-22b-extend-video  [video]  Ltx 2.3 22b Extend Video · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-22b-extend-video-lora  [video]  Ltx 2.3 22b Extend Video Lora · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-22b-image-to-video  [video]  Ltx 2.3 22b (Image To Video) · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-22b-image-to-video-lora  [video]  Ltx 2.3 22b Image To Video Lora · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-22b-reference-video-to-video  [video]  Ltx 2.3 22b Reference Video To Video · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-22b-reference-video-to-video-lora  [video]  Ltx 2.3 22b Reference Video To Video Lora · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-22b-text-to-video  [video]  Ltx 2.3 22b (Text To Video) · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-22b-text-to-video-lora  [video]  Ltx 2.3 22b Text To Video Lora · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-22b-video-to-video  [video]  Ltx 2.3 22b Video To Video · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-22b-video-to-video-lora  [video]  Ltx 2.3 22b Video To Video Lora · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-quality-hdr  [video]  Ltx 2.3 Quality Hdr · Lightricks  $0.003/sec
+- lightricks/ltx-2.3-quality-hdr-lora  [video]  Ltx 2.3 Quality Hdr Lora · Lightricks  $0.003/sec
+- lightricks/ltx-2.3-quality-image-to-video  [video]  Ltx 2.3 Quality (Image To Video) · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-quality-image-to-video-lora  [video]  Ltx 2.3 Quality Image To Video Lora · Lightricks  $0.003/sec
+- lightricks/ltx-2.3-quality-reference-video-to-video  [video]  Ltx 2.3 Quality Reference Video To Video · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-quality-reference-video-to-video-lora  [video]  Ltx 2.3 Quality Reference Video To Video Lora · Lightricks  $0.003/sec
+- lightricks/ltx-2.3-quality-text-to-video  [video]  Ltx 2.3 Quality (Text To Video) · Lightricks  $0.002/sec
+- lightricks/ltx-2.3-quality-text-to-video-lora  [video]  Ltx 2.3 Quality Text To Video Lora · Lightricks  $0.003/sec
+- lightricks/ltx-2.3-extend-video  [video]  LTX Video 2.3 Pro (Extend Video) · Lightricks  $0.100/sec
+- lightricks/ltx-2.3-image-to-video  [video]  Ltx 2.3 (Image To Video) · Lightricks  $0.080/sec
+- lightricks/ltx-2.3-image-to-video-fast  [video]  LTX 2.3 Video Fast · Lightricks  $0.060/sec
+- lightricks/ltx-2.3-retake-video  [video]  Ltx 2.3 Retake Video · Lightricks  $0.100/sec
+- lightricks/ltx-2.3-text-to-video  [video]  LTX Video 2.3 Pro (Text To Video) · Lightricks  $0.080/sec
+- lightricks/ltx-2.3-text-to-video-fast  [video]  Ltx 2.3 Text To Video Fast · Lightricks  $0.060/sec
+- lightricks/ltx-2-extend-video  [video]  Ltx 2 Extend Video · Lightricks  $0.100/sec
+- lightricks/ltx-2-image-to-video  [video]  Ltx 2 (Image To Video) · Lightricks  $0.060/sec
+- lightricks/ltx-2-image-to-video-fast  [video]  Ltx 2 Image To Video Fast · Lightricks  $0.040/sec
+- lightricks/ltx-2-retake-video  [video]  LTX Video 2.0 Retake · Lightricks  $0.100/sec
+- lightricks/ltx-2-text-to-video  [video]  LTX Video 2.0 Pro · Lightricks  $0.060/sec
+- lightricks/ltx-2-text-to-video-fast  [video]  Ltx 2 Text To Video Fast · Lightricks  $0.040/sec
+- lightricks/ltx-video  [video]  LTX Video (preview) · Lightricks  $0.020/sec
+- lightricks/ltx-video-13b-distilled  [video]  Ltx Video 13b Distilled · Lightricks  $0.040/sec
+- lightricks/ltx-video-13b-distilled-extend  [video]  Ltx Video 13b Distilled Extend · Lightricks  $0.040/sec
+- lightricks/ltx-video-13b-distilled-image-to-video  [video]  Ltx Video 13b Distilled (Image To Video) · Lightricks  $0.040/sec
+- lightricks/ltx-video-13b-distilled-multiconditioning  [video]  Ltx Video 13b Distilled Multiconditioning · Lightricks  $0.040/sec
+- lightricks/ltx-video-v095  [video]  LTX Video-0.9.5 · Lightricks  $0.040/sec
+- lightricks/ltx-video-v095-extend  [video]  Ltx Video V095 Extend · Lightricks  $0.040/sec
+- lightricks/ltx-video-v095-multiconditioning  [video]  LTX Video-0.9.5 (Multiconditioning) · Lightricks  $0.040/sec
+- lightricks/ltx-video-image-to-video  [video]  Ltx Video (Image To Video) · Lightricks  $0.020/sec
+- lightricks/ltxv-13b-098-distilled  [video]  Ltxv 13b 098 Distilled · Lightricks  $0.020/sec
+- lightricks/ltxv-13b-098-distilled-extend  [video]  LTX-Video 13B 0.9.8 Distilled · Lightricks  $0.020/sec
+- lightricks/ltxv-13b-098-distilled-image-to-video  [video]  Ltxv 13b 098 Distilled (Image To Video) · Lightricks  $0.020/sec
+- lightricks/ltxv-13b-098-distilled-multiconditioning  [video]  Ltxv 13b 098 Distilled Multiconditioning · Lightricks  $0.020/sec
+- luma-labs/luma-dream-machine-ray-2  [video]  Luma Dream Machine Ray 2 · Luma Labs  $0.500/sec
+- luma-labs/luma-dream-machine-ray-2-flash  [video]  Luma Dream Machine Ray 2 Flash · Luma Labs  $0.200/sec
+- luma-labs/luma-dream-machine-ray-2-flash-image-to-video  [video]  Luma Dream Machine Ray 2 Flash (Image To Video) · Luma Labs  $0.200/sec
+- luma-labs/luma-dream-machine-ray-2-flash-modify  [video]  Luma Ray 2 Flash Modify · Luma Labs  $0.120/sec
+- luma-labs/luma-dream-machine-ray-2-flash-reframe  [video]  Luma Ray 2 Flash Reframe · Luma Labs  $0.060/sec
+- luma-labs/luma-dream-machine-ray-2-image-to-video  [video]  Luma Ray 2 (Image to Video) · Luma Labs  $0.500/sec
+- luma-labs/luma-dream-machine-ray-2-modify  [video]  Luma Ray 2 Modify · Luma Labs  $0.350/sec
+- luma-labs/luma-dream-machine-ray-2-reframe  [video]  Luma Dream Machine Ray 2 Reframe · Luma Labs  $0.200/sec
+- sand-ai/magi-distilled  [video]  Magi Distilled · Sand AI  $0.080/sec
+- sand-ai/magi-distilled-extend-video  [video]  Magi Distilled Extend Video · Sand AI  $0.080/sec
+- sand-ai/magi-distilled-image-to-video  [video]  Magi Distilled (Image To Video) · Sand AI  $0.080/sec
+- minimax/minimax-hailuo-02-fast-image-to-video  [video]  Minimax Hailuo 02 Fast (Image To Video) · MiniMax  $0.017/sec
+- minimax/minimax-hailuo-02-pro-image-to-video  [video]  Minimax Hailuo 02 Pro (Image To Video) · MiniMax  $0.080/sec
+- minimax/minimax-hailuo-02-pro-text-to-video  [video]  MiniMax Hailuo 02 [Pro] (Text to Video) · MiniMax  $0.080/sec
+- minimax/minimax-hailuo-02-standard-image-to-video  [video]  MiniMax Hailuo 02 [Standard] (Image to Video) · MiniMax  $0.045/sec
+- minimax/minimax-hailuo-02-standard-text-to-video  [video]  Minimax Hailuo 02 Standard (Text To Video) · MiniMax  $0.045/sec
+- minimax/minimax-hailuo-2.3-fast-pro-image-to-video  [video]  Minimax Hailuo 2.3 Fast Pro (Image To Video) · MiniMax  $0.330/sec
+- minimax/minimax-hailuo-2.3-fast-standard-image-to-video  [video]  Minimax Hailuo 2.3 Fast Standard (Image To Video) · MiniMax  $0.190/sec
+- minimax/minimax-hailuo-2.3-pro-image-to-video  [video]  Minimax Hailuo 2.3 Pro (Image To Video) · MiniMax  $0.490/sec
+- minimax/minimax-hailuo-2.3-pro-text-to-video  [video]  Minimax Hailuo 2.3 Pro (Text To Video) · MiniMax  $0.490/sec
+- minimax/minimax-hailuo-2.3-standard-image-to-video  [video]  Minimax Hailuo 2.3 Standard (Image To Video) · MiniMax  $0.280/sec
+- minimax/minimax-hailuo-2.3-standard-text-to-video  [video]  MiniMax Hailuo 2.3 [Standard] (Text to Video) · MiniMax  $0.280/sec
+- minimax/minimax-video-01  [video]  Minimax Video 01 · MiniMax  $0.500/sec
+- minimax/minimax-video-01-director  [video]  Minimax Video 01 Director · MiniMax  $0.500/sec
+- minimax/minimax-video-01-director-image-to-video  [video]  Minimax Video 01 Director (Image To Video) · MiniMax  $0.500/sec
+- minimax/minimax-video-01-live  [video]  Minimax Video 01 Live · MiniMax  $0.500/sec
+- minimax/minimax-video-01-live-image-to-video  [video]  Minimax Video 01 Live (Image To Video) · MiniMax  $0.500/sec
+- minimax/minimax-video-01-subject-reference  [video]  MiniMax (Hailuo AI) Video 01 Subject Reference · MiniMax  $0.500/sec
+- minimax/minimax-video-01-image-to-video  [video]  MiniMax (Hailuo AI) Video 01 · MiniMax  $0.500/sec
+- sony-ai/mmaudio-v2  [video]  Mmaudio V2 · Sony AI  $0.001/sec
+- pika-labs/pika-v1.5-pikaffects  [video]  Pika V1.5 Pikaffects · Pika Labs  $0.465/sec
+- pika-labs/pika-v2.1-image-to-video  [video]  Pika Image to Video (v2.1) · Pika Labs  $0.400/sec
+- pika-labs/pika-v2.1-text-to-video  [video]  Pika Text to Video (v2.1) · Pika Labs  $0.400/sec
+- pika-labs/pika-v2.2-image-to-video  [video]  Pika Image to Video (v2.2) · Pika Labs  $0.200/sec
+- pika-labs/pika-v2.2-pikaframes  [video]  Pika V2.2 Pikaframes · Pika Labs  $0.200/sec
+- pika-labs/pika-v2.2-pikascenes  [video]  Pika Scenes (v2.2) · Pika Labs  $0.200/sec
+- pika-labs/pika-v2.2-text-to-video  [video]  Pika V2.2 (Text To Video) · Pika Labs  $0.200/sec
+- pika-labs/pika-v2-pikadditions  [video]  Pika V2 Pikadditions · Pika Labs  $0.465/sec
+- pika-labs/pika-v2-turbo-image-to-video  [video]  Pika Image to Video Turbo (v2) · Pika Labs  $0.200/sec
+- pika-labs/pika-v2-turbo-text-to-video  [video]  Pika V2 Turbo (Text To Video) · Pika Labs  $0.200/sec
+- pixverse/pixverse-c1-image-to-video  [video]  Pixverse C1 (Image To Video) · PixVerse  $0.005/sec
+- pixverse/pixverse-c1-reference-to-video  [video]  Pixverse C1 Reference To Video · PixVerse  $0.005/sec
+- pixverse/pixverse-c1-text-to-video  [video]  Pixverse C1 (Text To Video) · PixVerse  $0.005/sec
+- pixverse/pixverse-c1-transition  [video]  Pixverse C1 Transition · PixVerse  $0.005/sec
+- pixverse/pixverse-extend  [video]  Pixverse Extend · PixVerse  $0.050/sec
+- pixverse/pixverse-extend-fast  [video]  Pixverse Extend Fast · PixVerse  $0.100/sec
+- pixverse/pixverse-lipsync  [video]  Pixverse Lipsync · PixVerse  $0.040/sec
+- pixverse/pixverse-sound-effects  [video]  PixVerse Sound Effects · PixVerse  $0.100/sec
+- pixverse/pixverse-swap  [video]  Pixverse Swap · PixVerse  $0.050/sec
+- pixverse/pixverse-v3.5-effects  [video]  PixVerse V3.5 Effects · PixVerse  $0.050/sec
+- pixverse/pixverse-v3.5-image-to-video  [video]  PixVerse V3.5 Image To Video · PixVerse  $0.050/sec
+- pixverse/pixverse-v3.5-image-to-video-fast  [video]  PixVerse V3.5 Image To Video Fast · PixVerse  $0.100/sec
+- pixverse/pixverse-v3.5-text-to-video  [video]  PixVerse V3.5 Text To Video · PixVerse  $0.050/sec
+- pixverse/pixverse-v3.5-text-to-video-fast  [video]  Pixverse V3.5 Text To Video Fast · PixVerse  $0.100/sec
+- pixverse/pixverse-v3.5-transition  [video]  Pixverse V3.5 Transition · PixVerse  $0.050/sec
+- pixverse/pixverse-v4.5-effects  [video]  Pixverse V4.5 Effects · PixVerse  $0.050/sec
+- pixverse/pixverse-v4.5-image-to-video  [video]  Pixverse V4.5 (Image To Video) · PixVerse  $0.050/sec
+- pixverse/pixverse-v4.5-image-to-video-fast  [video]  PixVerse V4.5 Image To Video Fast · PixVerse  $0.100/sec
+- pixverse/pixverse-v4.5-text-to-video  [video]  PixVerse V4.5 Text To Video · PixVerse  $0.050/sec
+- pixverse/pixverse-v4.5-text-to-video-fast  [video]  Pixverse V4.5 Text To Video Fast · PixVerse  $0.100/sec
+- pixverse/pixverse-v4.5-transition  [video]  Pixverse V4.5 Transition · PixVerse  $0.050/sec
+- pixverse/pixverse-v4-effects  [video]  Pixverse V4 Effects · PixVerse  $0.050/sec
+- pixverse/pixverse-v4-image-to-video  [video]  Pixverse V4 (Image To Video) · PixVerse  $0.050/sec
+- pixverse/pixverse-v4-image-to-video-fast  [video]  Pixverse V4 Image To Video Fast · PixVerse  $0.100/sec
+- pixverse/pixverse-v4-text-to-video  [video]  Pixverse V4 (Text To Video) · PixVerse  $0.050/sec
+- pixverse/pixverse-v4-text-to-video-fast  [video]  Pixverse V4 Text To Video Fast · PixVerse  $0.100/sec
+- pixverse/pixverse-v5.5-effects  [video]  PixVerse V5.5 Effects · PixVerse  $0.050/sec
+- pixverse/pixverse-v5.5-image-to-video  [video]  Pixverse V5.5 (Image To Video) · PixVerse  $0.050/sec
+- pixverse/pixverse-v5.5-text-to-video  [video]  PixVerse V5.5 Text To Video · PixVerse  $0.050/sec
+- pixverse/pixverse-v5.5-transition  [video]  Pixverse V5.5 Transition · PixVerse  $0.050/sec
+- pixverse/pixverse-v5.6-image-to-video  [video]  PixVerse V5.6 Image To Video · PixVerse  $0.150/sec
+- pixverse/pixverse-v5.6-transition  [video]  Pixverse V5.6 Transition · PixVerse  $0.150/sec
+- pixverse/pixverse-v5-effects  [video]  PixVerse V5 Effects · PixVerse  $0.050/sec
+- pixverse/pixverse-v5-image-to-video  [video]  Pixverse V5 (Image To Video) · PixVerse  $0.050/sec
+- pixverse/pixverse-v5-text-to-video  [video]  Pixverse V5 (Text To Video) · PixVerse  $0.050/sec
+- pixverse/pixverse-v5-transition  [video]  Pixverse V5 Transition · PixVerse  $0.050/sec
+- pixverse/pixverse-v6-extend  [video]  Pixverse V6 Extend · PixVerse  $0.005/sec
+- pixverse/pixverse-v6-image-to-video  [video]  Pixverse V6 (Image To Video) · PixVerse  $0.005/sec
+- pixverse/pixverse-v6-transition  [video]  Pixverse V6 Transition · PixVerse  $0.005/sec
+- meta/sam-3-1-video  [video]  Sam 3 1 Video · Meta  $0.010/sec
+- meta/sam-3-1-video-rle  [video]  Sam 3 1 Video Rle · Meta  $0.010/sec
+- meta/sam-3-video  [video]  Sam 3 Video · Meta  $0.005/sec
+- meta/sam-3-video-rle  [video]  Sam 3 Video Rle · Meta  $0.005/sec
+- bytedance/seedvr-upscale-video  [video]  Seedvr Upscale Video · ByteDance  $0.001/sec
+- openai/sora-2-characters  [video]  Sora 2 Characters · OpenAI  $0.000/sec
+- openai/sora-2-image-to-video  [video]  Sora 2 (Image To Video) · OpenAI  $0.100/sec
+- openai/sora-2-image-to-video-pro  [video]  Sora 2 Image To Video Pro · OpenAI  $0.100/sec
+- openai/sora-2-text-to-video  [video]  Sora 2 (Text To Video) · OpenAI  $0.100/sec
+- openai/sora-2-text-to-video-pro  [video]  Sora 2 Text To Video Pro · OpenAI  $0.100/sec
+- openai/sora-2-video-to-video-remix  [video]  Sora 2 Video To Video Remix · OpenAI  $0.100/sec
+- stability-ai/stable-video  [video]  Stable Video · Stability AI  $0.075/sec
+- topaz-labs/topaz-upscale-video  [video]  Topaz Upscale Video · Topaz Labs  $0.010/sec
+- google/veo2  [video]  Veo2 · Google  $0.500/sec
+- google/veo2-image-to-video  [video]  Veo 2 (Image to Video) · Google  $0.500/sec
+- google/veo3.1-extend-video  [video]  Veo3.1 Extend Video · Google  $0.400/sec
+- google/veo3.1-fast-extend-video  [video]  Veo 3.1 Fast (Extend Video) · Google  $0.150/sec
+- google/veo3.1-fast-first-last-frame-to-video  [video]  Veo3.1 Fast First Last Frame To Video · Google  $0.150/sec
+- google/veo3.1-fast-image-to-video  [video]  Veo 3.1 Fast (Image To Video) · Google  $0.150/sec
+- google/veo3.1-fast-reference-to-video  [video]  Veo 3.1 Fast (Reference To Video) · Google  $0.150/sec
+- google/veo3.1-first-last-frame-to-video  [video]  Veo3.1 First Last Frame To Video · Google  $0.400/sec
+- google/veo3.1-image-to-video  [video]  Veo3.1 (Image To Video) · Google  $0.400/sec
+- google/veo3.1-lite  [video]  Veo3.1 Lite Text to Video · Google  $0.050/sec
+- google/veo3.1-lite-first-last-frame-to-video  [video]  Veo3.1 Lite First Last Frame To Video · Google  $0.050/sec
+- google/veo3.1-lite-image-to-video  [video]  Veo3.1 Lite Image to Video · Google  $0.050/sec
+- google/veo3.1-reference-to-video  [video]  Veo3.1 Reference To Video · Google  $0.400/sec
+- google/veo3-fast-image-to-video  [video]  Veo3 Fast (Image To Video) · Google  $0.150/sec
+- google/veo3-image-to-video  [video]  Veo3 (Image To Video) · Google  $0.400/sec
+- vidu/vidu-image-to-video  [video]  Vidu Image to Video · Vidu  $0.050/sec
+- vidu/vidu-q1-image-to-video  [video]  Vidu Q1 (Image To Video) · Vidu  $0.050/sec
+- vidu/vidu-q1-reference-to-video  [video]  Vidu Q1 Reference To Video · Vidu  $0.050/sec
+- vidu/vidu-q1-start-end-to-video  [video]  Vidu Start End to Video · Vidu  $0.050/sec
+- vidu/vidu-q1-text-to-video  [video]  Vidu Text to Video · Vidu  $0.050/sec
+- vidu/vidu-q2-image-to-video-pro  [video]  Vidu Q2 Image To Video Pro · Vidu  $0.050/sec
+- vidu/vidu-q2-image-to-video-turbo  [video]  Vidu Q2 Image To Video Turbo · Vidu  $0.050/sec
+- vidu/vidu-q2-reference-to-video-pro  [video]  Vidu Q2 Reference To Video Pro · Vidu  $0.100/sec
+- vidu/vidu-q2-text-to-video  [video]  Vidu Q2 (Text To Video) · Vidu  $0.100/sec
+- vidu/vidu-q2-video-extension-pro  [video]  Vidu Q2 Video Extension Pro · Vidu  $0.075/sec
+- vidu/vidu-q3-image-to-video  [video]  Vidu Q3 (Image To Video) · Vidu  $0.070/sec
+- vidu/vidu-q3-image-to-video-turbo  [video]  Vidu Q3 Image To Video Turbo · Vidu  $0.035/sec
+- vidu/vidu-q3-reference-to-video-mix  [video]  Vidu Q3 Reference To Video Mix · Vidu  $0.070/sec
+- vidu/vidu-q3-text-to-video  [video]  Vidu Q3 (Text To Video) · Vidu  $0.070/sec
+- vidu/vidu-q3-text-to-video-turbo  [video]  Vidu Q3 Text To Video Turbo · Vidu  $0.035/sec
+- vidu/vidu-reference-to-video  [video]  Vidu Reference to Video · Vidu  $0.050/sec
+- vidu/vidu-start-end-to-video  [video]  Vidu Start End To Video · Vidu  $0.050/sec
+- vidu/vidu-template-to-video  [video]  Vidu Template to Video · Vidu  $0.050/sec
+- alibaba/wan-22-vace-fun-a14b-depth  [video]  Wan 22 Vace Fun A14b Depth · Alibaba  $0.100/sec
+- alibaba/wan-22-vace-fun-a14b-inpainting  [video]  Wan 22 Vace Fun A14b (Inpainting) · Alibaba  $0.100/sec
+- alibaba/wan-22-vace-fun-a14b-outpainting  [video]  Wan 22 Vace Fun A14b Outpainting · Alibaba  $0.100/sec
+- alibaba/wan-22-vace-fun-a14b-reframe  [video]  Wan 22 Vace Fun A14b Reframe · Alibaba  $0.100/sec
+- alibaba/wan-25-preview-image-to-video  [video]  Wan 25 Preview (Image To Video) · Alibaba  $0.050/sec
+- alibaba/wan-25-preview-text-to-video  [video]  Wan 25 Preview (Text To Video) · Alibaba  $0.050/sec
+- alibaba/wan-effects  [video]  Wan Effects · Alibaba  $0.350/sec
+- alibaba/wan-flf2v  [video]  Wan Flf2v · Alibaba  $0.400/sec
+- alibaba/wan-i2v  [video]  Wan I2v · Alibaba  $0.400/sec
+- alibaba/wan-i2v-lora  [video]  Wan-2.1 Image-to-Video with LoRAs · Alibaba  $0.750/sec
+- alibaba/wan-pro-image-to-video  [video]  Wan-2.1 Pro Image-to-Video · Alibaba  $0.800/sec
+- alibaba/wan-pro-text-to-video  [video]  Wan-2.1 Pro Text-to-Video · Alibaba  $0.800/sec
+- alibaba/wan-t2v  [video]  Wan T2v · Alibaba  $0.400/sec
+- alibaba/wan-t2v-lora  [video]  Wan-2.1 Text-to-Video with LoRAs · Alibaba  $0.750/sec
+- alibaba/wan-vace-14b  [video]  Wan Vace 14b · Alibaba  $0.080/sec
+- alibaba/wan-vace-14b-depth  [video]  Wan Vace 14b Depth · Alibaba  $0.080/sec
+- alibaba/wan-vace-14b-inpainting  [video]  Wan Vace 14b (Inpainting) · Alibaba  $0.080/sec
+- alibaba/wan-vace-14b-outpainting  [video]  Wan Vace 14b Outpainting · Alibaba  $0.080/sec
+- alibaba/wan-vace-14b-pose  [video]  Wan Vace 14b Pose · Alibaba  $0.080/sec
+- alibaba/wan-vace-14b-reframe  [video]  Wan Vace 14b Reframe · Alibaba  $0.080/sec
+- alibaba/wan-vace-apps-long-reframe  [video]  Wan 2.1 VACE Long Reframe · Alibaba  $0.080/sec
+- alibaba/wan-vace-apps-video-edit  [video]  Wan VACE Video Edit · Alibaba  $0.100/sec
+- alibaba/wan-v2.1-1.3b-text-to-video  [video]  Wan V2.1 1.3b (Text To Video) · Alibaba  $0.200/sec
+- alibaba/wan-v2.2-14b-animate-move  [video]  Wan-2.2 Animate Move · Alibaba  $0.080/sec
+- alibaba/wan-v2.2-14b-animate-replace  [video]  Wan V2.2 14b Animate Replace · Alibaba  $0.080/sec
+- alibaba/wan-v2.2-5b-image-to-video  [video]  Wan V2.2 5b (Image To Video) · Alibaba  $0.150/sec
+- alibaba/wan-v2.2-5b-text-to-video  [video]  Wan V2.2 5b (Text To Video) · Alibaba  $0.150/sec
+- alibaba/wan-v2.2-5b-text-to-video-distill  [video]  Wan V2.2 5b Text To Video Distill · Alibaba  $0.080/sec
+- alibaba/wan-v2.2-5b-text-to-video-fast-wan  [video]  Wan V2.2 5b Text To Video Fast Wan · Alibaba  $0.025/sec
+- alibaba/wan-v2.2-a14b-image-to-video  [video]  Wan v2.2 A14B · Alibaba  $0.080/sec
+- alibaba/wan-v2.2-a14b-image-to-video-lora  [video]  Wan V2.2 A14b Image To Video Lora · Alibaba  $0.100/sec
+- alibaba/wan-v2.2-a14b-image-to-video-turbo  [video]  Wan V2.2 A14b Image To Video Turbo · Alibaba  $0.100/sec
+- alibaba/wan-v2.2-a14b-text-to-video  [video]  Wan V2.2 A14b (Text To Video) · Alibaba  $0.080/sec
+- alibaba/wan-v2.2-a14b-text-to-video-lora  [video]  Wan-2.2 Text-to-Video A14B with LoRAs · Alibaba  $0.100/sec
+- alibaba/wan-v2.2-a14b-text-to-video-turbo  [video]  Wan V2.2 A14b Text To Video Turbo · Alibaba  $0.100/sec
+- alibaba/wan-v2.2-a14b-video-to-video  [video]  Wan V2.2 A14b Video To Video · Alibaba  $0.080/sec
+- alibaba/wan-v2.7-edit-video  [video]  Wan V2.7 Edit Video · Alibaba  $0.100/sec
+- alibaba/wan-v2.7-image-to-video  [video]  Wan V2.7 (Image To Video) · Alibaba  $0.100/sec
+- alibaba/wan-v2.7-reference-to-video  [video]  Wan V2.7 Reference To Video · Alibaba  $0.100/sec
+- alibaba/wan-v2.7-text-to-video  [video]  Wan V2.7 (Text To Video) · Alibaba  $0.100/sec
+- luma/agent/ray/v3.2/image-to-video  [video]  Luma Ray 3.2 Image to Video · Luma  $0.500/sec
+- luma/agent/ray/v3.2/text-to-video  [video]  Luma Agent Ray V3.2 (Text To Video) · Luma  $0.500/sec
+- moonvalley/marey/i2v  [video]  Moonvalley Marey I2v · Moonvalley  $1.500/sec
+- moonvalley/marey/motion-transfer  [video]  Moonvalley Marey Motion Transfer · Moonvalley  $2.000/sec
+- moonvalley/marey/pose-transfer  [video]  Moonvalley Marey Pose Transfer · Moonvalley  $2.000/sec
+- moonvalley/marey/t2v  [video]  Marey Realism V1.5 · Moonvalley  $1.500/sec
+- nvidia/cosmos-3-super/image-to-video  [video]  Nvidia Cosmos 3 Super (Image To Video) · NVIDIA  $0.050/sec
+- wan/v2.6/image-to-video  [video]  Wan v2.6 Image to Video · Alibaba  $0.100/sec
+- wan/v2.6/image-to-video/flash  [video]  V2.6 · Alibaba  $0.050/sec
+- wan/v2.6/reference-to-video  [video]  Wan V2.6 Reference To Video · Alibaba  $0.100/sec
+- wan/v2.6/text-to-video  [video]  Wan V2.6 (Text To Video) · Alibaba  $0.100/sec
+- xai/grok-imagine-video/edit-video  [video]  Xai Grok Imagine Video Edit Video · xAI  $0.050/sec
+- xai/grok-imagine-video/extend-video  [video]  Xai Grok Imagine Video Extend Video · xAI  $0.050/sec
+- xai/grok-imagine-video/image-to-video  [video]  Grok Imagine Video (Image To Video) · xAI  $0.050/sec
+- xai/grok-imagine-video/reference-to-video  [video]  Xai Grok Imagine Video Reference To Video · xAI  $0.050/sec
+- xai/grok-imagine-video/v1.5/image-to-video  [video]  Grok Imagine Video 1.5 · xAI  $0.010/sec
 
 ### audio-stt (11)
 
-- deepgram/nova-3  [audio-stt]  Nova-3 · Deepgram caps=[streaming]  $0.0077/min
-- openai/gpt-4o-transcribe  [audio-stt]  GPT-4o Transcribe · OpenAI  $0.0060/min
-- deepgram/flux  [audio-stt]  Flux · Deepgram  $0.0077/min
-- openai/whisper  [audio-stt]  Whisper · OpenAI  $0.0040/min
-- openai/whisper-large-v3-turbo  [audio-stt]  Whisper-Large-V3-Turbo · OpenAI  $0.0060/min
-- openai/whisper-tiny-en  [audio-stt]  Whisper-Tiny-EN · OpenAI  $0.0040/min
-- cohere/cohere-transcribe-03-2026  [audio-stt]  Cohere Transcribe · Cohere  $0.0060/min
-- mistral/voxtral-mini-transcribe-realtime-26-02  [audio-stt]  Voxtral Mini Transcribe Realtime · Mistral  $0.0080/min
-- mistral/voxtral-mini-transcribe-26-02  [audio-stt]  Voxtral Mini Transcribe · Mistral  $0.0060/min
-- assemblyai/universal-3-pro  [audio-stt]  Universal 3 Pro · AssemblyAI  $0.0075/min
+- xai/grok-stt  [audio-stt]  Grok STT · xAI released=2026-06-03  $0.0017/min
+- assemblyai/universal-3-pro  [audio-stt]  AssemblyAI Universal-3 Pro · AssemblyAI released=2026-05-22  $0.0035/min
+- openai/gpt-4o-transcribe  [audio-stt]  GPT-4o Transcribe · OpenAI released=2026-05-22  $0.0060/min
+- deepgram/flux  [audio-stt]  Flux · Deepgram released=2025-09-29 caps=[streaming]  $0.0077/min
+- deepgram/nova-3  [audio-stt]  Nova-3 · Deepgram released=2025-06-05 caps=[streaming,async]  $0.0052/min
+- openai/whisper-large-v3-turbo  [audio-stt]  Whisper-Large-V3-Turbo · OpenAI released=2024-05-22 caps=[async]  $0.0060/min
+- openai/whisper-tiny-en  [audio-stt]  Whisper-Tiny-EN · OpenAI released=2024-04-22  $0.0040/min
+- openai/whisper  [audio-stt]  Whisper · OpenAI released=2023-09-25  $0.0040/min
+- elevenlabs/elevenlabs-speech-to-text  [audio-stt]  Elevenlabs Speech To Text · ElevenLabs  $0.0300/min
+- elevenlabs/elevenlabs-speech-to-text-scribe-v2  [audio-stt]  Elevenlabs Speech To Text Scribe V2 · ElevenLabs  $0.0080/min
 - pipecat-ai/smart-turn-v2  [audio-stt]  Smart Turn v2 · Pipecat  $0.0021/min
 
-### audio-tts (13)
+### audio-tts (44)
 
-- deepgram/aura-2-en  [audio-tts]  Aura-2-EN · Deepgram caps=[streaming]  $0.0120/1K-chars
-- deepgram/aura-1  [audio-tts]  Aura-1 · Deepgram  $10.0000/1K-chars
-- deepgram/aura-2-es  [audio-tts]  Aura-2-ES · Deepgram  $12.0000/1K-chars
-- myshell-ai/melotts  [audio-tts]  Melotts · Myshell-ai  $5.0000/1K-chars
-- cartesia/sonic-3  [audio-tts]  Sonic 3 · Cartesia  $30.0000/1K-chars
-- mistral/voxtral-tts-26-03  [audio-tts]  Voxtral TTS · Mistral  $12.0000/1K-chars
-- inworld/tts-1.5-max  [audio-tts]  TTS 1.5 Max · Inworld  $60.0000/1K-chars
-- inworld/tts-1.5-mini  [audio-tts]  TTS 1.5 Mini · Inworld  $20.0000/1K-chars
-- minimax/speech-2.8-hd  [audio-tts]  Speech 2.8 HD · MiniMax  $40.0000/1K-chars
-- minimax/speech-2.8-turbo  [audio-tts]  Speech 2.8 Turbo · MiniMax  $15.0000/1K-chars
-- openai/tts-1  [audio-tts]  TTS-1 · OpenAI  $15.0000/1K-chars
-- openai/tts-1-hd  [audio-tts]  TTS-1 HD · OpenAI  $0.0300/1K-chars
+- xai/grok-tts  [audio-tts]  Grok TTS · xAI released=2026-06-03  $0.0150/1K-chars
+- google/gemini-3.1-flash-tts  [audio-tts]  Gemini 3.1 Flash TTS · Google released=2026-05-22 caps=[tools,vision,json]  $0.0000/1K-chars
+- inworld/tts-1.5-max  [audio-tts]  Inworld TTS 1.5 Max · Inworld released=2026-05-22  $0.0350/1K-chars
+- inworld/tts-1.5-mini  [audio-tts]  Inworld TTS 1.5 Mini · Inworld released=2026-05-22  $0.0150/1K-chars
+- inworld/tts-2  [audio-tts]  Inworld TTS 2 · Inworld released=2026-05-22  $0.0250/1K-chars
+- minimax/speech-2.8-hd  [audio-tts]  MiniMax Speech 2.8 HD · MiniMax released=2026-05-22  $0.1000/1K-chars
+- minimax/speech-2.8-turbo  [audio-tts]  MiniMax Speech 2.8 Turbo · MiniMax released=2026-05-22  $0.0600/1K-chars
+- openai/tts-1  [audio-tts]  TTS-1 · OpenAI released=2026-05-22  $0.0150/1K-chars
+- openai/tts-1-hd  [audio-tts]  TTS-1 HD · OpenAI released=2026-05-22  $0.0300/1K-chars
+- deepgram/aura-2-es  [audio-tts]  Aura-2-ES · Deepgram released=2025-10-09 caps=[streaming,async]  $0.0120/1K-chars
+- deepgram/aura-2-en  [audio-tts]  Aura-2-EN · Deepgram released=2025-10-09 caps=[streaming,async]  $0.0300/1K-chars
+- deepgram/aura-1  [audio-tts]  Aura-1 · Deepgram released=2025-08-27 caps=[streaming,async]  $0.0100/1K-chars
+- myshell-ai/melotts  [audio-tts]  Melotts · Myshell-ai released=2024-07-19  $0.0050/1K-chars
+- bytedance/bytedance-seed-speech-tts-v2  [audio-tts]  Bytedance Seed Speech Text to Speech · ByteDance  $0.0300/1K-chars
+- resemble-ai/chatterbox-text-to-speech  [audio-tts]  Chatterbox Text To Speech · Resemble AI  $0.0250/1K-chars
+- resemble-ai/chatterbox-text-to-speech-multilingual  [audio-tts]  Chatterbox Text To Speech Multilingual · Resemble AI  $0.0250/1K-chars
+- nari-labs/dia-tts  [audio-tts]  Dia · Nari Labs  $0.0400/1K-chars
+- elevenlabs/elevenlabs-text-to-dialogue-eleven-v3  [audio-tts]  Elevenlabs Text To Dialogue Eleven V3 · ElevenLabs  $0.1000/1K-chars
+- elevenlabs/elevenlabs-tts-eleven-v3  [audio-tts]  Elevenlabs Tts Eleven V3 · ElevenLabs  $0.1000/1K-chars
+- elevenlabs/elevenlabs-tts-multilingual-v2  [audio-tts]  ElevenLabs TTS Multilingual v2 · ElevenLabs  $0.1000/1K-chars
+- elevenlabs/elevenlabs-tts-turbo-v2.5  [audio-tts]  ElevenLabs TTS Turbo v2.5 · ElevenLabs  $0.0500/1K-chars
+- kuaishou/kling-video-v1-tts  [audio-tts]  Kling TTS · Kuaishou  $0.00700/req
+- kokoro/kokoro-american-english  [audio-tts]  Kokoro TTS · Kokoro  $0.0200/1K-chars
+- kokoro/kokoro-brazilian-portuguese  [audio-tts]  Kokoro Brazilian Portuguese · Kokoro  $0.0200/1K-chars
+- kokoro/kokoro-british-english  [audio-tts]  Kokoro British English · Kokoro  $0.0200/1K-chars
+- kokoro/kokoro-french  [audio-tts]  Kokoro French · Kokoro  $0.0200/1K-chars
+- kokoro/kokoro-hindi  [audio-tts]  Kokoro TTS (Hindi) · Kokoro  $0.0200/1K-chars
+- kokoro/kokoro-italian  [audio-tts]  Kokoro TTS (Italian) · Kokoro  $0.0200/1K-chars
+- kokoro/kokoro-japanese  [audio-tts]  Kokoro TTS (Japanese) · Kokoro  $0.0200/1K-chars
+- kokoro/kokoro-mandarin-chinese  [audio-tts]  Kokoro TTS (Mandarin Chinese) · Kokoro  $0.0200/1K-chars
+- kokoro/kokoro-spanish  [audio-tts]  Kokoro Spanish · Kokoro  $0.0200/1K-chars
+- minimax/minimax-preview-speech-2.5-hd  [audio-tts]  Minimax Preview Speech 2.5 Hd · MiniMax  $0.1000/1K-chars
+- minimax/minimax-preview-speech-2.5-turbo  [audio-tts]  Minimax Preview Speech 2.5 Turbo · MiniMax  $0.0600/1K-chars
+- minimax/minimax-speech-02-hd  [audio-tts]  MiniMax Speech-02 HD · MiniMax  $0.1000/1K-chars
+- minimax/minimax-speech-02-turbo  [audio-tts]  MiniMax Speech-02 Turbo · MiniMax  $0.0600/1K-chars
+- minimax/minimax-speech-2.6-hd  [audio-tts]  Minimax Speech 2.6 Hd · MiniMax  $0.1000/1K-chars
+- minimax/minimax-speech-2.6-turbo  [audio-tts]  MiniMax Speech 2.6 [Turbo] · MiniMax  $0.0600/1K-chars
+- alibaba/qwen-3-tts-text-to-speech-0.6b  [audio-tts]  Qwen 3 TTS - Text to Speech [0.6B] · Alibaba  $0.0700/1K-chars
+- alibaba/qwen-3-tts-text-to-speech-1.7b  [audio-tts]  Qwen 3 TTS - Text to Speech [1.7B] · Alibaba  $0.0900/1K-chars
+- alibaba/qwen-3-tts-voice-design-1.7b  [audio-tts]  Qwen 3 TTS - Voice Design [1.7B] · Alibaba  $0.0900/1K-chars
+- microsoft/vibevoice  [audio-tts]  Vibevoice · Microsoft  $0.0400/min
+- microsoft/vibevoice-0.5b  [audio-tts]  Vibevoice 0.5b · Microsoft  $0.0200/min
+- microsoft/vibevoice-7b  [audio-tts]  VibeVoice 7B · Microsoft  $0.0400/min
 - minimax/music-2.6  [audio-tts]  MiniMax Music 2.6 · MiniMax  $0.052/sec
 
 ### embedding (7)
 
-- baai/bge-m3  [embedding]  Bge-M3 · BAAI  in=$0.020/Mtok out=$0.000/Mtok
-- baai/bge-base-en-v1.5  [embedding]  Bge-Base-EN-V1.5 · BAAI  in=$0.020/Mtok out=$0.000/Mtok
-- baai/bge-large-en-v1.5  [embedding]  Bge-Large-EN-V1.5 · BAAI  in=$0.020/Mtok out=$0.000/Mtok
-- baai/bge-small-en-v1.5  [embedding]  Bge-Small-EN-V1.5 · BAAI  in=$0.020/Mtok out=$0.000/Mtok
-- google/embeddinggemma-300m  [embedding]  Embeddinggemma-300m · Google caps=[vision]  in=$0.020/Mtok out=$0.000/Mtok
-- pfnet/plamo-embedding-1b  [embedding]  Plamo-Embedding-1b · Preferred Networks  in=$0.020/Mtok out=$0.000/Mtok
-- qwen/qwen3-embedding-0.6b  [embedding]  Qwen3-Embedding-0.6b · Alibaba Qwen  in=$0.020/Mtok out=$0.000/Mtok
+- pfnet/plamo-embedding-1b  [embedding]  Plamo-Embedding-1b · Preferred Networks released=2025-09-24  in=$0.019/Mtok out=$0.000/Mtok
+- google/embeddinggemma-300m  [embedding]  Embeddinggemma-300m · Google released=2025-09-04 caps=[vision]  in=$0.020/Mtok out=$0.000/Mtok
+- qwen/qwen3-embedding-0.6b  [embedding]  Qwen3-Embedding-0.6b · Alibaba Qwen released=2025-06-18  in=$0.012/Mtok out=$0.000/Mtok
+- baai/bge-m3  [embedding]  Bge-M3 · BAAI released=2024-05-22 ctx=60000  in=$0.012/Mtok out=$0.000/Mtok
+- baai/bge-small-en-v1.5  [embedding]  Bge-Small-EN-V1.5 · BAAI released=2023-11-07 caps=[async]  in=$0.020/Mtok out=$0.000/Mtok
+- baai/bge-large-en-v1.5  [embedding]  Bge-Large-EN-V1.5 · BAAI released=2023-11-07 caps=[async]  in=$0.204/Mtok out=$0.000/Mtok
+- baai/bge-base-en-v1.5  [embedding]  Bge-Base-EN-V1.5 · BAAI released=2023-09-25 caps=[async]  in=$0.067/Mtok out=$0.000/Mtok
 
-### rerank (1)
+### rerank (2)
 
+- baai/bge-reranker-base  [rerank]  Bge-Reranker-Base · BAAI released=2025-02-14  in=$0.001/Mtok out=$0.000/Mtok
 - baai/bge-reranker-base  [rerank]  BGE Reranker Base · BAAI  $0.00000/req
 
 ### moderation (2)
 
-- meta/llama-guard-3-8b  [moderation]  Llama-Guard-3-8b · Meta ctx=4096 max_out=4096 caps=[streaming]  in=$0.040/Mtok out=$0.080/Mtok
+- meta/llama-guard-3-8b  [moderation]  Llama-Guard-3-8b · Meta released=2025-01-22  in=$0.484/Mtok out=$0.030/Mtok
 - mistral/mistral-moderation-26-03  [moderation]  Mistral Moderation 2 · Mistral  $0.00010/req
+
+### music (48)
+
+- minimax/music-2.6  [music]  MiniMax Music 2.6 · MiniMax released=2026-05-22  $0.005/sec
+- ace-step/ace-step  [music]  Ace Step · ACE Step  $0.000/sec
+- ace-step/ace-step-audio-inpaint  [music]  Ace Step Audio Inpaint · ACE Step  $0.000/sec
+- ace-step/ace-step-audio-outpaint  [music]  Ace Step Audio Outpaint · ACE Step  $0.000/sec
+- ace-step/ace-step-audio-to-audio  [music]  ACE Step Audio To Audio · ACE Step  $0.000/sec
+- ace-step/ace-step-prompt-to-audio  [music]  ACE Step Prompt To Audio · ACE Step  $0.000/sec
+- nari-labs/dia-tts-voice-clone  [music]  Dia Tts Voice Clone · Nari Labs  $0.040/sec
+- elevenlabs/elevenlabs-audio-isolation  [music]  ElevenLabs Audio Isolation · ElevenLabs  $0.100/sec
+- elevenlabs/elevenlabs-music  [music]  Elevenlabs Music · ElevenLabs  $0.8000/min
+- elevenlabs/elevenlabs-sound-effects-v2  [music]  Elevenlabs Sound Effects V2 · ElevenLabs  $0.002/sec
+- elevenlabs/elevenlabs-voice-changer  [music]  ElevenLabs Voice Changer · ElevenLabs  $0.300/sec
+- kuaishou/kling-video-create-voice  [music]  Kling Video Create Voice · Kuaishou  $0.007/sec
+- minimax/minimax-music  [music]  Minimax Music · MiniMax  $0.035/sec
+- minimax/minimax-music-v1.5  [music]  Minimax Music V1.5 · MiniMax  $0.030/sec
+- minimax/minimax-music-v2  [music]  Minimax Music V2 · MiniMax  $0.030/sec
+- minimax/minimax-music-v2.5  [music]  Minimax Music V2.5 · MiniMax  $0.150/sec
+- minimax/minimax-music-v2.6  [music]  Minimax Music V2.6 · MiniMax  $0.150/sec
+- sony-ai/mmaudio-v2-text-to-audio  [music]  MMAudio V2 Text to Audio · Sony AI  $0.001/sec
+- alibaba/qwen-3-tts-clone-voice-0.6b  [music]  Qwen 3 Tts Clone Voice 0.6b · Alibaba  $0.001/sec
+- alibaba/qwen-3-tts-clone-voice-1.7b  [music]  Qwen 3 TTS - Clone Voice [1.7B] · Alibaba  $0.001/sec
+- stability-ai/stable-audio-25-audio-to-audio  [music]  Stable Audio 25 Audio To Audio · Stability AI  $0.200/sec
+- stability-ai/stable-audio-25-inpaint  [music]  Stable Audio 25 Inpaint · Stability AI  $0.200/sec
+- stability-ai/stable-audio-25-text-to-audio  [music]  Stable Audio 25 Text To Audio · Stability AI  $0.200/sec
+- stability-ai/stable-audio-3-medium-audio-inpainting  [music]  Stable Audio 3 Medium Audio Inpainting · Stability AI  $0.044/sec
+- stability-ai/stable-audio-3-medium-audio-outpainting  [music]  Stable Audio 3 Medium Audio Outpainting · Stability AI  $0.045/sec
+- stability-ai/stable-audio-3-medium-audio-to-audio  [music]  Stable Audio 3 Medium Audio To Audio · Stability AI  $0.042/sec
+- stability-ai/stable-audio-3-medium-base-audio-inpainting  [music]  Stable Audio 3 Medium Base Audio Inpainting · Stability AI  $0.054/sec
+- stability-ai/stable-audio-3-medium-base-audio-outpainting  [music]  Stable Audio 3 Medium Base Audio Outpainting · Stability AI  $0.055/sec
+- stability-ai/stable-audio-3-medium-base-audio-to-audio  [music]  Stable Audio 3 Medium Base Audio to Audio · Stability AI  $0.052/sec
+- stability-ai/stable-audio-3-medium-base-text-to-audio  [music]  Stable Audio 3 Medium Base Text To Audio · Stability AI  $0.048/sec
+- stability-ai/stable-audio-3-medium-text-to-audio  [music]  Stable Audio 3 Medium Text To Audio · Stability AI  $0.038/sec
+- stability-ai/stable-audio-3-small-music-audio-inpainting  [music]  Stable Audio 3 Small Music Audio Inpainting · Stability AI  $0.026/sec
+- stability-ai/stable-audio-3-small-music-audio-outpainting  [music]  Stable Audio 3 Small Music Audio Outpainting · Stability AI  $0.026/sec
+- stability-ai/stable-audio-3-small-music-audio-to-audio  [music]  Stable Audio 3 Small Music Audio To Audio · Stability AI  $0.025/sec
+- stability-ai/stable-audio-3-small-music-base-audio-inpainting  [music]  Stable Audio 3 Small Music Base Audio Inpainting · Stability AI  $0.033/sec
+- stability-ai/stable-audio-3-small-music-base-audio-outpainting  [music]  Stable Audio 3 Small Music Base Audio Outpainting · Stability AI  $0.034/sec
+- stability-ai/stable-audio-3-small-music-base-audio-to-audio  [music]  Stable Audio 3 Small Music Base Audio To Audio · Stability AI  $0.032/sec
+- stability-ai/stable-audio-3-small-music-base-text-to-audio  [music]  Stable Audio 3 Small Music Base Text To Audio · Stability AI  $0.028/sec
+- stability-ai/stable-audio-3-small-music-text-to-audio  [music]  Stable Audio 3 Small Music Text To Audio · Stability AI  $0.022/sec
+- stability-ai/stable-audio-3-small-sfx-audio-inpainting  [music]  Stable Audio 3 Small SFX Audio Inpainting · Stability AI  $0.026/sec
+- stability-ai/stable-audio-3-small-sfx-audio-outpainting  [music]  Stable Audio 3 Small Sfx Audio Outpainting · Stability AI  $0.027/sec
+- stability-ai/stable-audio-3-small-sfx-audio-to-audio  [music]  Stable Audio 3 Small Sfx Audio To Audio · Stability AI  $0.024/sec
+- stability-ai/stable-audio-3-small-sfx-base-audio-inpainting  [music]  Stable Audio 3 Small SFX Base Audio Inpainting · Stability AI  $0.033/sec
+- stability-ai/stable-audio-3-small-sfx-base-audio-outpainting  [music]  Stable Audio 3 Small Sfx Base Audio Outpainting · Stability AI  $0.034/sec
+- stability-ai/stable-audio-3-small-sfx-base-audio-to-audio  [music]  Stable Audio 3 Small SFX Base Audio to Audio · Stability AI  $0.032/sec
+- stability-ai/stable-audio-3-small-sfx-base-text-to-audio  [music]  Stable Audio 3 Small SFX Base Text to Audio · Stability AI  $0.028/sec
+- stability-ai/stable-audio-3-small-sfx-text-to-audio  [music]  Stable Audio 3 Small Sfx Text To Audio · Stability AI  $0.021/sec
+- sonilo/v1.1/text-to-music  [music]  Sonilo V1.1 Text to Music · Sonilo  $0.003/sec
+
+### 3d (37)
+
+- tencent/hunyuan_world-image-to-world  [3d]  Hunyuan_world Image To World · Tencent  
+- tencent/hunyuan-3d-v3.1-pro-image-to-3d  [3d]  Hunyuan 3D Pro Image to 3D · Tencent  
+- tencent/hunyuan-3d-v3.1-rapid-image-to-3d  [3d]  Hunyuan 3d V3.1 Rapid Image To 3d · Tencent  
+- tencent/hunyuan-3d-v3.1-rapid-text-to-3d  [3d]  Hunyuan 3d V3.1 Rapid Text To 3d · Tencent  
+- tencent/hunyuan-motion  [3d]  Hunyuan Motion [1B] · Tencent  
+- tencent/hunyuan-motion-fast  [3d]  Hunyuan Motion [0.46B] · Tencent  
+- tencent/hunyuan3d-v3-image-to-3d  [3d]  Hunyuan3d V3 Image To 3d · Tencent  
+- tencent/hunyuan3d-v3-sketch-to-3d  [3d]  Hunyuan3d V3 Sketch To 3d · Tencent  
+- tencent/hunyuan3d-v3-text-to-3d  [3d]  Hunyuan3d V3 Text To 3d · Tencent  
+- tencent/hunyuan3d-v2  [3d]  Hunyuan3d V2 · Tencent  
+- tencent/hunyuan3d-v2-mini  [3d]  Hunyuan3d V2 Mini · Tencent  
+- tencent/hunyuan3d-v2-mini-turbo  [3d]  Hunyuan3d V2 Mini Turbo · Tencent  
+- tencent/hunyuan3d-v2-multi-view  [3d]  Hunyuan3d V2 Multi View · Tencent  
+- tencent/hunyuan3d-v2-multi-view-turbo  [3d]  Hunyuan3d V2 Multi View Turbo · Tencent  
+- tencent/hunyuan3d-v2-turbo  [3d]  Hunyuan3d V2 Turbo · Tencent  
+- hyper3d/hyper3d-rodin  [3d]  Hyper3D Rodin · Hyper3D  
+- hyper3d/hyper3d-rodin-v2  [3d]  Hyper3d Rodin V2 · Hyper3D  
+- hyper3d/hyper3d-rodin-v2.5  [3d]  Hyper3d Rodin V2.5 · Hyper3D  
+- hyper3d/hyper3d-rodin-v2.5-text-to-3d  [3d]  Hyper3D - Rodin V2.5 - Text to 3D · Hyper3D  
+- meshy/meshy-v5-multi-image-to-3d  [3d]  Meshy 5 Multi · Meshy  
+- meshy/meshy-v6-preview-image-to-3d  [3d]  Meshy V6 Preview Image To 3d · Meshy  
+- meshy/meshy-v6-preview-text-to-3d  [3d]  Meshy 6 Preview · Meshy  
+- meshy/meshy-v6-multi-image-to-3d  [3d]  Meshy V6 Multi Image To 3d · Meshy  
+- meshy/meshy-v6-text-to-3d  [3d]  Meshy V6 Text To 3d · Meshy  
+- meta/sam-3-3d-body  [3d]  Sam 3 3d Body · Meta  
+- meta/sam-3-3d-objects  [3d]  Sam 3 3d Objects · Meta  
+- microsoft/trellis  [3d]  Trellis · Microsoft  
+- microsoft/trellis-2  [3d]  Trellis 2 · Microsoft  
+- microsoft/trellis-2-retexture  [3d]  Trellis 2 Retexture · Microsoft  
+- microsoft/trellis-multi  [3d]  Trellis Multi · Microsoft  
+- vast-ai/triposr  [3d]  Triposr · VAST AI  
+- tripo3d/h3.1/image-to-3d  [3d]  Tripo H3.1 Image to 3D · Tripo AI  
+- tripo3d/h3.1/multiview-to-3d  [3d]  Tripo3d H3.1 Multiview To 3d · Tripo AI  
+- tripo3d/h3.1/text-to-3d  [3d]  Tripo H3.1 Text to 3D · Tripo AI  
+- tripo3d/p1/image-to-3d  [3d]  Tripo P1 Image to 3D · Tripo AI  
+- tripo3d/p1/text-to-3d  [3d]  Tripo P1 Text to 3D · Tripo AI  
+- tripo3d/triposplat  [3d]  Tripo3d Triposplat · Tripo AI  
 
 ## How to read a line
 
@@ -218,7 +2036,7 @@ Format: `- <provider>/<model>  [<modality>]  <display name> · <provider>  [rele
 
 Pricing units:
 - `in=$X/Mtok` / `out=$X/Mtok`: per 1M tokens
-- `cache-read=$X/Mtok`: cache hits bill at ~10% of uncached
+- `cache-read=$X/Mtok`: cached requests get a 50% discount (bill at 50% of uncached)
 - `$X/img`: per image (image models)
 - `$X/sec`: per video-second (video + music models)
 - `$X/min`: per audio minute (STT)
@@ -226,10 +2044,10 @@ Pricing units:
 
 ## Agent decision rules (recommended)
 
-1. Hard reasoning / code agents / complex tool chains → `anthropic/claude-opus-4.7`
+1. Hard reasoning / code agents / complex tool chains → `anthropic/claude-opus-4.8`
 2. General chat, RAG, production default → `anthropic/claude-sonnet-4.6` or `openai/gpt-5.4`
-3. Very long context (>500K tokens) → `google/gemini-3.1-pro` (2M) or `openai/gpt-5.4` (1M)
-4. Cheap/bulk work → `openai/gpt-5.4-mini`, `google/gemini-3.1-flash-lite`, or `moonshot/kimi-k2.6` (free tier)
+3. Very long context (>1M tokens) → `xai/grok-4.20-0309-reasoning` (2M); 1M tier → `google/gemini-3.1-pro`, `openai/gpt-5.5`, `anthropic/claude-opus-4.8`, `openai/gpt-4.1`
+4. Cheap/bulk work → `openai/gpt-5.4-mini`, `google/gemini-3.1-flash-lite`, or `moonshot/kimi-k2.7-code` (in the $5 signup-credit shortlist)
 5. Image gen → `black-forest-labs/flux-2-klein-9b` (SOTA open) or `google/imagen-4`
 6. Video → `google/veo-3.1`
 7. STT → `deepgram/nova-3`  ·  TTS → `deepgram/aura-2-en`
