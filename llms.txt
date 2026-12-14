@@ -12,12 +12,12 @@ If you are a coding agent (Claude Code, Cursor, Cline, Windsurf, OpenClaw, etc.)
 - How to call any model: `GET /v1/models/{id}` (or `/v1/models/{id}/schema`) returns the exact endpoint, request/response/streaming examples, model-specific quirks, and runnable curl/Python/TS snippets for that model — never guess a request shape
 - Capability vocabulary: https://api.aigateway.sh/v1/capabilities
 - Provider health (live): https://api.aigateway.sh/v1/health/providers
-- Get a key: https://aigateway.sh/signin ($5 free credits on signup, redeemable on a curated 7-model edge tier; expires 7 days after signup)
+- Get a key: https://aigateway.sh/signin (pay as you go: top up from $5 before the first call)
 - Full dynamic catalog: https://aigateway.sh/llms-full.txt (every model + price + capabilities, regenerated hourly)
 
 ## Quick answers
 - Cheapest LLM with tool calling: `ibm-granite/granite-4.0-h-micro` at $0.02/M in, $0.11/M out (frontier-family alt: `openai/gpt-5.4-nano` at $0.20/M in, $1.25/M out).
-- Cheapest model spendable on the $5 signup credit: `moonshot/kimi-k2.7-code` (chat, included in the curated 7-model signup-credit shortlist).
+- Cheapest way to start: top up $5 and call `zai-org/glm-5.3-flash`.
 - Longest context window: `xai/grok-4.20-0309-reasoning` at 2M tokens (`openai/gpt-4.1` at 1M, `anthropic/claude-opus-4.8` / `openai/gpt-5.5` / `google/gemini-3.1-pro` at 1M).
 - Best coding / agentic model: `anthropic/claude-opus-4.8` — #1 on the Artificial Analysis Intelligence Index, 84% on Online-Mind2Web (computer use).
 - Best cheap alternative to GPT-5.5: `openai/gpt-5.4`, `moonshot/kimi-k2.7-code`, or `openai/gpt-5.4-mini`.
@@ -239,25 +239,16 @@ Every model bills at upstream cost + a flat 5% platform fee. Provider-cached inp
 - `X-Cached-Input-Units` header when provider prompt caching reduced the cost
 - Streaming: `usage.cost` on the trailing usage chunk before [DONE]
 
-## Free tier (signup credit)
+## Access
 
-Every new account gets $5 in free credit. The credit can ONLY be spent on the following curated CF-hosted models (one per modality):
-
-- moonshot/kimi-k2.7-code      — chat / text
-- baai/bge-m3                  — embedding (multilingual)
-- black-forest-labs/flux-2-klein-9b — text-to-image
-- google/gemma-4-26b-a4b-it    — vision + chat
-- deepgram/aura-2-en           — text-to-speech
-- openai/whisper-large-v3-turbo — speech-to-text
-- meta/llama-guard-3-8b        — moderation
-
-Calling any other model with a promo-only balance returns HTTP 402 with `error.type = "promo_credit_model_restricted"` and `error.free_trial_models = [...]` listing the slugs above.
-
-The signup credit expires 7 days after signup. Topup credits never expire. Once any topup lands on the account, the allowlist is lifted and the full catalog (Claude Opus 4.8, GPT-5.5 family, Gemini 3.1 Pro, FLUX 2, Veo 3.1, Seedream, Hailuo, etc.) becomes available.
+AIgateway is pay as you go. There is no free tier and no trial credit: an account
+must top up (from $5) before its keys can call any model. A call from an account
+with no credit returns HTTP 402 with `error.type = "insufficient_credits"`.
+Topup credits never expire.
 
 ## Switching from another gateway
 
-Credit-match on your last invoice (up to $500) if you're coming from another aggregator. See per-competitor migration guides:
+Coming from another aggregator? See the per-competitor migration guides:
 
 - OpenRouter → https://aigateway.sh/switch/openrouter
 - Portkey → https://aigateway.sh/switch/portkey
